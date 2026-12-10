@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 · Cross-border employment and service income</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+  --s1:#1f5f8b; --s2:#c0662b; --s3:#1d7a46;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b; --s3:#6fcf97;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b; --s3:#6fcf97;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.row small{display:block;color:var(--muted);font-size:12px}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:170px;max-width:48vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:18px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.juris .b{font-size:12px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.em td{font-weight:700}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.steps li.warn{border-left-color:var(--warn)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.sliderval{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.hidden{display:none !important}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-9.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 9 · Sourcing cross-border employment and service income</h1>
+  <p>Compare wage allocation, conflicting source rules and the distinction between services and royalties. The three modules correspond to sections 9.2, 9.4–9.5 and 9.1.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">Allocating wages under Chinese and U.S. rules</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">Conflicting source rules and service pricing</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">Services or royalties</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Textbook scenarios</h2>
+        <div class="presets" id="p1"></div>
+        <p class="note">Chen Lei is a non-domiciled individual, and he holds positions at the Kangda Hangzhou headquarters as well as in overseas affiliated companies. Under the American standard, the term &quot;working days within China&quot; is replaced with &quot;working days within the United States&quot;. Only the denominator scale is compared.</p>
+      </div>
+      <div class="card">
+        <h2>Number of days in the month and salary</h2>
+        <label class="row"><span>Total monthly salary (yuan)</span><input type="number" id="sal" min="0" step="100"></label>
+        <label class="row"><span>Number of days in the Gregorian calendar for the month</span><input type="number" id="cal" min="28" max="31" step="1"></label>
+        <label class="row"><span>Days of working within the territory throughout the day</span><input type="number" id="dFull" min="0" step="1"></label>
+        <label class="row"><span>Working days where the presence within the territory is less than 24 hours on the day of entry or departure<small>Meanwhile, those who hold positions both domestically and abroad will be counted as half a day.</small></span><input type="number" id="dPart" min="0" max="2" step="1"></label>
+        <label class="row"><span>Number of days working overseas</span><input type="number" id="dFor" min="0" step="1"></label>
+        <label class="row"><span>Number of holidays</span><input type="number" id="dVac" min="0" step="1"></label>
+        <label class="check"><input type="checkbox" id="vacIn"><span>Leaves of absence should be granted during the period of employment within the country<small>According to Announcement No. 35, the number of working days within the country is considered, while the American standard is not taken into account.</small></span></label>
+      </div>
+      <div class="card">
+        <h2>Conditions for the scope of taxation</h2>
+        <label class="row"><span>Situation of residing within the territory in that year</span>
+          <select id="stat">
+            <option value="a">Non-resident individuals with an accumulated period not exceeding 90 days</option>
+            <option value="b">Non-resident individuals who exceed 90 days but are less than 183 days</option>
+            <option value="c">Resident individuals who have lived continuously for 183 days but less than six years</option>
+            <option value="d">Resident individuals who have been continuously resident for 183 days and for a total of six years</option>
+          </select></label>
+        <label class="row"><span>Proportion of domestic payments or obligations (%)</span><input type="number" id="domPay" min="0" max="100" step="5"></label>
+        <label class="check"><input type="checkbox" id="exec"><span>Serve as a director, supervisor, or senior management position in a domestic resident enterprise<small>The rules for the compensation of executives, as per item (3) of Article 1 of Announcement No. 35</small></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Comparison of wages originating within China between China and the United States</h2>
+        <div class="duo">
+          <div class="juris"><div class="t">China 35th Announcement Scope</div><div class="r" id="cnSrc"></div><div class="b" id="cnF"></div></div>
+          <div class="juris"><div class="t">American Time Proportion Allocation Method</div><div class="r" id="usSrc"></div><div class="b" id="usF"></div></div>
+        </div>
+        <div id="gap1" class="verdict v-info"></div>
+        <svg id="bar1" viewBox="0 0 520 150" role="img" aria-label="Comparison of domestic salary sources between China and the US"></svg>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Domestic Source</span><span><i style="background:var(--line)"></i>Foreign Sources</span></div>
+      </div>
+      <div class="card">
+        <h2>China&#x27;s taxable wage income for the current month</h2>
+        <div id="taxable" class="verdict v-warn"></div>
+        <ul class="steps" id="steps1"></ul>
+      </div>
+      <div class="card">
+        <h2>Exception for American business travelers</h2>
+        <label class="row"><span>Total number of days staying in the US that year</span><input type="number" id="ctDays" min="0" step="1"></label>
+        <label class="row"><span>Total labor remuneration in the US that year (in US dollars)</span><input type="number" id="ctPay" min="0" step="100"></label>
+        <label class="row"><span>Employer status</span>
+          <select id="ctEmp">
+            <option value="f">Foreign enterprises that do not engage in trade or business operations in the United States</option>
+            <option value="u">American enterprises&#x27; business locations outside the country</option>
+            <option value="x">Foreign companies or American companies that are engaged in trade or business operations in the United States</option>
+          </select></label>
+        <ul class="steps" id="ct"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Textbook scenarios</h2>
+        <div class="presets" id="p2"></div>
+      </div>
+      <div class="card">
+        <h2>Contracts and Tax Rates</h2>
+        <label class="row"><span>Contract price (CNY 10,000)</span><input type="number" id="P" min="1" step="1"></label>
+        <label class="row"><span>Direct costs (CNY 10,000)</span><input type="number" id="K" min="0" step="1"></label>
+        <label class="row"><span>Corporate income tax rate in China (%)</span><input type="number" id="t" min="0" max="50" step="1"></label>
+        <label class="row"><span>Tax withholding rate (%) for country A based on payment location</span><input type="number" id="w" min="0" max="50" step="1"></label>
+        <h3>performance of services arrangement</h3>
+        <label class="row"><span>Performance of services in Country A <span class="sliderval" id="sVal"></span></span></label>
+        <input type="range" id="s" min="0" max="100" step="1">
+        <label class="row"><span>Additional travel costs for on-site performance of services (CNY 10,000)<small>Only those performances of services that are greater than 0 will be counted; all parts that belong to overseas regions will not be counted.</small></span><input type="number" id="C" min="0" step="0.5"></label>
+        <label class="check"><input type="checkbox" id="pe"><span>If the presence exceeds 183 days, it constitutes a taxable business presence in Country A.<small>Country A will now tax based on net profits, instead of withholding taxes based on the total amount.</small></span></label>
+        <label class="row" id="hostRow"><span>Income tax rate (%) for company in Country A</span><input type="number" id="hr" min="0" max="50" step="1"></label>
+        <label class="check"><input type="checkbox" id="strict"><span>Strict reading<small>Only the tax credits that are determined to be of Chinese origin and are subject to withholding can be used for tax credit.</small></span></label>
+        <h3>Splitting and Pricing</h3>
+        <label class="row"><span>The license fees that were actually paid (CNY 10,000)</span><input type="number" id="R" min="0" step="1"></label>
+        <label class="row"><span>Costs related to licensing fees (CNY 10,000)</span><input type="number" id="Kr" min="0" step="1"></label>
+        <label class="row"><span>Grossed-up price: Target after-tax cash flow in units of CNY 10,000</span><input type="number" id="tgt" min="0" step="0.5"></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Result under the current performance of services</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="t">Foreign tax credit limit</div><div class="v" id="kLim"></div></div>
+          <div class="kpi"><div class="t">actual tax credit</div><div class="v" id="kCr"></div></div>
+          <div class="kpi"><div class="t">Comprehensive Effective Tax Rate</div><div class="v" id="kEtr"></div></div>
+          <div class="kpi"><div class="t">After-tax cash flow</div><div class="v" id="kCash"></div></div>
+        </div>
+        <div id="v2" class="verdict"></div>
+        <svg id="chart2" viewBox="0 0 520 250" role="img" aria-label="The change in the foreign tax credit limit and the proportion of taxes in Country A with respect to the performance of services"></svg>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Foreign tax credit limit</span><span><i style="background:var(--s2)"></i>Tax credits applicable in Country A</span><span><i style="background:var(--s3)"></i>After-tax cash flow</span></div>
+        <ul class="steps" id="steps2" style="margin-top:10px"></ul>
+      </div>
+      <div class="card">
+        <h2>Comparison of different performance of services ratios</h2>
+        <div class="tablewrap"><table id="tbl2"></table></div>
+        <p class="note">The comparison table uses the current parameters on the left side. Table 9-6 in the textbook assumes that the additional costs are zero and the business does not constitute a taxable operation.</p>
+      </div>
+      <div class="card">
+        <h2>Comparison of the three types of response tools</h2>
+        <div class="tablewrap"><table id="tbl3"></table></div>
+        <p class="note" id="baoshui"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Textbook scenarios</h2>
+        <div class="presets" id="p3"></div>
+      </div>
+      <div class="card">
+        <h2>Contract facts</h2>
+        <label class="row"><span>The main objects obtained by the payer</span>
+          <select id="q1">
+            <option value="work">A task completed by the other party according to our requirements</option>
+            <option value="tech">The right to use existing technical information or achievements</option>
+            <option value="goods">Ownership of equipment or goods</option>
+          </select></label>
+        <label class="row"><span>The right of attribution of work results</span>
+          <select id="q2">
+            <option value="payer">All rights reserved with the payer, and the provider does not retain any restrictions.</option>
+            <option value="provider">The provider retains the ownership, while the payer can only use it.</option>
+          </select></label>
+        <label class="check"><input type="checkbox" id="q4"><span>After-sales services or maintenance services within the warranty period under the goods sales category</span></label>
+        <label class="check"><input type="checkbox" id="q3"><span>Also assign personnel to provide support and guidance for the application of licensing technologies.</span></label>
+        <label class="check" id="q3peRow"><input type="checkbox" id="q3pe"><span>The services provided by the above-mentioned individuals constitute a permanent establishment.</span></label>
+        <label class="check" id="q3sepRow"><input type="checkbox" id="q3sep"><span>The contract has been priced separately for guidance services and can be distinguished accordingly.</span></label>
+        <label class="check" id="q5Row"><input type="checkbox" id="q5"><span>At the same time, provide services such as installation, debugging, and training.</span></label>
+        <label class="check" id="q6Row"><input type="checkbox" id="q6"><span>The contract clearly states the services&#x27; fees, and the pricing is reasonable.</span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Classification and Source Conclusions</h2>
+        <div id="v3" class="verdict"></div>
+        <div class="duo">
+          <div class="juris"><div class="t">Chinese caliber</div><div class="r" id="cnCls"></div><div class="b" id="cnSrcRule"></div></div>
+          <div class="juris"><div class="t">American Criterion and OECD Notes</div><div class="r" id="usCls"></div><div class="b" id="usSrcRule"></div></div>
+        </div>
+        <h3>Reasoning Steps</h3>
+        <ul class="steps" id="steps3"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>According to the Ministry of Finance and the State Taxation Administration&#x27;s Announcement No. 35 of 2019, State Taxation Bulletin No. 19 of 2010, State Taxation Official Letter No. 507 of 2009, Fiscal and Taxation Policy No. 125 of 2009, Article 861 of the U.S. Internal Revenue Code, and 26 C.F.R. § 1.861-4, as well as the United Nations Model Tax Convention Article 12A. The calculations are simplified for teaching purposes, and do not take into account the individual income tax rate table, value-added tax, exchange rates, and multi-year carryovers.</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+function fmt(x, d){ if(d === undefined) d = 2; var r = Math.round(x * Math.pow(10,d)) / Math.pow(10,d); return r.toLocaleString("en-US",{minimumFractionDigits:0, maximumFractionDigits:d}); }
+function pct(x, d){ return fmt(x * 100, d === undefined ? 2 : d) + "%"; }
+function li(cls, html){ return '<li class="' + cls + '">' + html + '</li>'; }
+function esc(s){ return String(s); }
+
+/* ---------- 主题与标签 ---------- */
+$("themeBtn").addEventListener("click", function(){
+  var r = document.documentElement;
+  var cur = r.getAttribute("data-theme");
+  var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme", dark ? "light" : "dark");
+  try { localStorage.setItem("ch9theme", dark ? "light" : "dark"); } catch(e) {}
+});
+try { var th = localStorage.getItem("ch9theme"); if(th) document.documentElement.setAttribute("data-theme", th); } catch(e) {}
+var tabs = document.querySelectorAll("nav.tabs button");
+Array.prototype.forEach.call(tabs, function(b){
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(tabs, function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("section.tab"), function(s){ s.classList.toggle("active", s.id === b.getAttribute("data-tab")); });
+  });
+});
+
+function setVals(o){
+  Object.keys(o).forEach(function(k){
+    var el = $(k); if(!el) return;
+    if(el.type === "checkbox") el.checked = !!o[k]; else el.value = o[k];
+  });
+}
+function presetBar(boxId, list, after){
+  var box = $(boxId); box.innerHTML = "";
+  list.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = p.name;
+    b.addEventListener("click", function(){ setVals(p.v); after(); });
+    box.appendChild(b);
+  });
+}
+
+/* ============ 标签页一 ============ */
+var P1 = [
+  {name:"Basic Situation Table 9-3, First Row", v:{sal:30000, cal:30, dFull:12, dPart:0, dFor:8, dVac:10, vacIn:false, stat:"b", domPay:50, exec:false, ctDays:12, ctPay:2400, ctEmp:"f"}},
+  {name:"Variant 1: Half a day for each entry and exit", v:{sal:30000, cal:30, dFull:10, dPart:2, dFor:8, dVac:10, vacIn:false, stat:"b", domPay:50, exec:false}},
+  {name:"Variant II: Leave during the period of working within the territory", v:{sal:30000, cal:30, dFull:12, dPart:0, dFor:8, dVac:10, vacIn:true, stat:"b", domPay:50, exec:false}},
+  {name:"Table 9-2: Within 90 days, half of the payment is made domestically", v:{sal:30000, cal:30, dFull:12, dPart:0, dFor:8, dVac:10, vacIn:false, stat:"a", domPay:50, exec:false}},
+  {name:"Table 9-2: Residents with less than six years of residence – pay half within the country", v:{sal:30000, cal:30, dFull:12, dPart:0, dFor:8, dVac:10, vacIn:false, stat:"c", domPay:50, exec:false}},
+  {name:"9.2.3 Vice President of Technology", v:{sal:30000, cal:30, dFull:12, dPart:0, dFor:8, dVac:10, vacIn:false, stat:"a", domPay:50, exec:true}},
+  {name:"Self-test 2: Chen Lei, May", v:{sal:31000, cal:31, dFull:11, dPart:0, dFor:11, dVac:9, vacIn:false, stat:"a", domPay:40, exec:false}},
+  {name:"9.2.6 Lin Zhou visited the United States three times", v:{ctDays:30, ctPay:3600, ctEmp:"f"}}
+];
+function calc1(){
+  var S = Math.max(0, num("sal")), D = Math.max(1, num("cal"));
+  var full = Math.max(0, num("dFull")), part = Math.max(0, num("dPart")), fw = Math.max(0, num("dFor")), vac = Math.max(0, num("dVac"));
+  var vacIn = $("vacIn").checked;
+  var cnDays = full + 0.5 * part + (vacIn ? vac : 0);
+  var warn = "";
+  if(cnDays > D){ warn = "If the number of working days within China exceeds the number of calendar days in the current month, please check your input."; cnDays = D; }
+  if(full + part + fw + vac > D) warn = "The total number of days for various categories exceeds the number of days in the Gregorian calendar of the current month. Please check your input.";
+  var cnSrc = S * cnDays / D;
+  var usDays = full + part, usTot = full + part + fw;
+  var usSrc = usTot > 0 ? S * usDays / usTot : 0;
+  $("cnSrc").textContent = `CNY ${fmt(cnSrc, 0)}`;
+  $("cnF").textContent = `${fmt(S,0)} × ${fmt(cnDays,1)} ÷ ${fmt(D,0)}. Domestic share: ${pct(cnDays / D, 1)}`;
+  $("usSrc").textContent = `CNY ${fmt(usSrc, 0)}`;
+  $("usF").textContent = `${fmt(S,0)} × ${fmt(usDays,0)} ÷ ${fmt(usTot,0)}. Domestic share: ${pct(usTot ? usDays / usTot : 0, 1)}`;
+  var g = usSrc - cnSrc;
+  $("gap1").innerHTML = (warn ? warn + "<br>" : "") + " The difference between the two measurements " + fmt(Math.abs(g),0) + " Yuan, accounts for the monthly salary " + pct(S ? Math.abs(g)/S : 0, 1) +
+    "<small>The denominator of China is... " + fmt(D,0) + " One Gregorian day, the American denominator " + fmt(usTot,0) + " working day. " +
+    (part ? "On the day of entry and exit, China counts it as half a day, while the United States counts it as one day." : "") + (vacIn ? "Leisure time during working hours within China is only counted as part of the Chinese jurisdiction." : "In China, holidays only count as a denominator; in the United States, they don’t count at all.") + "</small>";
+  drawBar1(cnSrc, usSrc, S);
+
+  /* 应税收入额 */
+  var stat = $("stat").value, dp = Math.min(100, Math.max(0, num("domPay"))) / 100, fp = 1 - dp, exec = $("exec").checked;
+  var forDays = D - cnDays, tx = 0, f = "", steps = [];
+  steps.push(li("info", `Step 1. Domestic workdays: ${fmt(cnDays,1)}. The remaining calendar days count as ${fmt(forDays,1)} foreign workdays.`));
+  if(stat === "a"){
+    if(exec){ tx = S * dp; f = `${fmt(S,0)} × ${pct(dp,0)} = CNY ${fmt(tx,0)}`; steps.push(li("warn", "Step 2: If senior management personnel reside in China for no more than 90 days, all remuneration paid or borne by domestic resident enterprises shall originate from within China and be subject to taxation. There is no need to apply the days-based ratio.")); }
+    else { tx = S * dp * cnDays / D; f = `${fmt(S,0)} × ${pct(dp,0)} × ${fmt(cnDays,1)} ÷ ${fmt(D,0)} = CNY ${fmt(tx,0)}`; steps.push(li("pass", "Step 2: If the residence does not exceed 90 days, the portion of the domestic salary paid by foreign employers and not borne by domestic entities is exempt from taxation. Only the portion paid domestically is subject to taxation.")); }
+  } else if(stat === "b"){
+    if(exec){ tx = S * (1 - fp * forDays / D); f = `${fmt(S,0)} × (1 − ${pct(fp,0)} × ${fmt(forDays,1)} ÷ ${fmt(D,0)}) = CNY ${fmt(tx,0)}`; steps.push(li("warn", "Step 2: If senior management personnel reside for more than 90 days but less than 183 days, only the portion of their income earned during their time working abroad and paid from overseas will not be taxed.")); }
+    else { tx = S * cnDays / D; f = `${fmt(S,0)} × ${fmt(cnDays,1)} ÷ ${fmt(D,0)} = CNY ${fmt(tx,0)}`; steps.push(li("info", "Step 2: If the period of residence is more than 90 days but less than 183 days, the salary during the period of work within China is subject to taxation, regardless of who pays it. The salary during the period of work outside China is not taxed.")); }
+  } else if(stat === "c"){
+    tx = S * (1 - fp * forDays / D); f = `${fmt(S,0)} × (1 − ${pct(fp,0)} × ${fmt(forDays,1)} ÷ ${fmt(D,0)}) = CNY ${fmt(tx,0)}`;
+    steps.push(li("info", "In the second step, for individual residents who have not lived in China for six consecutive years, only the portion of income that comes from work abroad and is paid overseas is exempt from taxation."));
+  } else {
+    tx = S; f = `CNY ${fmt(S,0)}`; steps.push(li("fail", "Step 2: If a resident individual has been a resident for six consecutive years, all wages, whether within or outside the territory of the country, are subject to taxation."));
+  }
+  steps.push(li("info", "Step 3: The taxable income amount is then taxed according to the tax rates applicable to non-residents or residents. The amount of tax to be paid is not calculated on this page. It is important to distinguish between the concept of the place of origin and the scope of taxation."));
+  $("taxable").innerHTML = "Monthly taxable salary income " + fmt(tx,0) + " CNY<small>" + f + "</small>";
+  $("steps1").innerHTML = steps.join("");
+
+  /* 商业旅行例外 */
+  var cd = num("ctDays"), cp = num("ctPay"), ce = $("ctEmp").value;
+  var c1 = cd <= 90, c2 = cp <= 3000, c3 = ce !== "x";
+  var ok = c1 && c2 && c3;
+  $("ct").innerHTML = li(c1 ? "pass" : "fail", `U.S. stay: ${fmt(cd,0)} days (maximum 90).`) +
+    li(c2 ? "pass" : "fail", `Pay for U.S. services: USD ${fmt(cp,0)} (maximum USD 3,000).`) +
+    li(c3 ? "pass" : "fail", "Condition 3: Working for a foreign employer that does not engage in trade or business operations in the United States, or for an overseas business location of a U.S. company") +
+    li(ok ? "pass" : "fail", ok ? "Conclusion: If all three conditions are met simultaneously, this remuneration shall be regarded as income originating outside the United States, and will not be subject to taxation in the United States." : "Conclusion: The exception does not apply. In the United States, all services income is considered to be income of American origin, rather than just the portion that exceeds the threshold. For more information on the provisions regarding employed income under the agreements, please refer to Chapter 13.");
+}
+function drawBar1(cn, us, S){
+  var svg = $("bar1"), W = 520, x0 = 92, bw = W - x0 - 20, h = 34;
+  var rows = [["Chinese caliber", cn], ["U.S. rules", us]];
+  var out = "";
+  rows.forEach(function(r, i){
+    var y = 22 + i * 58, frac = S > 0 ? Math.min(1, r[1] / S) : 0;
+    out += '<text x="0" y="' + (y + 22) + '" style="fill:var(--ink);font-size:13px">' + r[0] + '</text>';
+    out += '<rect x="' + x0 + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="4" style="fill:var(--line)"></rect>';
+    out += '<rect x="' + x0 + '" y="' + y + '" width="' + (bw * frac) + '" height="' + h + '" rx="4" style="fill:var(--s1)"></rect>';
+    out += '<text x="' + (x0 + 6) + '" y="' + (y + 22) + '" style="fill:#fff;font-size:12px;font-weight:600">' + fmt(r[1],0) + ' CNY ' + pct(frac,1) + '</text>';
+  });
+  svg.innerHTML = out;
+}
+["sal","cal","dFull","dPart","dFor","dVac","vacIn","stat","domPay","exec","ctDays","ctPay","ctEmp"].forEach(function(id){ $(id).addEventListener("input", calc1); $(id).addEventListener("change", calc1); });
+presetBar("p1", P1, calc1);
+
+/* ============ 标签页二 ============ */
+var D2 = {P:100, K:40, t:25, w:10, s:0, C:0, pe:false, hr:30, strict:false, R:40, Kr:10, tgt:45};
+var P2 = [
+  {name:"Table 9-6 All Remote Delivery Cases", v:{P:100,K:40,t:25,w:10,s:0,C:0,pe:false,hr:30,strict:false}},
+  {name:"Table 9-6 40% overseas", v:{P:100,K:40,t:25,w:10,s:40,C:0,pe:false,strict:false}},
+  {name:"Table 9-6 67% near the critical point", v:{P:100,K:40,t:25,w:10,s:67,C:0,pe:false,strict:false}},
+  {name:"9.4.2 Strict Reading", v:{P:100,K:40,t:25,w:10,s:67,C:0,pe:false,strict:true}},
+  {name:"9.5.2 80% of the work is done on-site; 80,000 in travel expenses", v:{P:100,K:40,t:25,w:10,s:80,C:8,pe:false,strict:false}},
+  {name:"9.5.2 Elements of a taxable business", v:{P:100,K:40,t:25,w:10,s:80,C:8,pe:true,hr:30,strict:false}},
+  {name:"Table 9-7 Chapter 2: Orders with Low Gross Profit", v:{P:100,K:80,t:25,w:10,s:100,C:0,pe:false,strict:false}},
+  {name:"Self-test 3: Withholding rate of 12%", v:{P:100,K:40,t:25,w:12,s:50,C:0,pe:false,strict:false,tgt:45}}
+];
+function model(p, s){
+  /* s 为0至1之间的境外履约比例 */
+  var C = s > 0 ? p.C : 0;
+  var profit = p.P - p.K - C;
+  var fi = Math.max(0, (p.P - p.K) * s - C);
+  var lim = p.t * fi;
+  var host, cred;
+  if(p.pe && s > 0){ host = p.hr * fi; cred = Math.min(host, lim); }
+  else { host = p.w * p.P; var elig = p.strict ? p.w * p.P * s : host; cred = Math.min(elig, lim); }
+  var cnPre = p.t * profit;
+  var cnPay = Math.max(0, cnPre - cred);
+  var total = host + cnPay;
+  var cash = profit - total;
+  return {C:C, profit:profit, fi:fi, lim:lim, host:host, cred:cred, cnPre:cnPre, cnPay:cnPay, total:total, cash:cash, etr: profit > 0 ? total / profit : 0, nc: host - cred};
+}
+function params(){
+  return {P:Math.max(0.01,num("P")), K:num("K"), t:num("t")/100, w:num("w")/100, C:Math.max(0,num("C")), pe:$("pe").checked, hr:num("hr")/100, strict:$("strict").checked};
+}
+function calc2(){
+  var p = params(), s = num("s") / 100;
+  $("sVal").textContent = pct(s, 0);
+  $("hostRow").classList.toggle("hidden", !p.pe);
+  var m = model(p, s);
+  $("kLim").textContent = `${fmt(m.lim)} × 10,000`;
+  $("kCr").textContent = `${fmt(m.cred)} × 10,000`;
+  $("kEtr").textContent = pct(m.etr);
+  $("kCash").textContent = `${fmt(m.cash)} × 10,000`;
+  /* 临界比例 */
+  var crit = null, base = p.P - p.K;
+  if(!p.pe && !p.strict && p.t > 0 && base > 0){ crit = (p.w * p.P / p.t + p.C) / base; if(p.C === 0) crit = p.w * p.P / (p.t * base); }
+  var v = $("v2");
+  if(m.nc > 1e-9){
+    v.className = "verdict v-bad";
+    v.innerHTML = "There is " + fmt(m.nc) + " The tax payments of Country A in units of CNY 10,000 cannot be used as a tax credit in China " + "<small>" +
+      (s === 0 ? "All remote deliveries are considered to be domestic sources in China. In this case, the foreign tax credit limit is zero, which results in a source conflict." : (m.fi > 0 && m.lim < m.host ? "The overseas income of China is not sufficient to cover all the taxes owed by Country A." : "")) +
+      (crit !== null ? (crit <= 1 ? `The break-even share performed abroad under these assumptions is ${pct(crit)}.` : " When the critical ratio exceeds 100%, even if all services are performed on-site, the tax payment will not be sufficient. The main problem lies in the difference in the tax calculation basis or the high withholding rate.") : "") + "</small>";
+  } else {
+    v.className = "verdict v-ok";
+    v.innerHTML = "The taxes of Country A have all been credited as tax credits " + "<small>The combined tax burden of the two countries is equal to the tax amount under China&#x27;s tax rate. " + (crit !== null ? `The break-even share performed abroad is ${pct(Math.min(1,crit))}.` : "") + "</small>";
+  }
+  var st = [];
+  st.push(li("info", `Foreign-source taxable income = (${fmt(p.P)} − ${fmt(p.K)}) × ${pct(s,0)}${(m.C ? " − " + fmt(m.C) : "")} = ${fmt(m.fi)} (CNY 10,000).`));
+  st.push(li("info", `Credit limit = ${fmt(m.fi)} × ${pct(p.t,0)} = ${fmt(m.lim)} (CNY 10,000).`));
+  st.push(li(p.pe && s > 0 ? "warn" : "info", `${(p.pe && s > 0 ? `Country A taxes net profit: ${fmt(m.fi)} × ${pct(p.hr,0)}` : `Country A withholds on gross receipts: ${fmt(p.P)} × ${pct(p.w,0)}`)} = ${fmt(m.host)} (CNY 10,000)${(p.strict && !(p.pe && s > 0) ? `; under the strict reading only ${fmt(p.w * p.P * s)} × CNY 10,000 qualifies for credit` : "")}`));
+  st.push(li(m.nc > 1e-9 ? "fail" : "pass", `Allowable credit: ${fmt(m.cred)}. Chinese tax due = ${fmt(m.profit)} × ${pct(p.t,0)} − ${fmt(m.cred)} = ${fmt(m.cnPay)} (CNY 10,000).`));
+  st.push(li("info", `Combined tax: ${fmt(m.total)}. After-tax cash flow = ${fmt(m.profit)} − ${fmt(m.total)} = ${fmt(m.cash)} (CNY 10,000).`));
+  $("steps2").innerHTML = st.join("");
+  drawChart2(p, s);
+  /* 对照表 */
+  var ss = [0, 0.4, 0.5, 2/3, 1];
+  var h = '<tr><th>Proportion of performance abroad</th><th class="num">Foreign Income</th><th class="num">Foreign tax credit limit</th><th class="num">actual tax credit</th><th class="num">China should pay</th><th class="num">The combined total of the two countries</th><th class="num">Comprehensive Tax Rate</th><th class="num">After-tax cash flow</th></tr>';
+  ss.forEach(function(x){
+    var r = model(p, x);
+    h += '<tr' + (Math.abs(x - s) < 0.006 ? ' class="em"' : '') + '><td>' + (Math.abs(x - 2/3) < 1e-6 ? "66.67%" : pct(x,0)) + '</td><td class="num">' + fmt(r.fi) + '</td><td class="num">' + fmt(r.lim) + '</td><td class="num">' + fmt(r.cred) + '</td><td class="num">' + fmt(r.cnPay) + '</td><td class="num">' + fmt(r.total) + '</td><td class="num">' + pct(r.etr) + '</td><td class="num">' + fmt(r.cash) + '</td></tr>';
+  });
+  $("tbl2").innerHTML = h;
+  /* 三种工具 */
+  var base0 = model({P:p.P,K:p.K,t:p.t,w:p.w,C:0,pe:false,hr:p.hr,strict:p.strict}, 0);
+  var onsite = model(p, s);
+  var R = Math.min(p.P, Math.max(0, num("R"))), Kr = Math.max(0, num("Kr"));
+  var prof = p.P - p.K, fiR = Math.max(0, R - Kr), limR = p.t * fiR, hostR = p.w * p.P;
+  var eligR = p.strict ? p.w * R : hostR, crR = Math.min(eligR, limR), cnR = Math.max(0, p.t * prof - crR), totR = hostR + cnR, cashR = prof - totR;
+  var tgt = num("tgt"), den = 1 - p.w - p.t, Pg = den > 0 ? (tgt + p.K * (1 - p.t)) / den : NaN;
+  var hostG = p.w * Pg, cnG = p.t * (Pg - p.K), totG = hostG + cnG, cashG = Pg - p.K - totG;
+  var t3 = '<tr><th>solution</th><th class="num">contract price</th><th class="num">Taxes in Country A</th><th class="num">China should pay</th><th class="num">The combined total of the two countries</th><th class="num">After-tax cash flow</th></tr>';
+  t3 += row3("Baseline: All remote delivery", p.P, base0.host, base0.cnPay, base0.total, base0.cash);
+  t3 += row3(`On-site performance: ${pct(s,0)}${(p.C ? `; travel: ${fmt(p.C)} × CNY 10,000` : "")}${(p.pe ? " taxable business exists" : "")}`, p.P, onsite.host, onsite.cnPay, onsite.total, onsite.cash);
+  t3 += row3(`Unbundled price: licence ${fmt(R)}, remote services ${fmt(p.P - R)} (CNY 10,000)`, p.P, hostR, cnR, totR, cashR);
+  t3 += isFinite(Pg) ? row3("Grossed-up price for all remote deliveries", Pg, hostG, cnG, totG, cashG) : '<tr><td colspan="6">The combined rate of withholding and China&#x27;s tax rate is not less than 100%, and it is not possible to achieve this goal by increasing prices.</td></tr>';
+  $("tbl3").innerHTML = t3;
+  var Pb = p.P / (1 - p.w), cnB = p.t * (Pb - p.K), cashB = p.P - p.K - cnB;
+  $("baoshui").textContent = `The gross-up factor is 1 − ${pct(p.w,0)} − ${pct(p.t,0)} = ${fmt(den,2)}, requiring a price increase of ${(isFinite(Pg) ? pct(Pg / p.P - 1) : "Unable to calculate")}. Under a tax-paid clause, the customer pays ${fmt(p.P)} net of tax. Withholding is calculated on ${fmt(Pb)}, which China recognizes as revenue. Kangda retains about ${fmt(cashB)} after tax, below the grossed-up-price scenario. Amounts are in CNY 10,000. Unbundling requires a genuine parameter library and supportable prices.`;
+}
+function row3(n, P, h, c, t, cash){
+  return '<tr><td>' + n + '</td><td class="num">' + fmt(P) + '</td><td class="num">' + fmt(h) + '</td><td class="num">' + fmt(c) + '</td><td class="num">' + fmt(t) + '</td><td class="num">' + fmt(cash) + '</td></tr>';
+}
+function drawChart2(p, sNow){
+  var svg = $("chart2"), W = 520, H = 250, L = 44, R = 16, T = 14, B = 34;
+  var pw = W - L - R, ph = H - T - B, N = 100, pts = [];
+  var ymax = 0;
+  for(var i = 0; i <= N; i++){ var s = i / N, m = model(p, s); var elig = (p.pe && s > 0) ? m.host : (p.strict ? p.w * p.P * s : m.host); pts.push({s:s, lim:m.lim, tax:elig, cash:m.cash}); ymax = Math.max(ymax, m.lim, elig, m.cash); }
+  ymax = Math.max(1, Math.ceil(ymax / 10) * 10);
+  var X = function(s){ return L + pw * s; }, Y = function(v){ return T + ph * (1 - Math.max(0, v) / ymax); };
+  var out = "";
+  for(var g = 0; g <= 5; g++){ var v = ymax * g / 5, y = Y(v); out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--line)"></line><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(v,0) + '</text>'; }
+  for(var k = 0; k <= 4; k++){ var xx = X(k / 4); out += '<text x="' + xx + '" y="' + (H - 14) + '" text-anchor="middle">' + (k * 25) + '%</text>'; }
+  out += '<text x="' + (L + pw / 2) + '" y="' + (H - 1) + '" text-anchor="middle">The performance of services in Country A, with units of CNY 10,000 on the vertical axis</text>';
+  function path(key, color){ var d = ""; pts.forEach(function(q, j){ d += (j ? "L" : "M") + X(q.s).toFixed(1) + " " + Y(q[key]).toFixed(1); }); return '<path d="' + d + '" fill="none" stroke-width="2.2" style="stroke:' + color + '"></path>'; }
+  out += path("lim", "var(--s1)") + path("tax", "var(--s2)") + path("cash", "var(--s3)");
+  out += '<line x1="' + X(sNow) + '" x2="' + X(sNow) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke-dasharray="4 3" style="stroke:var(--muted)"></line>';
+  var mNow = model(p, sNow);
+  out += '<circle cx="' + X(sNow) + '" cy="' + Y(mNow.cash) + '" r="4" style="fill:var(--s3)"></circle>';
+  svg.innerHTML = out;
+}
+["P","K","t","w","s","C","pe","hr","strict","R","Kr","tgt"].forEach(function(id){ $(id).addEventListener("input", calc2); $(id).addEventListener("change", calc2); });
+presetBar("p2", P2, calc2);
+
+/* ============ 标签页三 ============ */
+var P3 = [
+  {name:"Table 9-1 Welding Defect Rate Diagnosis Report", v:{q1:"work", q2:"payer", q3:false, q3pe:false, q3sep:false, q4:false, q5:false, q6:false}},
+  {name:"Table 9-1: List of Permitted Welding Parameters", v:{q1:"tech", q2:"provider", q3:false, q3pe:false, q3sep:false, q4:false, q5:false, q6:false}},
+  {name:"Table 9-1: Licensing and Staffing for Guidance", v:{q1:"tech", q2:"provider", q3:true, q3pe:false, q3sep:true, q4:false, q5:false, q6:false}},
+  {name:"Table 9-1 Bangalor R&D Outsourcing", v:{q1:"work", q2:"payer", q3:false, q3pe:false, q3sep:false, q4:false, q5:false, q6:false}},
+  {name:"9.1.3 Customized results, but the provider retains the ownership", v:{q1:"work", q2:"provider", q3:false, q3pe:false, q3sep:false, q4:false, q5:false, q6:false}},
+  {name:"9.1.4 Equipment with accompanying installations not listed separately", v:{q1:"goods", q2:"payer", q3:false, q3pe:false, q3sep:false, q4:false, q5:true, q6:false}},
+  {name:"Self-test 1: Warranty Period Repairs", v:{q1:"work", q2:"payer", q3:false, q3pe:false, q3sep:false, q4:true, q5:false, q6:false}},
+  {name:"9.1.3 Boulez conducting recordings", v:{q1:"work", q2:"payer", q3:false, q3pe:false, q3sep:false, q4:false, q5:false, q6:false}}
+];
+var SRC = {
+  svc: ["Place of services", "In practice, §861(a)(3)"],
+  roy: ["The location of the enterprise or institution that bears and pays the income; Article 7, Item (5) of the implementation regulations", "Authorized use of rights, §861(a)(4)"],
+  goods: ["The place where the transaction activities take place, Article 7, Item (1) of the regulations", "Self-produced inventory is recorded based on the place of production, while purchased inventory is recorded based on the place of ownership transfer."],
+  biz: ["Operating profit, when there is a permanent establishment, is calculated based on the attributable profit", "Operating profit, Article 7 of the agreement"]
+};
+function calc3(){
+  var q1 = $("q1").value, q2 = $("q2").value, q3 = $("q3").checked, q3pe = $("q3pe").checked, q3sep = $("q3sep").checked, q4 = $("q4").checked, q5 = $("q5").checked, q6 = $("q6").checked;
+  $("q3peRow").classList.toggle("hidden", !(q1 === "tech" && q3));
+  $("q3sepRow").classList.toggle("hidden", !(q1 === "tech" && q3 && q3pe));
+  $("q5Row").classList.toggle("hidden", q1 !== "goods");
+  $("q6Row").classList.toggle("hidden", !(q1 === "goods" && q5));
+  var st = [], cn = "", us = "", cnR = "", usR = "", vc = "v-info", vt = "", vs = "";
+  if(q4){
+    cn = "income from services"; us = "income from services"; cnR = SRC.svc[0]; usR = SRC.svc[1]; vc = "v-ok";
+    st.push(li("pass", "In the first inspection, the services provided during the after-sales service or product warranty period are clearly classified as services, and according to Document No. 507, they do not fall under royalties."));
+    st.push(li("info", "Check two: Separate the cost of equipment from the goods price, to avoid it being absorbed into the goods price or being withheld as a technology license fee."));
+    vt = "Treat as services"; vs = "The location of the maintenance personnel is determined based on their actual workplace.";
+  } else if(q1 === "goods"){
+    cn = "Income from the sale of goods"; us = "Income from the sale of goods"; cnR = SRC.goods[0]; usR = SRC.goods[1];
+    st.push(li("info", "Check 1: The payer obtains ownership of the equipment or goods; the transaction is a sale of goods."));
+    if(q5){
+      cn = "The sale of goods and services should be characterized separately."; us = "The sale of goods and services should be characterized separately."; cnR = "For goods, refer to the location where the transaction activities take place; for installation and debugging, refer to the location where the services are provided."; usR = "Goods are categorized according to inventory rules, while services are categorized according to the place of performance of services";
+      if(q6){ vc = "v-ok"; vt = "Itemized characterization is feasible"; vs = "The service fees have been clearly stated, and the pricing is reasonable. The source of funds will be determined according to each respective rule."; st.push(li("pass", "Inspection II: The contract clearly states the service fees, and the pricing is reasonable. The installation and debugging services are treated as separate services with corresponding fees.")); }
+      else { vc = "v-warn"; vt = "An incidental service remains a service even when the contract gives only a total price"; vs = "When foreign enterprises come to China, Article 6 of Document No. 19 allows for the determination of services income based on similar business practices. In the absence of such standards, the principle is to set the fee at no less than 10% of the total contract price.";
+        st.push(li("fail", "Inspection II: If the contract does not specify the service price or the pricing is unreasonable, the tax authorities can determine the service portion from the total price."));
+        st.push(li("warn", "Test 3: When Kangda exports equipment and requires installation overseas, it should also be itemized in the contract. Otherwise, it will be difficult to prove the income from services overseas, which will affect the foreign tax credit limit.")); }
+    } else { vc = "v-ok"; vt = "Treat as income from the sale of goods"; vs = "For the sale of goods without services, see the rules of origin in Chapter 12."; }
+  } else if(q1 === "work"){
+    st.push(li("info", "Check 1: The payment recipient is purchasing a service that is completed according to the client's needs."));
+    if(q2 === "payer"){
+      cn = "income from services"; us = "income from services"; cnR = SRC.svc[0]; usR = SRC.svc[1]; vc = "v-ok";
+      st.push(li("pass", "In the second inspection, the results belong entirely to the paying party, and the provider does not retain the right to license the use to others. In the Boulez case, the compensation calculated based on sales volume does not change the nature of the services provided."));
+      st.push(li("info", "Test 3: The place of origin depends on where the work is performed. In cases of remote delivery, the rules regarding the place of payment may still result in tax deductions, leading to a conflict in the source of income. See page 2 for details."));
+      vt = "Treat as services"; vs = "The provider utilizes specialized knowledge in the service, but does not transfer or license the technology.";
+    } else {
+      cn = "royalties"; us = "royalties"; cnR = SRC.roy[0]; usR = SRC.roy[1]; vc = "v-warn";
+      st.push(li("fail", "Test 2: If the results fall within the scope of royalties, the provider retains ownership, while the payer only has the right to use them. Document No. 507 stipulates that income from such services is considered royalties."));
+      vt = "The results of the service are classified as royalties"; vs = "The rights structure of a contract determines its nature, rather than the level of technical complexity.";
+    }
+  } else {
+    cn = "royalties"; us = "royalties"; cnR = SRC.roy[0]; usR = SRC.roy[1]; vc = "v-warn";
+    st.push(li("fail", "Test 1: The licensee obtains the right to use existing technical information, while the licensor retains the ownership of the technology, which falls under the category of proprietary technology licensing."));
+    if(q3){
+      if(q3pe && q3sep){ cn = "The licensing fee is equivalent to royalties, and the guidance services are based on business profits."; us = "The licensing fee is considered royalties, and the guidance services are classified as services."; cnR = "The licensing fee depends on the party responsible for the payment. The service part belongs to the permanent establishment."; usR = "The licensing fee depends on the place of use, while the services depend on the place of performance of services.";
+        st.push(li("info", "Inspection II: The provision of guidance by employees constitutes a permanent establishment, and if the contract can be distinguished, the service part is subject to the terms of business profit.")); vt = "Qualify separately"; vs = "The determination of permanent establishments is covered in Chapter 14."; }
+      else if(q3pe && !q3sep){ cn = "Total royalties"; st.push(li("fail", "Test 2: If it constitutes a permanent establishment but is not clearly distinguished or the distinction is unclear, Article 507 stipulates that it should be taxed based on royalties.")); vt = "Taxed entirely based on royalties"; vs = "It must be priced separately, and the records of personnel hours should be kept separately."; vc = "v-bad"; }
+      else { cn = "The guidance fee is considered part of royalties when granted"; st.push(li("fail", "Test 2: The provision of guidance to licensees, whether charged separately or included in the technology price, is considered a royalties.")); vt = "The guidance fee cannot be treated as a separate service."; vs = "When splitting contracts, this portion should be included in the licensing fee."; }
+    } else { vt = "Treat as royalties"; vs = "In China, the burden is borne by the paying party; in the United States, it is borne by the place of use. A source conflict may occur when these two aspects are misaligned, as discussed in Chapter 11."; }
+  }
+  $("v3").className = "verdict " + vc;
+  $("v3").innerHTML = vt + "<small>" + vs + "</small>";
+  $("cnCls").textContent = cn; $("usCls").textContent = us;
+  $("cnSrcRule").textContent = `Source: ${cnR}`; $("usSrcRule").textContent = `Source: ${usR}`;
+  $("steps3").innerHTML = st.join("");
+}
+["q1","q2","q3","q3pe","q3sep","q4","q5","q6"].forEach(function(id){ $(id).addEventListener("input", calc3); $(id).addEventListener("change", calc3); });
+presetBar("p3", P3, calc3);
+
+/* ---------- 默认值 ---------- */
+function resetAll(){
+  setVals(P1[0].v); setVals(D2); setVals(P3[0].v);
+  calc1(); calc2(); calc3();
+}
+$("resetAll").addEventListener("click", resetAll);
+resetAll();
+window.__ch9 = {model:model};
+})();
+</script>
+</body>
+</html>

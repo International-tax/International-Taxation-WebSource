@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11章 无形资产交易的所得定性与来源地模拟器（Opus 版）</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+  --c-host:#c0612b; --c-cn:#1f5f8b; --c-cash:#1d7a46;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+    --c-host:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+  --c-host:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+select{width:250px}
+input[type=number]{width:170px}
+input[type=number],select{max-width:52vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:17px;font-weight:700;margin:2px 0}
+.juris .b{font-size:12px;color:var(--muted)}
+.juris.dom .r{color:var(--bad)}
+.juris.for .r{color:var(--ok)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--accent-soft)}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.steps li.warn{border-left-color:var(--warn)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.err{color:var(--bad);font-size:13px}
+.hidden{display:none !important}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-11.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <h1>第11章 无形资产交易的所得定性与来源地模拟器（Opus 版）</h1>
+  <p>先定性、后定源。判定有形财产租金、特许权使用费、服务与软件/云交易的边界，测算康达对德慕尼黑客户200万元混合合同拆分前后的税后现金流与含税报价临界值，对照中美来源地冲突与层叠许可。数据均为教学示例。</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">恢复教材默认算例</button>
+    <button class="btn" id="themeBtn" type="button">切换深浅色</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">一 无形资产、软件与云交易定性判定器</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">二 康达对德混合合同拆分与税后现金流</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">三 租金与特许权使用费来源冲突与层叠许可</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>交易事实</h2>
+        <div class="presets" id="p1"></div>
+        <label class="row"><span>交易标的</span>
+          <select id="subj">
+            <option value="report">定制报告</option>
+            <option value="knowhow">专有技术</option>
+            <option value="download">软件下载</option>
+            <option value="saas">SaaS 云订阅</option>
+            <option value="lease">设备租赁</option>
+          </select></label>
+        <label class="row"><span>是否转移全部实质性权利</span>
+          <select id="own">
+            <option value="no">否，提供方保留权利或财产</option>
+            <option value="yes">是，全部实质性权利一并转移</option>
+          </select></label>
+        <label class="row"><span>是否授予商业复制改编权</span>
+          <select id="copy">
+            <option value="no">否，仅供客户自己使用</option>
+            <option value="yes">是，可向公众复制发行或改编后发行</option>
+          </select></label>
+        <label class="row"><span>主要履约特征</span>
+          <select id="feat">
+            <option value="selfuse">客户自行使用交付的成果或信息</option>
+            <option value="staff">提供方人员持续投入并对结果负责</option>
+            <option value="online">客户在线访问提供方控制的资源</option>
+            <option value="possess">客户占有并控制有形资产</option>
+          </select></label>
+        <div id="dlExtra">
+          <label class="check"><input type="checkbox" id="emb"><span>软件随设备交付，只能用于驱动该设备<small>嵌入式控制软件，见正文11.3.2节</small></span></label>
+        </div>
+        <div id="khExtra">
+          <label class="check"><input type="checkbox" id="guide"><span>许可人派员指导许可技术投入使用<small>国税函〔2009〕507号第五条</small></span></label>
+          <label class="check"><input type="checkbox" id="guidePE"><span>派员活动已构成常设机构</span></label>
+        </div>
+        <p class="note">判定结果为教学初判，真实交易还需核对具体税收协定条文（如中德协定第12条）和东道国国内法。</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>定性结论与税务后果</h2>
+        <div id="v1"></div>
+        <div class="duo" id="duo1"></div>
+        <h3>推理步骤与核查要点</h3>
+        <ul class="steps" id="steps1"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>康达对德混合合同与税率参数</h2>
+        <div class="presets" id="p2"></div>
+        <label class="row"><span>合同总价（万元）</span><input type="number" id="P" step="1" min="0"></label>
+        <label class="row"><span>设备及嵌入式软件占比（%）</span><input type="number" id="shE" step="1" min="0" max="100"></label>
+        <label class="row"><span>工艺参数库许可费占比（%）</span><input type="number" id="shL" step="1" min="0" max="100"></label>
+        <label class="row"><span>技术服务占比（%，自动）</span><input type="number" id="shS" disabled></label>
+        <label class="row"><span>设备及嵌入式软件成本（万元）</span><input type="number" id="cE" step="0.5" min="0"></label>
+        <label class="row"><span>许可相关分摊成本（万元）</span><input type="number" id="cL" step="0.5" min="0"></label>
+        <label class="row"><span>技术服务总成本（万元）</span><input type="number" id="cS" step="0.5" min="0"></label>
+        <label class="row"><span>技术服务中德国现场履约比例（%）</span><input type="number" id="on" step="5" min="0" max="100"></label>
+        <h3>德国扣缴参数（中德协定）</h3>
+        <label class="row"><span>特许权使用费协定限税率（%，设备租金可填6）</span><input type="number" id="r" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>服务费扣缴率（%，无常设机构填0）</span><input type="number" id="s" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>未拆分时德国整体扣缴率（%）</span><input type="number" id="u" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>未拆分时扣缴基数</span>
+          <select id="ubase"><option value="all">合同全额</option><option value="noE">扣除设备后的金额</option></select></label>
+        <h3>康达杭州母公司</h3>
+        <label class="row"><span>企业所得税税率（%）</span><input type="number" id="t" step="1" min="0" max="50"></label>
+        <label class="check"><input type="checkbox" id="cloudRoy"><span>拆分后德国仍把远程云运维按权利使用扣缴<small>表11-2方案C，扣缴率取特许权使用费限税率</small></span></label>
+        <label class="check"><input type="checkbox" id="strict"><span>法定口径（财税〔2009〕125号第四条）<small>按税收协定不应征收的境外税款（如未构PE的现场服务被扣税款）不予抵免</small></span></label>
+        <p class="err" id="err2"></p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>未拆分（方案A）与拆分方案（方案B/C）对比</h2>
+        <div class="kpis" id="kpi2"></div>
+        <div id="chart2"></div>
+        <div class="legend"><span><i style="background:var(--c-host)"></i>德国扣缴</span><span><i style="background:var(--c-cn)"></i>中国实缴</span><span><i style="background:var(--c-cash)"></i>税后现金流</span></div>
+        <div class="tablewrap" style="margin-top:12px"><table id="tbl2"></table></div>
+        <h3>计算步骤与含税报价临界值</h3>
+        <ul class="steps" id="steps2"></ul>
+        <p class="note">假设与正文11.4.2节一致：设备在杭州交货，属中国境内货物销售所得；远程云运维由杭州团队完成，属中国境内劳务所得；抵免限额按分国不分项单独测算本合同边际影响。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>付款与使用事实</h2>
+        <div class="presets" id="p3"></div>
+        <label class="row"><span>中国适用税种</span>
+          <select id="tax3"><option value="eit">企业所得税（收款人为企业）</option><option value="iit">个人所得税（收款人为个人）</option></select></label>
+        <label class="row"><span>所得类别</span>
+          <select id="type3"><option value="roy">特许权使用费</option><option value="rent">有形财产租金</option></select></label>
+        <label class="row"><span>负担、支付方所在地</span>
+          <select id="payer3"><option value="CN">中国（如康达杭州母公司）</option><option value="US">美国（如康达美国子公司）</option><option value="X">第三国（如德国/荷兰/日本）</option></select></label>
+        <label class="row"><span>资产或权利实际使用地</span>
+          <select id="use3"><option value="CN">中国（杭州工厂）</option><option value="US">美国（俄亥俄工厂）</option><option value="X">第三国（如德国基地/东京机房）</option></select></label>
+        <label class="check"><input type="checkbox" id="casc"><span>付款方是转许可链条中的境外中间被许可人<small>如 SDI Netherlands 案：百慕大 → 荷兰 → 美国</small></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>中美来源判定与冲突/真空诊断</h2>
+        <div id="v3"></div>
+        <div class="duo" id="duo3"></div>
+        <h3>规则推理与康达合规启示</h3>
+        <ul class="steps" id="steps3"></ul>
+      </div>
+      <div class="card">
+        <h2>九种地域组合全景对照</h2>
+        <div class="tablewrap"><table id="grid3"></table></div>
+        <p class="note">表格随税种和所得类别实时更新，高亮行为当前选中组合（注意对比“中美双重主张来源”与“中美均不主张来源的来源真空”）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>配套《国际税收基础》第11章《无形资产交易的所得定性与来源地》。法源依据：《企业所得税法实施条例》第7、19、20、90、91条，《个人所得税法实施条例》第3条，国税函〔2009〕507号，财税〔2009〕125号，中德税收协定第7、12条，美国《国内收入法典》第861、862、7701(l)条及财政部规章第1.861-18、1.861-19、1.881-3条。</footer>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(x){ if(!isFinite(x)) return "—"; var v=Math.round(x*100)/100; return (Math.abs(v)<0.005?0:v).toLocaleString("zh-CN",{maximumFractionDigits:2}); }
+function pct(x){ return isFinite(x)? (Math.round(x*10000)/100).toFixed(2)+"%" : "—"; }
+
+$("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var dark = cur ? cur==="dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme", dark?"light":"dark");
+});
+var tabs=document.querySelectorAll("nav.tabs button");
+Array.prototype.forEach.call(tabs,function(b){
+  b.addEventListener("click",function(){
+    Array.prototype.forEach.call(tabs,function(x){x.setAttribute("aria-selected","false");});
+    b.setAttribute("aria-selected","true");
+    Array.prototype.forEach.call(document.querySelectorAll("section.tab"),function(s){s.classList.remove("active");});
+    $(b.getAttribute("data-tab")).classList.add("active");
+  });
+});
+function presetBar(boxId, list, apply){
+  var box=$(boxId); box.innerHTML="";
+  list.forEach(function(p){
+    var b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=p.name;
+    b.addEventListener("click",function(){apply(p.v);}); box.appendChild(b);
+  });
+}
+function setVals(v){ Object.keys(v).forEach(function(k){ var el=$(k); if(!el) return; if(el.type==="checkbox") el.checked=!!v[k]; else el.value=v[k]; }); }
+
+/* ================= 标签页一 定性判定 ================= */
+var CAT={
+  roy:{n:"特许权使用费",cls:"v-warn"},
+  svc:{n:"营业利润（服务）",cls:"v-ok"},
+  art:{n:"版权复制品销售",cls:"v-info"},
+  rent:{n:"有形财产租金",cls:"v-info"},
+  xfer:{n:"财产所有权转让（第12章）",cls:"v-info"},
+  goods:{n:"货物销售（第12章）",cls:"v-info"}
+};
+function classify(f){
+  var st=[], warn=[], cn, us;
+  var own=f.own==="yes", copy=f.copy==="yes";
+  if(f.subj==="lease"){
+    st.push({k:"info",t:"标的是有形财产，先按控制权与作业结果风险归属区分租赁、服务与销售。"});
+    if(own){ cn={c:"goods",b:"所有权转移，属货物销售（无常设机构免扣预提税）"}; us={c:"goods",b:"§ 861(a)(6)、§ 865 存货或动产销售规则"}; }
+    else if(f.feat==="staff"){ st.push({k:"pass",t:"提供方控制设备并对作业结果负责，客户买到的是检测或工程服务成果。"});
+      cn={c:"svc",b:"《企业所得税法实施条例》第7条劳务发生地；协定无常设机构免征"}; us={c:"svc",b:"§ 861(a)(3) 劳务履行地规则"}; }
+    else { st.push({k:"pass",t:"客户在一定期间内占有、控制设备并自行操作，属于有形财产租赁。"});
+      cn={c:"rent",b:"实施条例第19条租金收入，企税按负担支付方扣缴10%（中德协定设备租金按总额60%×10%=6%）"}; us={c:"rent",b:"§ 861(a)(4)、§ 862(a)(4) 财产所在地与使用地（非ECI动产租金扣缴30%或协定税率）"};
+      warn.push("中德税收协定第12条保留了工业、商业、科学设备租金，按总额60%适用10%税率（实际税负6%），而OECD范本自1992年起已将设备租金移入第7条营业利润。"); }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="report"){
+    st.push({k:"info",t:"定制报告先核查成果所有权归属与是否让渡既有未公开技术。"});
+    if(!own && f.feat==="selfuse"){
+      st.push({k:"warn",t:"提供方保留成果所有权，客户仅取得使用权。"});
+      cn={c:"roy",b:"国税函〔2009〕507号第四条，提供方保有成果所有权时按特许权使用费扣缴"};
+      us={c:"svc",b:"§ 1.861-18(b)(1)(iii)，为客户开发内容的服务，需另查是否许可专有模型"};
+      warn.push("中美口径存在分歧风险，合同应明确约定定制报告著作权及所有权归属。");
+    } else {
+      st.push({k:"pass",t:"提供方运用专门知识完成工作且成果归客户所有，未许可既有专有技术。"});
+      cn={c:"svc",b:"国税函〔2009〕507号第四、六条劳务所得，协定无常设机构免予扣缴"};
+      us={c:"svc",b:"§ 861(a)(3) 劳务履行地规则"};
+    }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="knowhow"){
+    st.push({k:"info",t:"专有技术指进行产品生产或工序复制所必需、未曾公开的技术信息或资料。"});
+    if(own){ st.push({k:"pass",t:"全部实质性权利永久买断，属于无形资产所有权转让（非Wodehouse式权利分割）。"});
+      cn={c:"xfer",b:"实施条例第16条转让财产收入，符合条件可享500万免税超额减半优惠"}; us={c:"xfer",b:"§ 865(d) 无形资产转让规则（或有提成价款仍视同特许权使用费）"}; }
+    else if(f.feat==="staff"){ st.push({k:"pass",t:"提供方仅运用技术完成服务，未将秘密参数或技术资料交由客户自行使用。"});
+      cn={c:"svc",b:"国税函〔2009〕507号第四条，OECD范本第12条注释第11.3段"}; us={c:"svc",b:"§ 861(a)(3) 劳务履行地规则"}; }
+    else { st.push({k:"pass",t:"许可人交付既有秘密参数库供客户自行实施，保留权利本身，属特许权使用费。"});
+      cn={c:"roy",b:"实施条例第20条、507号文第二至三条，按负担支付方扣缴10%（中德协定10%）"}; us={c:"roy",b:"§ 1.861-18(b)(1)(iv) 专有技术提供，§ 861(a)(4) 按使用地扣缴"}; }
+    if(!own && f.guide){
+      if(f.guidePE){ st.push({k:"warn",t:"派员指导已构成常设机构，按507号文第五条服务部分改按营业利润条款按净利征税。"}); }
+      else { st.push({k:"warn",t:"为许可技术投入使用派员支持指导且未构常设机构，按507号文第五条并入特许权使用费扣缴。"}); }
+    }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="download"){
+    st.push({k:"info",t:"软件下载核心看是否授予向公众复制发行或改编的版权权利。"});
+    if(f.feat==="staff"){ st.push({k:"pass",t:"提供方受托为客户开发或修改软件程序。"});
+      cn={c:"svc",b:"国税函〔2009〕507号第四条，需核实著作权归属"}; us={c:"svc",b:"§ 1.861-18(b)(1)(iii) 程序开发修改服务"}; }
+    else if(copy){ st.push({k:"pass",t:"客户取得向公众复制发行或编写衍生程序发行的版权权利。"});
+      if(own){ cn={c:"xfer",b:"软件著作权全部实质性权利买断转让"}; us={c:"xfer",b:"§ 1.861-18(f)(1) 版权权利出售"}; }
+      else { cn={c:"roy",b:"实施条例第20条著作权许可，按10%或协定限税率源泉扣缴"}; us={c:"roy",b:"§ 1.861-18(c)(2) 版权权利许可，按使用地定源"}; } }
+    else if(f.emb){ st.push({k:"pass",t:"嵌入式控制软件随焊接检测设备一并交付，仅用于驱动本机，并入货物销售。"});
+      cn={c:"goods",b:"并入成套设备货物销售，无常设机构免予扣缴预提税"}; us={c:"goods",b:"§ 1.861-18 随硬件一并销售的版权复制品，按货物销售处理"};
+      warn.push("OECD范本第12条注释同样将随硬件出售的嵌入式控制软件归入营业利润。"); }
+    else { st.push({k:"pass",t:"客户仅取得自用软件拷贝（无论内部1个或1000个终端用户，均不改变版权复制品性质）。"});
+      cn={c:"roy",b:"国内法将著作权使用权列入特许权使用费，付汇实务常需结合协定注释辨析自用拷贝与版权许可"};
+      if(own){ us={c:"art",b:"§ 1.861-18(f)(2) 版权复制品销售（2025年T.D. 10022改按购买方账单地址定源）"}; }
+      else { us={c:"rent",b:"§ 1.861-18(f)(2) 限期自用版权复制品按租赁处理"}; }
+      warn.push("OECD第12条注释第14段将自用软件拷贝归为营业利润，联合国范本2025年更新则将软件付款纳入第12条特许权使用费。"); }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  st.push({k:"info",t:"云端订阅中客户不下载底层代码，也不占有服务器硬件。"});
+  if(own) st.push({k:"warn",t:"云订阅不涉及所有权买断，此项勾选已忽略。"});
+  if(copy){ st.push({k:"warn",t:"在线访问之外另授予商业复制发行权，按美国主要性质规则或OECD拆分规则核查特许权使用费。"});
+    cn={c:"roy",b:"实施条例第20条著作权使用权"}; us={c:"roy",b:"§ 1.861-18 / § 1.861-19 主要性质规则判断"}; }
+  else if(f.feat==="possess"){ st.push({k:"warn",t:"客户独占控制物理整机柜服务器，更接近有形设备租赁而非按需云访问。"});
+    cn={c:"rent",b:"实施条例第19条租金收入"}; us={c:"rent",b:"不属于§ 1.861-19云交易时，按§ 861(a)(4)租金处理"}; }
+  else { st.push({k:"pass",t:"客户按需网络访问提供方控制的预测性维护平台，属于云交易服务。"});
+    cn={c:"svc",b:"中国依交易实质归为提供劳务（劳务发生地在杭州团队所在地，中德协定无PE免税）"};
+    us={c:"svc",b:"§ 1.861-19（2025年1月T.D. 10022最终条例）一律定性为提供服务"};
+    warn.push("若德国客户保守地将云运维视为专有技术或软件权利使用扣缴10%（标签页二方案C），中国因判定其为境内劳务将无法抵免该3.50万元税款。"); }
+  return {cn:cn,us:us,steps:st,warn:warn};
+}
+function render1(){
+  var f={subj:$("subj").value,own:$("own").value,copy:$("copy").value,feat:$("feat").value,guide:$("guide").checked,guidePE:$("guidePE").checked,emb:$("emb").checked};
+  $("khExtra").classList.toggle("hidden", f.subj!=="knowhow");
+  $("dlExtra").classList.toggle("hidden", f.subj!=="download");
+  var r=classify(f);
+  var same=r.cn.c===r.us.c;
+  var head = same ? ("两国口径一致，初判为"+CAT[r.cn.c].n) : ("两国口径存在差异：中国初判为"+CAT[r.cn.c].n+"，美国初判为"+CAT[r.us.c].n);
+  if(f.subj==="knowhow" && f.guide && f.own==="no" && r.cn.c==="roy") head += (f.guidePE?"（派员构成常设机构，服务部分改按营业利润）":"（派员技术指导并入特许权使用费）");
+  $("v1").innerHTML='<div class="verdict '+(same?CAT[r.cn.c].cls:"v-bad")+'">'+esc(head)+'<small>'+(same?"定性一致不等于来源地一致，请切换标签页三核对中美来源联结因素。":"跨国定性错位会直接引发重复扣缴与居民国抵免受阻。")+'</small></div>';
+  $("duo1").innerHTML=
+    '<div class="juris"><div class="t">中国国内法与协定口径</div><div class="r">'+esc(CAT[r.cn.c].n)+'</div><div class="b">'+esc(r.cn.b)+'</div></div>'+
+    '<div class="juris"><div class="t">美国联邦税法口径</div><div class="r">'+esc(CAT[r.us.c].n)+'</div><div class="b">'+esc(r.us.b)+'</div></div>';
+  var html=r.steps.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("");
+  html+=r.warn.map(function(w){return '<li class="warn">'+esc(w)+'</li>';}).join("");
+  $("steps1").innerHTML=html;
+}
+var P1=[
+  {name:"康达焊接参数库许可",v:{subj:"knowhow",own:"no",copy:"no",feat:"selfuse",guide:true,guidePE:false,emb:false}},
+  {name:"康达云端预测性维护",v:{subj:"saas",own:"no",copy:"no",feat:"online",guide:false,guidePE:false,emb:false}},
+  {name:"康达设备嵌入式软件",v:{subj:"download",own:"yes",copy:"no",feat:"selfuse",guide:false,guidePE:false,emb:true}},
+  {name:"一次性定制咨询报告",v:{subj:"report",own:"yes",copy:"no",feat:"staff",guide:false,guidePE:false,emb:false}},
+  {name:"企业100个内部软件许可",v:{subj:"download",own:"yes",copy:"no",feat:"selfuse",guide:false,guidePE:false,emb:false}},
+  {name:"出租检测设备（中德6%）",v:{subj:"lease",own:"no",copy:"no",feat:"possess",guide:false,guidePE:false,emb:false}}
+];
+var D1=P1[0].v;
+presetBar("p1",P1,function(v){setVals(v);render1();});
+["subj","own","copy","feat","guide","guidePE","emb"].forEach(function(id){$(id).addEventListener("change",render1);});
+
+/* ================= 标签页二 混合合同测算 ================= */
+var D2={P:200,shE:45,shL:30,cE:63,cL:12,cS:30,on:30,r:10,s:0,u:10,ubase:"all",t:25,cloudRoy:false,strict:true};
+function num(id){ var v=parseFloat($(id).value); return isFinite(v)?v:0; }
+function compute2(p){
+  var P=p.P, E=P*p.shE/100, L=P*p.shL/100, S=P-E-L;
+  var on=S*p.on/100, rem=S-on, cOn=p.cS*p.on/100, cRem=p.cS-cOn;
+  var r=p.r/100, s=p.s/100, u=p.u/100, t=p.t/100;
+  var profit=P-p.cE-p.cL-p.cS;
+  var fInc=(L-p.cL)+(on-cOn);
+  var limit=Math.max(0,fInc)*t;
+  var cnPre=Math.max(0,profit)*t;
+  var baseA = p.ubase==="all" ? P : (P-E);
+  var whtA=u*baseA;
+  var credA = p.strict ? (Math.min(u,r)*L + Math.min(u,s)*on) : (u*(L+on));
+  var crA=Math.min(credA,limit), cnA=Math.max(0,cnPre-crA), totA=whtA+cnA;
+  var whtB=r*L + s*on + (p.cloudRoy? r*rem : s*rem);
+  var credB=r*L + s*on;
+  var crB=Math.min(credB,limit), cnB=Math.max(0,cnPre-crB), totB=whtB+cnB;
+  // 云运维含税报价临界值 P*（守住方案B云运维税后现金流）
+  var targetRemCash = (rem - cRem)*(1 - t);
+  var denom = 1 - r - t;
+  var grossUpP = (denom > 0.01 && rem > 0) ? ((targetRemCash + cRem*(1 - t)) / denom) : NaN;
+  return {E:E,L:L,S:S,on:on,rem:rem,cOn:cOn,cRem:cRem,profit:profit,fInc:fInc,limit:limit,cnPre:cnPre,grossUpP:grossUpP,
+    A:{base:baseA,wht:whtA,cred:credA,cr:crA,cn:cnA,tot:totA,cash:profit-totA,rate:profit>0?totA/profit:NaN,lost:whtA-crA},
+    B:{wht:whtB,cred:credB,cr:crB,cn:cnB,tot:totB,cash:profit-totB,rate:profit>0?totB/profit:NaN,lost:whtB-crB}};
+}
+function chart2(R, bShort){
+  var W=520,H=170,padL=86,padR=12,barH=34,gap=26;
+  var max=Math.max(R.A.wht+R.A.cn+Math.max(0,R.A.cash), R.B.wht+R.B.cn+Math.max(0,R.B.cash), 1);
+  var sc=(W-padL-padR)/max;
+  var rows=[["方案A 未拆分",R.A],[bShort,R.B]];
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="两种方案的税负与税后现金流">';
+  rows.forEach(function(row,i){
+    var y=20+i*(barH+gap), x=padL, d=row[1];
+    g+='<text x="0" y="'+(y+barH/2+4)+'">'+row[0]+'</text>';
+    [["--c-host",d.wht],["--c-cn",d.cn],["--c-cash",Math.max(0,d.cash)]].forEach(function(seg){
+      var w=Math.max(0,seg[1]*sc);
+      g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+barH+'" style="fill:var('+seg[0]+')" rx="2"></rect>';
+      if(w>30) g+='<text x="'+(x+w/2)+'" y="'+(y+barH/2+4)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+fmt(seg[1])+'</text>';
+      x+=w;
+    });
+  });
+  g+='<text x="'+padL+'" y="'+(H-6)+'">条形总长等于税前利润 '+fmt(R.profit)+' 万元</text></svg>';
+  $("chart2").innerHTML=g;
+}
+function render2(){
+  var p={P:num("P"),shE:num("shE"),shL:num("shL"),cE:num("cE"),cL:num("cL"),cS:num("cS"),on:num("on"),r:num("r"),s:num("s"),u:num("u"),ubase:$("ubase").value,t:num("t"),cloudRoy:$("cloudRoy").checked,strict:$("strict").checked};
+  var e="";
+  if(p.shE<0||p.shL<0||p.shE+p.shL>100) e="设备与许可费占比之和不能超过100%。";
+  if(p.on<0||p.on>100) e="现场履约比例应在0至100之间。";
+  $("err2").textContent=e;
+  $("shS").value = Math.max(0,100-p.shE-p.shL);
+  if(e) return;
+  var R=compute2(p);
+  var diff=R.B.cash-R.A.cash;
+  var bShort = p.cloudRoy ? "方案C 云被扣税" : "方案B 合理拆分";
+  $("kpi2").innerHTML=
+    kpi("德国所得抵免限额",fmt(R.limit))+kpi("方案A 两国总税负",fmt(R.A.tot))+kpi(bShort+" 总税负",fmt(R.B.tot))+kpi("较方案A净增现金流",fmt(diff));
+  chart2(R, bShort);
+  var rows=[
+    ["合同总价",p.P,p.P],["成本合计",p.cE+p.cL+p.cS,p.cE+p.cL+p.cS],["税前利润",R.profit,R.profit],
+    ["德国扣缴预提税",R.A.wht,R.B.wht],["中国判定的德国来源应纳税所得额",R.fInc,R.fInc],["中国抵免限额",R.limit,R.limit],
+    ["符合协定准予抵免的德国税款",R.A.cred,R.B.cred],["实际抵免税额",R.A.cr,R.B.cr],["无法抵免的永久性税损",R.A.lost,R.B.lost],
+    ["中国实缴企业所得税",R.A.cn,R.B.cn],["中德两国税负合计",R.A.tot,R.B.tot],["康达最终税后净现金流",R.A.cash,R.B.cash]
+  ];
+  var bLabel = p.cloudRoy ? "方案C 拆分但云运维被扣税" : "方案B 合理拆分";
+  var h='<tr><th>项目（万元）</th><th class="num">方案A 未拆分</th><th class="num">'+bLabel+'</th></tr>';
+  rows.forEach(function(r,i){ h+='<tr'+(i>=10?' class="hl"':'')+'><td>'+r[0]+'</td><td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+'</td></tr>'; });
+  h+='<tr class="hl"><td>综合有效税负率</td><td class="num">'+pct(R.A.rate)+'</td><td class="num">'+pct(R.B.rate)+'</td></tr>';
+  $("tbl2").innerHTML=h;
+  var st=[];
+  st.push({k:"info",t:"四模块金额：设备及嵌入式软件 "+fmt(R.E)+" 万，工艺参数库许可 "+fmt(R.L)+" 万，技术服务 "+fmt(R.S)+" 万（德国慕尼黑现场 "+fmt(R.on)+" 万，杭州云端运维 "+fmt(R.rem)+" 万）。"});
+  st.push({k:"info",t:"德国来源应纳税所得额 = ("+fmt(R.L)+" − "+fmt(p.cL)+") + ("+fmt(R.on)+" − "+fmt(R.cOn)+") = "+fmt(R.fInc)+" 万；抵免限额 = "+fmt(R.fInc)+" × "+fmt(p.t)+"% = "+fmt(R.limit)+" 万。"});
+  st.push({k:R.A.lost>0.004?"fail":"pass",t:"方案A 德国扣缴 "+fmt(R.A.wht)+" 万，依财税〔2009〕125号第四条实际仅抵免 "+fmt(R.A.cr)+" 万，无法抵免税损 "+fmt(R.A.lost)+" 万，税后现金流 "+fmt(R.A.cash)+" 万。"});
+  st.push({k:R.B.lost>0.004?"warn":"pass",t:bLabel+" 德国扣缴 "+fmt(R.B.wht)+" 万，实际抵免 "+fmt(R.B.cr)+" 万，税后现金流 "+fmt(R.B.cash)+" 万（较方案A增加 "+fmt(diff)+" 万）。"});
+  if(p.cloudRoy && isFinite(R.grossUpP)){
+    st.push({k:"warn",t:"公司金融含税报价临界值：若德国坚持对 "+fmt(R.rem)+" 万云运维扣缴 "+fmt(p.r)+"% 且中国无法抵免，康达为守住云运维原税后净现金流，需将云运维报价上调至 P* = "+fmt(R.grossUpP)+" 万元（上浮 "+fmt((R.grossUpP/R.rem-1)*100)+"%）。"});
+  }
+  $("steps2").innerHTML=st.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("");
+}
+function kpi(t,v){return '<div class="kpi"><div class="t">'+t+'</div><div class="v">'+v+'</div></div>';}
+var P2=[
+  {name:"表11-2 方案A与方案B（法定口径）",v:D2},
+  {name:"表11-2 方案C（云运维被扣10%）",v:Object.assign({},D2,{cloudRoy:true})},
+  {name:"中德协定设备租金6%对照",v:Object.assign({},D2,{r:6})},
+  {name:"自测二 重分配20万至许可",v:Object.assign({},D2,{shE:35,shL:40})}
+];
+presetBar("p2",P2,function(v){setVals(v);render2();});
+["P","shE","shL","cE","cL","cS","on","r","s","u","ubase","t","cloudRoy","strict"].forEach(function(id){$(id).addEventListener("input",render2);$(id).addEventListener("change",render2);});
+
+/* ================= 标签页三 来源冲突 ================= */
+var PL={CN:"中国",US:"美国",X:"第三国（如德国/日本）"};
+function source3(f){
+  var cnDom = f.tax==="eit" ? (f.payer==="CN") : (f.use==="CN");
+  var usDom = (f.use==="US");
+  var cnB = f.tax==="eit" ? "《企业所得税法实施条例》第7条第（五）项，看负担、支付方所在地（"+PL[f.payer]+"）" : "《个人所得税法实施条例》第3条第（"+(f.type==="rent"?"二":"三")+"）项，看"+(f.type==="rent"?"财产":"特许权")+"是否在中国境内使用（"+PL[f.use]+"）";
+  var usB = "IRC § 861(a)(4)、§ 862(a)(4)，看"+(f.type==="rent"?"财产所在地和使用地":"权利实际使用地")+"（"+PL[f.use]+"）";
+  var verdict, cls, notes=[];
+  if(cnDom && usDom){ verdict="中美双重主张来源（可能遭遇两国双重源泉扣缴）"; cls="v-bad"; }
+  else if(cnDom && f.use==="X"){ verdict="中国主张境内来源，使用地第三国（如德国/日本）亦可能主张来源"; cls="v-warn"; }
+  else if(usDom && f.payer==="X" && f.tax==="eit"){ verdict="美国主张本国来源，付款地第三国亦可能按付款人标准扣缴"; cls="v-warn"; }
+  else if(!cnDom && !usDom){
+    if(f.payer==="US" && f.use==="CN" && f.tax==="eit"){
+      verdict="中美来源真空（中国企税看美方付款判外源，美国看在华使用判外源）"; cls="v-ok";
+    } else {
+      verdict="中美两国均不主张本国来源（需核查第三国来源规则）"; cls="v-ok";
+    }
+  }
+  else { verdict = cnDom ? "单一指向中国境内来源（中美无冲突）" : "单一指向美国来源（中美无冲突）"; cls="v-info"; }
+  if(f.tax==="eit" && f.payer!==f.use) notes.push({k:"warn",t:"康达合规启示：付款地与使用地分离易引发双重扣缴（如杭州母公司付费、美国俄亥俄工厂使用）或来源错配，应坚持“谁使用、谁签约、谁负担”使两地合一。"});
+  if(f.tax==="iit") notes.push({k:"info",t:"身份反转效应：中国个人所得税看境内实际使用，若收款人换为外国公司则改按企业所得税看负担、支付方所在地。"});
+  if(f.cascade){
+    if(f.type==="roy" && f.use==="US" && f.payer!=="US"){
+      notes.push({k:"fail",t:"层叠特许权使用费（SDI Netherlands 案）：IRS 曾在 Rev. Rul. 80-362 中主张中间转许可付款仍属美源，美国税务法院在 SDI Netherlands B.V. v. Commissioner, 107 T.C. 161 (1996) 中拒绝逐层重复扣缴，但现代美法通过协定 LOB 与 § 7701(l) / § 1.881-3 反导管规则穿透空壳中间层。"});
+      verdict += "（含多层转许可导管审查）"; if(cls!=="v-bad") cls="v-warn";
+    } else notes.push({k:"info",t:"层叠特许权使用费争议典型发生于无形资产在美国使用、经境外中间公司转许可再付款的场景。"});
+    if(f.payer!=="CN" && f.tax==="eit") notes.push({k:"info",t:"中国路径对比：境外中间层向顶层权利人的转付款不属中国来源，中国依托国家税务总局公告2018年第9号“受益所有人”规则在第一层境内付汇环节直接识别导管。"});
+  }
+  if(f.type==="rent" && f.tax==="eit") notes.push({k:"info",t:"协定提示：中德协定第12条保留设备租金并按总额60%×10%（即实际6%）限税。"});
+  return {cnDom:cnDom,usDom:usDom,cnB:cnB,usB:usB,verdict:verdict,cls:cls,notes:notes};
+}
+function render3(){
+  var f={tax:$("tax3").value,type:$("type3").value,payer:$("payer3").value,use:$("use3").value,cascade:$("casc").checked};
+  var r=source3(f);
+  $("v3").innerHTML='<div class="verdict '+r.cls+'">'+esc(r.verdict)+'</div>';
+  $("duo3").innerHTML=
+    '<div class="juris '+(r.cnDom?"dom":"for")+'"><div class="t">中国'+(f.tax==="eit"?"企业所得税":"个人所得税")+'</div><div class="r">'+(r.cnDom?"中国境内来源":"中国境外来源")+'</div><div class="b">'+esc(r.cnB)+'</div></div>'+
+    '<div class="juris '+(r.usDom?"dom":"for")+'"><div class="t">美国联邦所得税</div><div class="r">'+(r.usDom?"美国来源":"外国来源")+'</div><div class="b">'+esc(r.usB)+'</div></div>';
+  $("steps3").innerHTML=r.notes.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("") || '<li class="pass">付款地与使用地一致，来源归属清晰。</li>';
+  var h='<tr><th>付款方</th><th>实际使用地</th><th>中国判定</th><th>美国判定</th><th>诊断结果</th></tr>';
+  ["CN","US","X"].forEach(function(pa){ ["CN","US","X"].forEach(function(us){
+    var g=source3({tax:f.tax,type:f.type,payer:pa,use:us,cascade:false});
+    h+='<tr'+(pa===f.payer&&us===f.use?' class="hl"':'')+'><td>'+PL[pa]+'</td><td>'+PL[us]+'</td><td>'+(g.cnDom?"境内来源":"境外来源")+'</td><td>'+(g.usDom?"美国来源":"外国来源")+'</td><td>'+esc(g.verdict)+'</td></tr>';
+  });});
+  $("grid3").innerHTML=h;
+}
+var P3=[
+  {name:"康达租东京服务器",v:{tax3:"eit",type3:"rent",payer3:"CN",use3:"X",casc:false}},
+  {name:"德国设计师个人（德国基地用）",v:{tax3:"iit",type3:"roy",payer3:"CN",use3:"X",casc:false}},
+  {name:"德国设计公司（德国基地用）",v:{tax3:"eit",type3:"roy",payer3:"CN",use3:"X",casc:false}},
+  {name:"杭州付费+俄亥俄用（双重来源）",v:{tax3:"eit",type3:"roy",payer3:"CN",use3:"US",casc:false}},
+  {name:"美子付费+杭州用（来源真空）",v:{tax3:"eit",type3:"roy",payer3:"US",use3:"CN",casc:false}},
+  {name:"SDI Netherlands 层叠许可",v:{tax3:"eit",type3:"roy",payer3:"X",use3:"US",casc:true}}
+];
+var D3=P3[3].v;
+presetBar("p3",P3,function(v){setVals(v);render3();});
+["tax3","type3","payer3","use3","casc"].forEach(function(id){$(id).addEventListener("change",render3);});
+
+function resetAll(){ setVals(D1); setVals(D2); setVals(D3); render1(); render2(); render3(); }
+$("resetAll").addEventListener("click",resetAll);
+resetAll();
+
+window.__ch11 = {classify:classify, compute2:compute2, source3:source3, D2:D2};
+})();
+</script>
+</body>
+</html>

@@ -1,287 +1,602 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="比较乔丹咨询费在不予减除、扣除和抵免下的收入去向，并调整境外来源比例。"
-    />
-    <title>咨询费税负对比 | 国际税收</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-1.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-investment.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-investment.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="./chapter-1.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning chapter-1 simulator-page" data-tool-id="jordan">
-    <header class="site-header">
-      <a class="brand" href="./index.html"
-        >国际税收 <span>International Taxation</span></a
-      >
-      <nav class="nav-links" aria-label="网站导航">
-        <a href="./index.html">课程首页</a
-        ><a href="./index.html#chapters">模拟器目录</a
-        ><a
-          class="language-switch"
-          href="../en/chapter-1.html"
-          lang="en"
-          hreflang="en"
-          aria-label="切换为英文"
-          >English</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">基础计算 / 教材第一章</p>
-          <h1>咨询费税负对比</h1>
-        </div>
-        <div>
-          <div class="pixel-scene" data-pixel-scene="consulting" data-label-person="乔丹" data-label-company="安哥拉客户" data-label-place-a="纽约" data-label-place-b="安哥拉" data-label-left="咨询服务" data-label-right="咨询费" data-label-amount="咨询费" role="img" aria-label="乔丹在纽约提供咨询服务，安哥拉客户支付咨询费"></div>
-        </div>
-      </section>
-      <nav class="tool-links" aria-label="本章工具">
-        <a href="chapter-1.html" aria-current="page">咨询费税负</a>
-        <a href="chapter-1-profit.html">利润转移</a>
-        <a href="chapter-1-cases.html">判例练习</a>
-      </nav>
-      <p class="chapter-context"><a href="chapter-3.html#neutrality">免税法与资本中性 →</a></p>
-      <nav class="tool-context" data-tool-context aria-label="相关基础"></nav>
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="parameter-controls"
-      >
-        调整案例参数 <span aria-hidden="true">＋</span>
-      </button>
-      <div class="workspace">
-        <section
-          class="panel parameter-panel"
-          id="parameter-controls"
-          aria-labelledby="inputs-heading"
-        >
-          <p class="eyebrow">01 / 参数设置</p>
-          <h2 id="inputs-heading">设置案例</h2>
-          <div class="field">
-            <label for="fee">咨询费（美元）</label>
-            <div class="money-input">
-              <span aria-hidden="true">$</span
-              ><input
-                id="fee"
-                type="number"
-                min="0"
-                step="any"
-                value="5000"
-                inputmode="decimal"
-                aria-describedby="fee-error"
-              />
-            </div>
-            <p class="error" id="fee-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label class="range-label" for="us-rate"
-              ><span>美国税率</span
-              ><output id="us-output" for="us-rate">50%</output></label
-            ><input
-              id="us-rate"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              step="1"
-            />
-          </div>
-          <div class="field">
-            <label class="range-label" for="ao-rate"
-              ><span>安哥拉税率</span
-              ><output id="ao-output" for="ao-rate">50%</output></label
-            ><input
-              id="ao-rate"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              step="1"
-            />
-          </div>
-          <div class="rate-presets" role="group" aria-label="快速设置安哥拉税率">
-            <span>试试</span>
-            <button type="button" data-rate="20" aria-pressed="false">20%</button>
-            <button type="button" data-rate="30" aria-pressed="false">30%</button>
-            <button type="button" data-rate="50" aria-pressed="true">50%</button>
-            <button type="button" data-rate="70" aria-pressed="false">70%</button>
-          </div>
-          <div class="field">
-            <label class="range-label" for="foreign-share"
-              ><span>境外来源比例</span
-              ><output id="foreign-share-output" for="foreign-share">100%</output></label
-            ><input
-              id="foreign-share"
-              type="range"
-              min="0"
-              max="100"
-              value="100"
-              step="1"
-            />
-          </div>
-          <fieldset class="field">
-            <legend>来源比例预设</legend>
-            <div class="scenario-grid">
-              <label class="scenario"
-                ><input
-                  type="radio"
-                  name="mode"
-                  value="comparison"
-                  checked
-                /><span
-                  ><strong>教学比较</strong
-                  ><small>预设：境外来源比例 100%</small></span
-                ></label
-              ><label class="scenario"
-                ><input type="radio" name="mode" value="jordan" /><span
-                  ><strong>乔丹案例</strong
-                  ><small>美国来源预设 · 设为 0%</small></span
-                ></label
-              >
-            </div>
-          </fieldset>
-          <button class="button" type="button" id="reset">重置参数 ↺</button>
-        </section>
-        <section class="panel results" aria-labelledby="results-heading">
-          <header class="results-heading">
-            <div>
-              <p class="eyebrow">02 / 图像化计算</p>
-              <h2 id="results-heading">收入分配为两国税款与税后所得</h2>
-            </div>
-            <p id="mode-note" class="mode-badge"></p>
-          </header>
-          <aside id="assumption-panel" class="assumption-panel" aria-label="当前模式的关键假设"></aside>
-          <section class="comparison" aria-labelledby="comparison-heading">
-            <div class="comparison-heading">
-              <h3 id="comparison-heading">三种方式对比</h3>
-              <p id="comparison-insight" class="comparison-insight" aria-live="polite"></p>
-            </div>
-            <div class="bar-legend" aria-label="堆叠条图例">
-              <span><i style="--c: var(--flow-after)"></i>税后所得</span>
-              <span><i style="--c: var(--flow-ao)"></i>安哥拉税</span>
-              <span><i style="--c: var(--flow-us)"></i>美国税</span>
-              <span><i class="legend-reference"></i>原始收入</span>
-            </div>
-            <div id="income-bars"></div>
-          </section>
-          <section class="worked-example" aria-labelledby="worked-heading">
-            <div class="process-heading">
-              <div>
-                <h3 id="worked-heading">跟着资金流算一遍</h3>
-              </div>
-              <div class="method-tabs" role="group" aria-label="选择计算方式">
-                <button type="button" data-method="0" aria-pressed="false">
-                  <span>不予减除</span><small>税基不变</small></button
-                ><button type="button" data-method="1" aria-pressed="false">
-                  <span>税收扣除</span><small>先减税基</small></button
-                ><button type="button" data-method="2" aria-pressed="true">
-                  <span>外国税收抵免</span><small>后减税额</small>
-                </button>
-              </div>
-            </div>
-            <div class="money-flow" id="money-flow">
-              <div class="flow-source">
-                <span>咨询费</span><strong id="flow-amount">$5,000</strong>
-              </div>
-              <svg
-                class="flow-connectors"
-                viewBox="0 0 120 230"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path id="flow-path-ao" d="M0 115 C55 115 55 38 120 38" />
-                <path id="flow-path-us" d="M0 115 L120 115" />
-                <path id="flow-path-after" d="M0 115 C55 115 55 192 120 192" />
-              </svg>
-              <div class="flow-destinations">
-                <div class="flow-node flow-ao" id="flow-node-ao">
-                  <span class="flow-label"><i>AO</i>安哥拉税</span>
-                  <strong id="flow-ao-tax">$2,500</strong>
-                </div>
-                <div class="flow-node flow-us" id="flow-node-us">
-                  <span class="flow-label"><i>US</i>美国税</span>
-                  <strong id="flow-us-tax">$0</strong>
-                </div>
-                <div class="flow-node flow-after" id="flow-node-after">
-                  <span class="flow-label"><i>NET</i>税后所得</span>
-                  <strong id="flow-after-tax">$2,500</strong>
-                </div>
-              </div>
-            </div>
-            <p id="flow-insight" class="flow-insight"></p>
-            <div id="calculation-steps" class="calculation-steps"></div>
-          </section>
-          <details class="explore-panel" id="explore-details">
-            <summary>
-              <span>继续探索<small>税率曲线、抵免限额与完整税额表</small></span>
-            </summary>
-            <div class="explore-content">
-              <section class="trend-panel" aria-labelledby="trend-heading">
-                <div class="trend-heading">
-                  <h3 id="trend-heading">安哥拉税率变化时</h3>
-                  <div class="legend" aria-label="曲线图例">
-                    <span><i style="--c: var(--method-no-relief)"></i>不予减除</span>
-                    <span><i style="--c: var(--method-deduction)"></i>税收扣除</span>
-                    <span><i style="--c: var(--method-credit)"></i>外国税收抵免</span>
-                  </div>
-                </div>
-                <div class="chart-box">
-                  <canvas
-                    id="chart"
-                    role="img"
-                    aria-label="三种处理方式下，税后所得随安哥拉税率变化的曲线；虚线和圆点标记当前税率"
-                  ></canvas>
-                </div>
-                <p class="chart-note">横轴：安哥拉税率 · 纵轴：税后所得 · 圆点：当前结果</p>
-              </section>
-              <h3 class="table-heading">本例完整数据</h3>
-              <div class="calc-results">
-                <div class="calc-metric">
-                  <span>安哥拉税额</span><strong id="ao-tax">—</strong>
-                </div>
-                <div class="calc-metric">
-                  <span>美国抵免限额</span><strong id="credit-limit">—</strong>
-                </div>
-                <div class="calc-metric">
-                  <span>实际抵免额</span><strong id="credit">—</strong>
-                </div>
-              </div>
-              <div class="table-wrap" id="comparison-table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">美国处理方式</th>
-                      <th scope="col">安哥拉税额</th>
-                      <th scope="col">美国税额</th>
-                      <th scope="col">两国税额合计</th>
-                      <th scope="col">税后所得</th>
-                    </tr>
-                  </thead>
-                  <tbody id="results-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 国际税收基础与双重征税模拟器</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1f2328; --muted:#5d6670; --line:#d9d4c7;
+  --accent:#1f5f8b; --accent-soft:#e3eef6;
+  --src:#c2643a; --res:#3a6ea5; --net:#3f8f5a; --lost:#9a9a9a;
+  --warn:#b23b3b; --warn-soft:#f7e3e1; --ok:#2f7d4f; --ok-soft:#e0f1e6; --mid:#a07a12; --mid-soft:#f6edd2;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --panel:#1f2226; --ink:#e8e6e1; --muted:#a3a9b0; --line:#363a40;
+    --accent:#7db4dc; --accent-soft:#22313d;
+    --src:#e08a5f; --res:#79a7d9; --net:#6cc08a; --lost:#777;
+    --warn:#ef8a80; --warn-soft:#3a2321; --ok:#7ed39c; --ok-soft:#1f3326; --mid:#e2c06a; --mid-soft:#382f17;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --panel:#1f2226; --ink:#e8e6e1; --muted:#a3a9b0; --line:#363a40;
+  --accent:#7db4dc; --accent-soft:#22313d;
+  --src:#e08a5f; --res:#79a7d9; --net:#6cc08a; --lost:#777;
+  --warn:#ef8a80; --warn-soft:#3a2321; --ok:#7ed39c; --ok-soft:#1f3326; --mid:#e2c06a; --mid-soft:#382f17;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;line-height:1.65}
+header{padding:20px 16px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:1.55rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+button{font:inherit;cursor:pointer}
+.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 12px}
+.presets{max-width:1280px;margin:8px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets span{color:var(--muted);font-size:.92rem;margin-right:4px}
+.preset{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:.95rem}
+.preset:hover,.preset:focus-visible{background:var(--accent);color:var(--panel)}
+nav.tabs{max-width:1280px;margin:14px auto 0;padding:0 16px;display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;font-size:1.02rem;font-weight:600}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+section.mod{display:none}
+section.mod.active{display:block}
+.intro{color:var(--muted);margin:0 0 14px;max-width:72em}
+.grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:1.08rem}
+.ctrl{margin-bottom:14px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.96rem}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{flex:1 1 auto;border:0;background:transparent;color:var(--ink);padding:7px 10px;font-size:.92rem;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel);font-weight:600}
+.seg-label{font-weight:600;font-size:.96rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.stat .k{font-size:.85rem;color:var(--muted)}
+.stat .v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stat.src .v{color:var(--src)} .stat.res .v{color:var(--res)} .stat.net .v{color:var(--net)}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:700;font-size:1.05rem;margin:4px 0}
+.badge.dt{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.badge.nt{background:var(--mid-soft);color:var(--mid);border:1px solid var(--mid)}
+.badge.st{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.note{font-size:.93rem;color:var(--muted);margin:8px 0 0}
+.explain{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.alert{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.formula{font-family:inherit;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.qcard{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px;box-shadow:var(--shadow);transition:transform .12s}
+.qcard:hover{transform:translateY(-2px)}
+.qcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.qcard .n{font-size:.85rem;color:var(--accent);font-weight:700}
+.qcard .t{font-weight:700;margin:2px 0 4px}
+.qcard .d{font-size:.9rem;color:var(--muted)}
+.detail{margin-top:16px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px}
+.part{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.part.hl{border-color:var(--accent);background:var(--accent-soft)}
+.part h4{margin:0 0 2px;font-size:1rem}
+.part .half{font-size:.8rem;color:var(--muted)}
+.part ol{margin:6px 0 0;padding-left:0;list-style:none;font-size:.92rem}
+.part li{padding:2px 0}
+.part li b{display:inline-block;min-width:3.6em;color:var(--accent)}
+.part li.hl{font-weight:700}
+footer{max-width:1280px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:.85rem}
+@media (min-width:1500px){html{font-size:18px}}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-1.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>国际税收基础与双重征税模拟器</h1>
+      <p class="sub">配合第1章使用　乔丹的5,000美元咨询费与康达集团出海六问</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换明暗主题">切换明暗</button>
+  </div>
+</header>
+
+<div class="presets" role="group" aria-label="一键教学预设">
+  <span>一键教学预设</span>
+  <button class="preset" type="button" data-preset="base">乔丹基准案（50% / 50% 双重征税）</button>
+  <button class="preset" type="button" data-preset="cut20">来源国降税至20%对照（抵免与免税分水岭）</button>
+  <button class="preset" type="button" data-preset="ao65">安哥拉2026年实务6.5%扣缴案</button>
+  <button class="preset" type="button" data-preset="reverse">罗安达顾问反向双重不征税案</button>
+  <button class="preset" type="button" data-preset="split25">25%罗安达现场履约拆分案</button>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="模块">
+  <button class="tab" role="tab" id="t1" aria-controls="m1" data-tab="m1">一　跨境账单与源泉扣缴</button>
+  <button class="tab" role="tab" id="t2" aria-controls="m2" data-tab="m2">二　四种减除方法对比</button>
+  <button class="tab" role="tab" id="t3" aria-controls="m3" data-tab="m3">三　抵免限额诊断器</button>
+  <button class="tab" role="tab" id="t4" aria-controls="m4" data-tab="m4">四　康达六问与全书路线</button>
+</nav>
+
+<main>
+<!-- 模块一 -->
+<section class="mod" id="m1" role="tabpanel" aria-labelledby="t1">
+  <p class="intro">调整账单金额、两国税率和收税方式，观察同一张账单怎样在两国之间分流。居民国按普通抵免法减除，抵免限额按居民国自己的来源地规则计算。模型假定美国按劳务实际履行地判定来源，安哥拉按付款企业所在地判定来源。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>交易事实</h3>
+      <div class="ctrl"><label for="m1fee">咨询费总额<output id="m1feeO"></output></label><input type="range" id="m1fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m1r">居民国税率<output id="m1rO"></output></label><input type="range" id="m1r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m1s">来源国税率<output id="m1sO"></output></label><input type="range" id="m1s" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><span class="seg-label">服务方向</span>
+        <div class="seg" data-seg="m1dir">
+          <button type="button" data-v="A" aria-pressed="true">纽约顾问为罗安达客户服务</button>
+          <button type="button" data-v="B" aria-pressed="false">罗安达顾问为纽约客户服务</button>
+        </div></div>
+      <div class="ctrl"><span class="seg-label">来源国收税方式</span>
+        <div class="seg" data-seg="m1mode">
+          <button type="button" data-v="late" aria-pressed="false">事后催缴</button>
+          <button type="button" data-v="wh" aria-pressed="true">付款时源泉扣缴</button>
+        </div></div>
+      <div class="ctrl"><span class="seg-label">居民国征税范围</span>
+        <div class="seg" data-seg="m1sys">
+          <button type="button" data-v="world" aria-pressed="true">全球征税</button>
+          <button type="button" data-v="terr" aria-pressed="false">属地征税</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h3>两国征税结果</h3>
+      <div id="m1badge"></div>
+      <div id="m1flow"></div>
+      <div class="stats">
+        <div class="stat src"><div class="k" id="m1kS">来源国实收税款</div><div class="v" id="m1vS"></div></div>
+        <div class="stat res"><div class="k" id="m1kR">居民国实收税款</div><div class="v" id="m1vR"></div></div>
+        <div class="stat net"><div class="k">收款人税后到手</div><div class="v" id="m1vN"></div></div>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="学习顺序"></nav>
-    </main>
-  </body>
+      <div class="explain" id="m1exp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块二 -->
+<section class="mod" id="m2" role="tabpanel" aria-labelledby="t2">
+  <p class="intro">假定居民国承认这笔所得属于境外来源所得，外国税款符合减除条件，收款人没有其他收入或费用。拖动两国税率，比较来源国国库、居民国国库和收款人三方各分得多少。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>税率设定</h3>
+      <div class="ctrl"><label for="m2fee">咨询费总额<output id="m2feeO"></output></label><input type="range" id="m2fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m2s">来源国税率<output id="m2sO"></output></label><input type="range" id="m2s" min="0" max="80" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m2r">居民国税率<output id="m2rO"></output></label><input type="range" id="m2r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="explain" id="m2exp"></div>
+    </div>
+    <div class="card">
+      <h3>三方份额对比</h3>
+      <div id="m2bars"></div>
+      <div class="legend"><span><i style="background:var(--src)"></i>来源国国库</span><span><i style="background:var(--res)"></i>居民国国库</span><span><i style="background:var(--net)"></i>收款人净所得</span></div>
+      <table id="m2table" style="margin-top:12px"></table>
+      <h3 style="margin-top:18px">来源国税率变动时收款人的净所得</h3>
+      <div id="m2line"></div>
+      <div class="legend"><span><i style="background:var(--lost)"></i>无减除</span><span><i style="background:var(--src)"></i>扣除法</span><span><i style="background:var(--res)"></i>普通抵免法</span><span><i style="background:var(--net)"></i>全额免税法</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块三 -->
+<section class="mod" id="m3" role="tabpanel" aria-labelledby="t3">
+  <p class="intro">居民国只承认在境外实际完成的那部分工作属于境外来源所得，并按工作时间比例划分。调整境外现场工作比例，看看境外已扣的税款有多少真正抵得掉。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>诊断条件</h3>
+      <div class="ctrl"><label for="m3p">境外现场工作比例<output id="m3pO"></output></label><input type="range" id="m3p" min="0" max="100" step="5" value="0"></div>
+      <div class="ctrl"><label for="m3fee">咨询费总额<output id="m3feeO"></output></label><input type="range" id="m3fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m3r">居民国税率<output id="m3rO"></output></label><input type="range" id="m3r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m3s">来源国扣缴率<output id="m3sO"></output></label><input type="range" id="m3s" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><span class="seg-label">两国来源地规则</span>
+        <div class="seg" data-seg="m3conf">
+          <button type="button" data-v="yes" aria-pressed="true">发生冲突，来源国对全额扣税</button>
+          <button type="button" data-v="no" aria-pressed="false">无冲突，只对境外部分扣税</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h3>抵免限额计算</h3>
+      <div class="formula" id="m3formula"></div>
+      <div id="m3bars"></div>
+      <div class="stats">
+        <div class="stat src"><div class="k">境外已扣税款</div><div class="v" id="m3vW"></div></div>
+        <div class="stat"><div class="k">可用抵免限额</div><div class="v" id="m3vL"></div></div>
+        <div class="stat res"><div class="k">实际可抵免额</div><div class="v" id="m3vC"></div></div>
+        <div class="stat res"><div class="k">居民国补税</div><div class="v" id="m3vA"></div></div>
+        <div class="stat"><div class="k">无法抵免的外国税款</div><div class="v" id="m3vU"></div></div>
+        <div class="stat net"><div class="k">收款人税后到手</div><div class="v" id="m3vN"></div></div>
+      </div>
+      <div id="m3alert"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块四 -->
+<section class="mod" id="m4" role="tabpanel" aria-labelledby="t4">
+  <p class="intro">点开康达集团出海时遇到的任一问题，查看它对应的篇目、章节、核心税法规则和公司金融决策落点。全书分上下两个半部，共七篇二十四章。</p>
+  <div class="qgrid" id="qgrid"></div>
+  <div class="card detail" id="qdetail"></div>
+  <div class="parts" id="parts"></div>
+</section>
+</main>
+
+<footer>本模拟器所用税率均为教学设定，安哥拉6.5%扣缴率对应2026年有账簿企业向独立顾问支付咨询费的一般情形，具体适用以现行法规为准。离线单文件，无需联网。</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v, d){ var x = parseFloat(v); return isFinite(x) ? x : d; }
+  function money(v){ var x = isFinite(v) ? Math.round(v) : 0; if (Object.is(x, -0)) x = 0; return x.toLocaleString("en-US") + " 美元"; }
+  function moneyShort(v){ var x = isFinite(v) ? Math.round(v) : 0; return x.toLocaleString("en-US"); }
+  function pct(v){ var x = isFinite(v) ? v : 0; return (Math.round(x * 10) / 10) + "%"; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  /* 分段按钮 */
+  var segState = { m1dir:"A", m1mode:"wh", m1sys:"world", m3conf:"yes" };
+  function setSeg(name, v){
+    segState[name] = v;
+    var box = document.querySelector('[data-seg="' + name + '"]');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-seg]"), function(box){
+    var name = box.getAttribute("data-seg");
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      setSeg(name, b.getAttribute("data-v")); renderAll();
+    });
+  });
+
+  /* 标签页 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(id, push){
+    if (!$(id)) id = "m1";
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("data-tab")).classList.toggle("active", on);
+    });
+    if (push) { try { history.replaceState(null, "", "#" + id); } catch(e) {} }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab"), true); });
+    t.addEventListener("keydown", function(e){
+      var k = e.key, j = -1;
+      if (k === "ArrowRight") j = (i + 1) % tabs.length;
+      if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (j >= 0) { e.preventDefault(); tabs[j].focus(); showTab(tabs[j].getAttribute("data-tab"), true); }
+    });
+  });
+  window.addEventListener("hashchange", function(){ showTab(location.hash.slice(1), false); });
+
+  /* 主题 */
+  $("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  /* ========== 模块一 ========== */
+  function renderM1(){
+    var F = num($("m1fee").value, 5000), r = num($("m1r").value, 50) / 100, s = num($("m1s").value, 50) / 100;
+    var dir = segState.m1dir, mode = segState.m1mode, sys = segState.m1sys;
+    $("m1feeO").textContent = money(F); $("m1rO").textContent = pct(r * 100); $("m1sO").textContent = pct(s * 100);
+    var resName, srcName, srcClaim = 0, srcCollected = 0, resTax = 0, badge, cls, exp = "";
+    if (dir === "A") {
+      resName = "美国"; srcName = "安哥拉";
+      $("m1r").previousElementSibling.firstChild.nodeValue = "居民国税率（美国）";
+      $("m1s").previousElementSibling.firstChild.nodeValue = "来源国税率（安哥拉）";
+      srcClaim = s * F;
+      srcCollected = mode === "wh" ? srcClaim : 0;
+      /* 纽约完成全部工作，美国认定为美国来源，抵免限额为零 */
+      var limit = 0;
+      var credit = Math.min(srcCollected, limit);
+      resTax = Math.max(0, r * F - credit);
+      if (srcClaim > 0 && r > 0) { badge = "国际法律性双重征税"; cls = "dt"; }
+      else if (srcClaim > 0 || r > 0) { badge = "单方征税"; cls = "st"; }
+      else { badge = "双重不征税"; cls = "nt"; }
+      exp = "乔丹住在纽约，工作全部在纽约完成。美国既是居民国，又按劳务履行地把这笔报酬认定为美国来源所得" +
+        (sys === "terr" ? "，即使美国改行属地征税，境内来源所得照样要纳税" : "") +
+        "。安哥拉按付款企业所在地主张来源国征税权，应收 " + money(srcClaim) + "。";
+      if (mode === "wh") {
+        exp += "源泉扣缴让安哥拉在付款当天就拿到税款，乔丹只收到 " + money(F - srcCollected) + "。美国的抵免限额按美国来源规则计算，境外来源所得为零，限额也为零，已扣税款一分也抵不了。";
+      } else {
+        exp += "事后催缴时乔丹先收到全额 " + money(F) + "，法律上仍欠安哥拉 " + money(srcClaim) + "，但安哥拉远隔重洋难以追缴，图中按实际未收到计。征税主张仍然重叠，冲突只是暂时没有落到现金上。";
+      }
+    } else {
+      resName = "安哥拉"; srcName = "美国";
+      $("m1r").previousElementSibling.firstChild.nodeValue = "居民国税率（安哥拉）";
+      $("m1s").previousElementSibling.firstChild.nodeValue = "付款方所在国税率（美国）";
+      srcClaim = 0; srcCollected = 0;
+      resTax = sys === "world" ? r * F : 0;
+      if (resTax > 0) { badge = "单方征税"; cls = "st"; }
+      else { badge = "双重不征税"; cls = "nt"; }
+      exp = "顾问只是安哥拉税收居民，工作全部在罗安达完成，付款客户在纽约。美国按劳务履行地判定，这是美国境外来源所得，对非居民不征税，也不要求付款时扣缴。安哥拉按付款企业所在地判定，同样认为是境外来源所得。";
+      exp += sys === "world"
+        ? "安哥拉对居民全球所得征税，这笔报酬仍要在安哥拉缴纳 " + money(resTax) + "，只有一国征税。"
+        : "安哥拉只对居民的本国来源所得征税，这笔报酬在两国都不纳税，形成双重不征税。";
+      if (mode === "wh") exp += "此方向下美国不认为是本国来源所得，切换收税方式不改变结果。";
+    }
+    var net = F - srcCollected - resTax;
+    $("m1kS").textContent = (dir === "A" ? "来源国（" + srcName + "）" : "付款方所在国（" + srcName + "）") + "实收税款";
+    $("m1kR").textContent = "居民国（" + resName + "）实收税款";
+    $("m1vS").textContent = money(srcCollected);
+    $("m1vR").textContent = money(resTax);
+    $("m1vN").textContent = money(net);
+    var extra = (dir === "A" && mode === "late" && srcClaim > 0) ? '<p class="note">法律上的征税主张重叠，按现金看暂时只有美国收到税款。</p>' : "";
+    $("m1badge").innerHTML = '<span class="badge ' + cls + '">' + badge + "</span>" + extra;
+    $("m1exp").textContent = exp;
+    $("m1flow").innerHTML = flowSVG(F, srcCollected, resTax, net, dir === "A" ? "罗安达客户付款" : "纽约客户付款",
+      (dir === "A" ? "安哥拉国库" : "美国国库"), (dir === "A" ? "美国国库" : "安哥拉国库"),
+      dir === "A" ? "乔丹（纽约）" : "顾问（罗安达）", (dir === "A" && mode === "late") ? srcClaim : 0);
+  }
+
+  function flowSVG(F, a, b, n, payer, srcT, resT, person, owed){
+    var W = 640, H = 230, maxW = 70;
+    function w(v){ return F > 0 ? Math.max(v > 0 ? 3 : 0, maxW * v / F) : 0; }
+    var recv = F - a;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="资金分流图">';
+    s += box(10, 85, 140, 60, payer, money(F), "var(--accent)");
+    s += box(250, 10, 150, 56, srcT, money(a), "var(--src)");
+    s += box(250, 150, 150, 60, person + "收到", money(recv), "var(--muted)");
+    s += box(480, 80, 150, 56, resT, money(b), "var(--res)");
+    s += box(480, 160, 150, 60, "税后到手", money(n), "var(--net)");
+    if (a > 0) s += curve(150, 105, 250, 38, w(a), "var(--src)");
+    if (recv > 0) s += curve(150, 125, 250, 180, w(recv), "var(--muted)");
+    if (b > 0) s += curve(400, 172, 480, 108, w(b), "var(--res)");
+    if (n > 0) s += curve(400, 188, 480, 190, w(n), "var(--net)");
+    if (owed > 0) s += '<text x="325" y="84" text-anchor="middle" font-size="12" fill="var(--warn)" style="fill:var(--warn)">法律上欠安哥拉 ' + moneyShort(owed) + ' 美元</text>';
+    return s + "</svg>";
+  }
+  function box(x, y, w, h, t1, t2, c){
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="var(--panel)" stroke="' + c + '" stroke-width="2" style="fill:var(--panel)"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + 23) + '" text-anchor="middle" font-size="13">' + esc(t1) + '</text>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + 45) + '" text-anchor="middle" font-size="15" font-weight="700" style="fill:' + c + '">' + esc(t2) + '</text>';
+  }
+  function curve(x1, y1, x2, y2, sw, c){
+    var mx = (x1 + x2) / 2;
+    return '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + c + '" stroke-opacity=".45" stroke-width="' + sw.toFixed(1) + '" style="stroke:' + c + '"/>';
+  }
+
+  /* ========== 模块二 ========== */
+  function methods(F, s, r){
+    var src = s * F;
+    var none = r * F;
+    var ded = r * Math.max(0, F - src);
+    var cred = Math.max(0, r * F - Math.min(src, r * F));
+    var exm = 0;
+    return [
+      { name:"无减除", src:src, res:none },
+      { name:"扣除法", src:src, res:ded },
+      { name:"普通抵免法", src:src, res:cred },
+      { name:"全额免税法", src:src, res:exm }
+    ].map(function(m){ m.net = F - m.src - m.res; return m; });
+  }
+  function renderM2(){
+    var F = num($("m2fee").value, 5000), s = num($("m2s").value, 50) / 100, r = num($("m2r").value, 50) / 100;
+    $("m2feeO").textContent = money(F); $("m2sO").textContent = pct(s * 100); $("m2rO").textContent = pct(r * 100);
+    var ms = methods(F, s, r);
+    /* 堆叠条 */
+    var W = 640, rowH = 46, H = ms.length * rowH + 30, L = 96, R = 16, bw = W - L - R;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="四种方法三方份额堆叠条">';
+    ms.forEach(function(m, i){
+      var y = 8 + i * rowH, x = L;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + 22) + '" text-anchor="end" font-size="14">' + m.name + '</text>';
+      var parts = [[m.src, "var(--src)"], [m.res, "var(--res)"], [Math.max(0, m.net), "var(--net)"]];
+      parts.forEach(function(p){
+        var pw = F > 0 ? bw * p[0] / F : 0;
+        if (pw > 0.5) {
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + pw.toFixed(1) + '" height="30" style="fill:' + p[1] + '"/>';
+          if (pw > 58) svg += '<text x="' + (x + pw / 2).toFixed(1) + '" y="' + (y + 20) + '" text-anchor="middle" font-size="12" style="fill:#fff">' + moneyShort(p[0]) + '</text>';
+        }
+        x += pw;
+      });
+    });
+    svg += '<text x="' + L + '" y="' + (H - 4) + '" font-size="11" style="fill:var(--muted)">0</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + moneyShort(F) + ' 美元</text>';
+    $("m2bars").innerHTML = svg + "</svg>";
+    var tb = "<tr><th>居民国处理方式</th><th>来源国国库</th><th>居民国国库</th><th>两国合计</th><th>收款人净所得</th></tr>";
+    ms.forEach(function(m){ tb += "<tr><td>" + m.name + "</td><td>" + moneyShort(m.src) + "</td><td>" + moneyShort(m.res) + "</td><td>" + moneyShort(m.src + m.res) + "</td><td>" + moneyShort(m.net) + "</td></tr>"; });
+    $("m2table").innerHTML = tb;
+    $("m2line").innerHTML = lineSVG(F, s, r);
+    /* 红利归属解读 */
+    var e;
+    if (s < r) {
+      var gain = (r - s) * F;
+      e = "以来源国税率等于居民国税率 " + pct(r * 100) + " 为参照，来源国降到 " + pct(s * 100) + "，少收 " + money(gain) + "。普通抵免法下这 " + money(gain) + " 全部变成居民国的补税，收款人到手仍是 " + money(ms[2].net) + "。全额免税法下这笔减税红利全部留给收款人，到手升至 " + money(ms[3].net) + "。";
+    } else if (s > r) {
+      var unused = (s - r) * F;
+      e = "来源国税率高于居民国，普通抵免法下居民国补税为零，超过抵免限额的 " + money(unused) + " 外国税款抵不掉，收款人的税负由来源国税率决定，与全额免税法结果相同。";
+    } else {
+      e = "两国税率相等时，普通抵免法与全额免税法恰好得出同一个数字，收款人都留下 " + money(ms[2].net) + "。把来源国税率往下拖，两种方法立刻分道扬镳。";
+    }
+    $("m2exp").textContent = e;
+  }
+  function lineSVG(F, sNow, r){
+    var W = 640, H = 260, L = 64, R = 16, T = 14, B = 40, pw = W - L - R, ph = H - T - B, sMax = 0.8;
+    function X(s){ return L + pw * s / sMax; }
+    function Y(v){ return T + ph * (1 - (F > 0 ? v / F : 0)); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="来源国税率与净所得折线图">';
+    for (var g = 0; g <= 4; g++) {
+      var v = F * g / 4, y = Y(v);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--line)"/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + moneyShort(v) + '</text>';
+    }
+    for (var k = 0; k <= 8; k++) {
+      var sx = k / 10;
+      svg += '<text x="' + X(sx) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" style="fill:var(--muted)">' + (k * 10) + '%</text>';
+    }
+    svg += '<text x="' + (L + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="12" style="fill:var(--muted)">来源国税率</text>';
+    var cols = ["var(--lost)", "var(--src)", "var(--res)", "var(--net)"];
+    var dash = ["5 4", "", "", ""];
+    for (var mi = 0; mi < 4; mi++) {
+      var d = "";
+      for (var i = 0; i <= 80; i++) {
+        var s = i / 100, m = methods(F, s, r)[mi];
+        d += (i ? "L" : "M") + X(s).toFixed(1) + " " + Y(Math.max(0, m.net)).toFixed(1) + " ";
+      }
+      svg += '<path d="' + d + '" fill="none" stroke-width="' + (mi === 2 || mi === 3 ? 3.2 : 2) + '" ' + (dash[mi] ? 'stroke-dasharray="' + dash[mi] + '" ' : "") + 'style="stroke:' + cols[mi] + '"/>';
+    }
+    var xr = X(Math.min(r, sMax));
+    svg += '<line x1="' + xr + '" x2="' + xr + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="3 3" style="stroke:var(--muted)"/>';
+    svg += '<text x="' + (xr + 4) + '" y="' + (T + 12) + '" font-size="11" style="fill:var(--muted)">居民国税率</text>';
+    var xn = X(Math.min(sNow, sMax));
+    svg += '<line x1="' + xn + '" x2="' + xn + '" y1="' + T + '" y2="' + (H - B) + '" stroke-width="2" style="stroke:var(--accent)"/>';
+    svg += '<text x="' + (xn + 4) + '" y="' + (H - B - 6) + '" font-size="11" style="fill:var(--accent)">当前</text>';
+    return svg + "</svg>";
+  }
+
+  /* ========== 模块三 ========== */
+  function renderM3(){
+    var p = num($("m3p").value, 0) / 100, F = num($("m3fee").value, 5000), r = num($("m3r").value, 50) / 100, s = num($("m3s").value, 50) / 100;
+    var conf = segState.m3conf === "yes";
+    $("m3pO").textContent = pct(p * 100); $("m3feeO").textContent = money(F); $("m3rO").textContent = pct(r * 100); $("m3sO").textContent = pct(s * 100);
+    var foreign = F * p;
+    var withheld = conf ? s * F : s * foreign;
+    var gross = r * F;
+    var limit = F > 0 ? gross * foreign / F : 0;
+    var credit = Math.min(withheld, limit);
+    var add = Math.max(0, gross - credit);
+    var unused = Math.max(0, withheld - credit);
+    var net = F - withheld - add;
+    $("m3formula").innerHTML = "抵免限额 = 居民国按全球所得计算的应纳税总额 ×（境外来源所得 ÷ 全球所得）<br>= " +
+      moneyShort(gross) + " ×（" + moneyShort(foreign) + " ÷ " + moneyShort(F) + "）= <b>" + money(limit) + "</b><br>实际可抵免额取境外已扣税款与抵免限额中较小者 = <b>" + money(credit) + "</b>";
+    $("m3vW").textContent = money(withheld); $("m3vL").textContent = money(limit); $("m3vC").textContent = money(credit);
+    $("m3vA").textContent = money(add); $("m3vU").textContent = money(unused); $("m3vN").textContent = money(net);
+    var items = [["境外已扣税款", withheld, "var(--src)"], ["可用抵免限额", limit, "var(--muted)"], ["实际可抵免额", credit, "var(--res)"], ["居民国补税", add, "var(--res)"]];
+    var W = 640, rowH = 40, H = items.length * rowH + 8, L = 120, R = 110, bw = W - L - R, maxV = Math.max(F * 0.6, withheld, gross, 1);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="抵免诊断条形图">';
+    items.forEach(function(it, i){
+      var y = 6 + i * rowH, w = bw * it[1] / maxV;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + 19) + '" text-anchor="end" font-size="13">' + it[0] + '</text>';
+      svg += '<rect x="' + L + '" y="' + y + '" width="' + bw + '" height="26" rx="4" style="fill:var(--bg)"/>';
+      if (w > 0.5) svg += '<rect x="' + L + '" y="' + y + '" width="' + w.toFixed(1) + '" height="26" rx="4" style="fill:' + it[2] + (i === 3 ? ';fill-opacity:.55' : '') + '"/>';
+      svg += '<text x="' + (L + Math.max(w, 0) + 6).toFixed(1) + '" y="' + (y + 18) + '" font-size="12" font-weight="700">' + moneyShort(it[1]) + '</text>';
+    });
+    $("m3bars").innerHTML = svg + "</svg>";
+    var msg = "";
+    if (withheld > 0 && limit === 0) {
+      msg = "手里有 " + money(withheld) + " 的完税凭据，可抵免限额却是零。全部工作都在居民国境内完成，居民国按自己的来源规则认定这是境内所得，境外已扣的税一分也抵不了，收款人承担了完整的双重征税。";
+    } else if (unused > 0) {
+      msg = "境外扣税 " + money(withheld) + " 超过可用限额 " + money(limit) + "，有 " + money(unused) + " 无法抵免。" + (conf ? "来源国对全额扣税，居民国只承认 " + pct(p * 100) + " 属于境外来源，规则冲突留下的这部分重复征税要靠合同安排或协定程序去化解。" : "来源国税率高于居民国，超出部分抵不掉。");
+    } else if (withheld > 0) {
+      msg = "境外已扣税款全部落在限额以内，可以足额抵免，居民国只补征差额 " + money(add) + "，两国合计税负等于居民国税率水平。";
+    }
+    $("m3alert").innerHTML = msg ? '<div class="' + (unused > 0 ? "alert" : "explain") + '">' + esc(msg) + "</div>" : "";
+  }
+
+  /* ========== 模块四 ========== */
+  var parts = [
+    { n:"第一篇", t:"国际税收的基本问题与决策工具", half:"上半部　国际税收的基本规则与企业决策工具", ch:[[1,"国际税收的概念与基本问题"],[2,"国际税收管辖权与计税基础"],[3,"国际税收中性原则"],[4,"跨境税后现金流、边际税率与企业决策框架"]] },
+    { n:"第二篇", t:"属人管辖与税收居民身份认定", half:"上半部　国际税收的基本规则与企业决策工具", ch:[[5,"个人税收居民身份认定"],[6,"企业税收居民身份认定与税收倒置"],[7,"跨境经营的组织形式与投资架构"]] },
+    { n:"第三篇", t:"属地管辖与所得来源地规则", half:"上半部　国际税收的基本规则与企业决策工具", ch:[[8,"所得来源地规则"],[9,"利息与股息所得的来源地判定"],[10,"无形资产交易的所得定性与来源地"],[11,"货物销售、财产转让与费用分配"]] },
+    { n:"第四篇", t:"征税权协调与应纳税额确定", half:"上半部　国际税收的基本规则与企业决策工具", ch:[[12,"税收协定的适用与待遇判定"],[13,"常设机构的认定与营业利润归属"],[14,"境内外所得的归集与抵免前税额"],[15,"外国税收抵免与应纳税额"]] },
+    { n:"第五篇", t:"跨国价值链与转让定价", half:"下半部　跨国企业的财务决策与税务风险", ch:[[16,"转让定价的基本原理与独立交易原则"],[17,"跨国价值链分工与转让定价方法选择"],[18,"无形资产投资、风险控制与集团利润归属"]] },
+    { n:"第六篇", t:"跨国公司财务决策与反避税约束", half:"下半部　跨国企业的财务决策与税务风险", ch:[[19,"跨国利润分配政策与受控外国企业规则"],[20,"跨境融资结构、税盾价值与资本弱化"],[21,"全球最低税与跨国资本预算"]] },
+    { n:"第七篇", t:"跨境税务治理与综合决策", half:"下半部　跨国企业的财务决策与税务风险", ch:[[22,"跨境交易的税务合规与信息交换"],[23,"国际税收争议解决与预约定价安排"],[24,"跨境投资架构的综合决策方案"]] }
+  ];
+  var qs = [
+    { t:"海外服务收入的境外扣税与回国纳税", d:"客户所在国先扣了一笔税，回国还要再缴吗，低税国一定更划算吗", block:"规则起点与决策工具", parts:[0], chs:[1,2,3,4],
+      rule:"居民国与来源国的征税依据，扣除法、普通抵免法与全额免税法，税收中性原则，平均税率与边际税率。",
+      fin:"以税后现金流而非税额作为评价标准，用跨境边际税率比较选址，识别隐性税与非税成本。", sim:"m2" },
+    { t:"海外市场的进入方式与外派人员", d:"派工程师常驻、设分公司还是设子公司", block:"属人管辖与居民身份", parts:[1], chs:[5,6,7],
+      rule:"个人居民身份与中国无住所个人六年规则，企业居民身份与实际管理机构，税收倒置与反倒置规则，分公司与子公司的税务处理。",
+      fin:"进入方式与持股路径的选择，有限责任与风险隔离，融资渠道、境外投资审批、外汇管理与退出安排。" },
+    { t:"合同收入的来源划分与境外税款抵免", d:"货款、许可费、利息各算哪国收入，境外的税回国能抵多少", block:"属地管辖、征税权协调与应纳税额", parts:[2,3], chs:[8,9,10,11,12,13,14,15],
+      rule:"各类所得的来源地规则，税收协定与受益所有人，常设机构与营业利润归属，境内外所得归集与抵免限额。",
+      fin:"合同拆分与定价条款，派员活动的常设机构风险控制，年度应纳税额与两国总税负测算。", sim:"m3" },
+    { t:"研发布局与集团内部交易定价", d:"研发中心放在哪里，集团内部交易价格怎样定", block:"价值链与转让定价", parts:[4], chs:[16,17,18],
+      rule:"独立交易原则，功能、资产与风险分析，五种转让定价方法，无形资产贡献回报与转让定价调整。",
+      fin:"研发、生产与销售功能的选址，内部定价对各国税基与集团利润的影响，研发集群等非税成本的权衡。" },
+    { t:"境外利润的分配、融资与最低税负", d:"分红回国还是留存扩建，借款还是增资，优惠还剩多少", block:"跨国财务决策与反避税约束", parts:[5], chs:[19,20,21],
+      rule:"第19章受控外国企业规则，第20章关联债资比例与利息扣除限制，第21章全球最低税与补足税。",
+      fin:"公司金融三项核心决策的跨国版本，即利润分配政策与留存汇回、资本结构与债务税盾、跨国资本预算与东道国优惠的真实价值。" },
+    { t:"税务核查、争议应对与董事会方案书", d:"税务机关来核查怎么办，方案书怎样写", block:"跨境税务治理与综合决策", parts:[6], chs:[22,23,24],
+      rule:"非居民扣缴与对外支付备案，金融账户信息自动交换与国别报告，相互协商程序与预约定价安排。",
+      fin:"证据链与申报节点的管理，争议成本与确定性价值的权衡，推荐方案、备选方案与情景分析汇总成董事会方案书。" }
+  ];
+  var qSel = 0;
+  function renderM4(){
+    var g = "";
+    qs.forEach(function(q, i){
+      g += '<button type="button" class="qcard" data-q="' + i + '" aria-pressed="' + (i === qSel ? "true" : "false") + '"><div class="n">第' + "一二三四五六".charAt(i) + '问</div><div class="t">' + esc(q.t) + '</div><div class="d">' + esc(q.d) + '</div></button>';
+    });
+    $("qgrid").innerHTML = g;
+    var q = qs[qSel];
+    var pn = q.parts.map(function(k){ return parts[k].n + "　" + parts[k].t; }).join("，");
+    var cn = "第" + q.chs[0] + "至" + q.chs[q.chs.length - 1] + "章";
+    var html = "<h3>第" + "一二三四五六".charAt(qSel) + "问　" + esc(q.t) + "</h3>" +
+      '<table><tr><th>路线图板块</th><td style="text-align:left">' + esc(q.block) + '</td></tr>' +
+      '<tr><th>对应篇目</th><td style="text-align:left">' + esc(pn) + '</td></tr>' +
+      '<tr><th>对应章节</th><td style="text-align:left">' + cn + '</td></tr>' +
+      '<tr><th>核心税法规则</th><td style="text-align:left">' + esc(q.rule) + '</td></tr>' +
+      '<tr><th>公司金融决策落点</th><td style="text-align:left">' + esc(q.fin) + '</td></tr></table>';
+    if (q.sim) html += '<p class="note">本章模拟器中可先试算 <a href="#' + q.sim + '">' + (q.sim === "m2" ? "四种减除方法对比" : "抵免限额诊断器") + "</a>。</p>";
+    $("qdetail").innerHTML = html;
+    var ph = "";
+    parts.forEach(function(p, k){
+      var hl = q.parts.indexOf(k) >= 0;
+      ph += '<div class="part' + (hl ? " hl" : "") + '"><div class="half">' + esc(p.half) + '</div><h4>' + p.n + "　" + esc(p.t) + "</h4><ol>";
+      p.ch.forEach(function(c){ ph += '<li' + (hl ? ' class="hl"' : "") + '><b>第' + c[0] + "章</b>" + esc(c[1]) + "</li>"; });
+      ph += "</ol></div>";
+    });
+    $("parts").innerHTML = ph;
+  }
+  $("qgrid").addEventListener("click", function(e){
+    var b = e.target.closest(".qcard"); if (!b) return;
+    qSel = num(b.getAttribute("data-q"), 0); renderM4();
+  });
+
+  /* ========== 预设 ========== */
+  function setVal(id, v){ $(id).value = v; }
+  var presets = {
+    base: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",50); setSeg("m1dir","A"); setSeg("m1mode","wh"); setSeg("m1sys","world");
+                      setVal("m2fee",5000); setVal("m2s",50); setVal("m2r",50);
+                      setVal("m3p",0); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",50); setSeg("m3conf","yes"); return "m1"; },
+    cut20: function(){ setVal("m2fee",5000); setVal("m2s",20); setVal("m2r",50);
+                       setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",20); return "m2"; },
+    ao65: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",6.5); setSeg("m1dir","A"); setSeg("m1mode","wh"); setSeg("m1sys","world");
+                      setVal("m3p",0); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",6.5); setSeg("m3conf","yes");
+                      setVal("m2fee",5000); setVal("m2s",6.5); setVal("m2r",50); return "m1"; },
+    reverse: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",50); setSeg("m1dir","B"); setSeg("m1mode","wh"); setSeg("m1sys","terr"); return "m1"; },
+    split25: function(){ setVal("m3p",25); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",50); setSeg("m3conf","yes"); return "m3"; }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+    b.addEventListener("click", function(){
+      var f = presets[b.getAttribute("data-preset")]; if (!f) return;
+      var target = f(); renderAll(); showTab(target, true);
+    });
+  });
+
+  ["m1fee","m1r","m1s","m2fee","m2s","m2r","m3p","m3fee","m3r","m3s"].forEach(function(id){ $(id).addEventListener("input", renderAll); });
+
+  function renderAll(){ renderM1(); renderM2(); renderM3(); renderM4(); }
+  renderAll();
+  showTab(location.hash ? location.hash.slice(1) : "m1", false);
+})();
+</script>
+</body>
 </html>

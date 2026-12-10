@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第12章 货物销售所得的来源地与渠道决策模拟器（Opus 版）</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 3px rgba(0,0,0,.06);
+  --c-us:#c0612b; --c-cn:#1f5f8b; --c-cash:#1d7a46; --c-loss:#a8322d; --c-fric:#7c6f64;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+    --c-us:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97; --c-loss:#f08a84; --c-fric:#9e948a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+  --c-us:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97; --c-loss:#f08a84; --c-fric:#9e948a;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.65;font-size:15px}
+header{padding:20px 16px 8px;max-width:1160px;margin:0 auto}
+header h1{font-size:21px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1160px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 15px;border-radius:8px;cursor:pointer;font-size:14px;transition:all .15s}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:14px 16px 44px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1;min-width:0;font-size:14px}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:14px}
+label.check input{margin-top:4px;width:17px;height:17px;flex:none}
+label.check small{display:block;color:var(--muted);font-size:12.5px}
+select{width:230px}
+input[type=number]{width:130px}
+input[type=number],select{max-width:50vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.active,.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.hidden{display:none !important}
+.verdicts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:580px){.verdicts{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-radius:10px;padding:13px;border:1px solid var(--line);min-width:0}
+.verdict .tag{font-size:12px;color:var(--muted)}
+.verdict .big{font-size:18px;font-weight:700;margin:3px 0 6px}
+.verdict.cn{background:var(--accent-soft)}
+.verdict.us{background:var(--warn-soft)}
+.verdict p{margin:4px 0;font-size:13.5px}
+.basis{font-size:12.5px;color:var(--muted)}
+.alert{border-radius:10px;padding:11px 13px;margin-top:12px;font-size:13.5px}
+.alert.bad{background:var(--bad-soft);color:var(--bad)}
+.alert.ok{background:var(--ok-soft);color:var(--ok)}
+.alert.warn{background:var(--warn-soft);color:var(--warn)}
+ol.steps{padding-left:20px;margin:8px 0 0}
+ol.steps li{margin:4px 0;font-size:13.5px}
+.tablewrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--chip);font-weight:600}
+tr.key td{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+.bars{margin-top:12px}
+.barrow{display:grid;grid-template-columns:145px minmax(0,1fr) 86px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bartrack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--chip)}
+.bartrack div{height:100%;transition:width .2s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;margin-top:2px}
+.stage-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media (max-width:780px){.stage-nav{grid-template-columns:minmax(0,1fr)}}
+.stage-pill{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;cursor:pointer;text-align:left;color:var(--ink)}
+.stage-pill .st-num{font-size:12px;color:var(--muted);display:block}
+.stage-pill .st-name{font-size:13.5px;font-weight:600;display:block;margin-top:2px}
+.stage-pill.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.stage-pill.active .st-num{color:rgba(255,255,255,.82)}
+.story-box{border-left:4px solid var(--accent);background:var(--bg);padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:12px;font-size:14px}
+.story-box p{margin:5px 0}
+.matrix4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+@media (max-width:640px){.matrix4{grid-template-columns:minmax(0,1fr)}}
+.mcard{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.mcard .mhead{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.mcard .mval{font-size:16px;font-weight:700;margin-bottom:4px}
+.mcard p{margin:0;font-size:13px;color:var(--ink)}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-12.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>第12章 货物销售所得的来源地与渠道决策模拟器</h1>
+      <p>配套《国际税收基础》新第12章（康达集团北美智能焊接检测装备出口、跨境电商海外仓与五阶段渠道投资演进）</p>
+    </div>
+    <button class="btn" id="themeBtn" type="button">切换深浅主题</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">一、中美货物销售来源地判定实验室</button>
+  <button role="tab" aria-selected="false" data-tab="t2">二、数字经济远程销售与海外仓沙盘</button>
+  <button role="tab" aria-selected="false" data-tab="t3">三、北美供应链与渠道五阶段递进决策</button>
+</nav>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="t1" class="tab active">
+    <div class="card">
+      <h2>教学典型场景一键载入</h2>
+      <div class="presets">
+        <button class="btn active" type="button" data-p1="self_cn">1. 康达杭州全工序制造并宁波港出口</button>
+        <button class="btn" type="button" data-p1="purch_mismatch">2. 康达外购日本传感器底特律交货（中美错配）</button>
+        <button class="btn" type="button" data-p1="split_mfg">3. 杭州核心模组加俄亥俄组装厂（跨国生产切分）</button>
+        <button class="btn" type="button" data-p1="us_office">4. 俄亥俄分公司设销售团队签约（办公室优先归属）</button>
+        <button class="btn" type="button" data-p1="canada_exc">5. 俄亥俄协助加杭州共同参与销往加拿大（法定例外）</button>
+        <button class="btn" type="button" data-p1="us_exporter_904">6. 美国厂商经德国分支出口（2026新规 § 904(b)(6)）</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>交易要素与生产资产参数</h2>
+        <label class="row">
+          <span>销售企业居民身份</span>
+          <select id="s1_seller">
+            <option value="cn_res">中国居民企业（康达杭州母公司）</option>
+            <option value="for_nonres">第三国非居民供应商（日本轴承商）</option>
+            <option value="us_corp">美国国内制造公司（对照 § 904(b)(6)）</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>存货性质</span>
+          <select id="s1_inv">
+            <option value="self">自产存货（自行制造或跨国组装）</option>
+            <option value="purch">外购存货（买进原样转售）</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>合同谈判与签约主导地</span>
+          <select id="s1_neg">
+            <option value="cn">中国境内（杭州总部或驻沪机构）</option>
+            <option value="us_off">美国境内办公室或固定营业场所</option>
+            <option value="for_off">第三国境外办公室（如东京或慕尼黑分支）</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>所有权与风险转移约定</span>
+          <select id="s1_title">
+            <option value="non_us">美国境外装运港转移（如宁波港或横滨港）</option>
+            <option value="us_dest">美国境内目的地验收转移（如底特律）</option>
+            <option value="sham">实质在美履约仅纸面避税约定境外转移</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>货物最终使用消费地</span>
+          <select id="s1_dest">
+            <option value="us_use">美国境内（密歇根产线）</option>
+            <option value="cn_use">中国境内（杭州车间）</option>
+            <option value="third_use">第三国市场（加拿大或德国工厂）</option>
+          </select>
+        </label>
+        <label class="check" id="s1_forpart_wrap">
+          <input type="checkbox" id="s1_forpart">
+          <div>
+            <span>美国境外办公室对销售有实质共同参与</span>
+            <small>用于检验非居民通过美国办公室销往第三国时的法定排除要件</small>
+          </div>
+        </label>
+        <label class="row">
+          <span>该批货物销售毛所得（万元）</span>
+          <input type="number" id="s1_gross" value="2000" min="100" step="100">
+        </label>
+
+        <div id="s1_mfg_box">
+          <h3>自产存货直接生产资产（平均调整后计税基础）</h3>
+          <label class="row">
+            <span>美国境外自有生产资产（杭州车间，万元）</span>
+            <input type="number" id="s1_asset_out" value="6000" min="0" step="500">
+          </label>
+          <label class="row">
+            <span>美国境内自有生产资产（俄亥俄车间，万元）</span>
+            <input type="number" id="s1_asset_us" value="0" min="0" step="500">
+          </label>
+          <label class="row">
+            <span>独立代工厂设备与成品仓库（万元，依法剔除）</span>
+            <input type="number" id="s1_asset_excl" value="1500" min="0" step="500">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>中美双边定源结论与法定依据推演</h2>
+        <div class="verdicts">
+          <div class="verdict cn">
+            <div class="tag">中国税法判定（实施条例第7条第（一）项）</div>
+            <div class="big" id="o1_cn_title">—</div>
+            <p id="o1_cn_desc"></p>
+            <div class="basis" id="o1_cn_tax"></div>
+          </div>
+          <div class="verdict us">
+            <div class="tag">美国联邦税法判定（IRC §§ 861–865, 904）</div>
+            <div class="big" id="o1_us_title">—</div>
+            <p id="o1_us_desc"></p>
+            <div class="basis" id="o1_us_tax"></div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="barrow">
+            <span>美国法下来源切分</span>
+            <div class="bartrack">
+              <div id="o1_bar_us" style="background:var(--c-us);width:0%"></div>
+              <div id="o1_bar_for" style="background:var(--c-cn);width:100%"></div>
+            </div>
+            <span id="o1_bar_lbl">0% / 100%</span>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--c-us)"></i>美国来源份额</span>
+            <span><i style="background:var(--c-cn)"></i>外国来源份额</span>
+          </div>
+        </div>
+
+        <div id="o1_alert" class="alert ok"></div>
+
+        <h3>分步适用法条与实操核查链</h3>
+        <ol class="steps" id="o1_steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="t2" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>康达工业备件线上商城履约参数</h2>
+        <label class="row">
+          <span>跨境电商履约与人员配置模式</span>
+          <select id="s2_mode">
+            <option value="direct">模式一 杭州商城接单直邮底特律（无海外仓无驻外人员）</option>
+            <option value="3pl">模式二 9810出口美国独立第三方海外仓（无驻美销售员）</option>
+            <option value="self_wh">模式三 自租美国仓库并派驻人员兼管本地议价签单</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>商城在售备件取得方式</span>
+          <select id="s2_goods">
+            <option value="self_part">杭州工厂自产激光喷嘴与控制板（自产存货）</option>
+            <option value="purch_part">外购日本标准光学镜片原样零售（外购存货）</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>线上订单所有权转移节点</span>
+          <select id="s2_title">
+            <option value="ship_cn">中国离境发运时转移所有权</option>
+            <option value="deliver_us">美国本地仓出库或客户签收时转移所有权</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>美国单一州年度远程销售额（万美元）</span>
+          <input type="number" id="s2_state_rev" value="35" min="1" step="5">
+        </label>
+        <label class="row">
+          <span>该州年度独立零售订单笔数（笔）</span>
+          <input type="number" id="s2_state_tx" value="260" min="10" step="20">
+        </label>
+        <div class="alert warn">
+          教学提示 审视跨境电商税务时必须先把直接税（企业所得税来源地与常设机构）同间接流转税（中国增值税出口退税与美国各州零售销售税）分开，两套联结标准互不替代。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>直接税与流转税四维制度边界判定</h2>
+        <div class="matrix4">
+          <div class="mcard">
+            <div class="mhead">1. 中国企业所得税（直接税）</div>
+            <div class="mval" id="o2_cn_cit">—</div>
+            <p id="o2_cn_cit_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">2. 美国联邦公司所得税（直接税）</div>
+            <div class="mval" id="o2_us_cit">—</div>
+            <p id="o2_us_cit_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">3. 中国出口增值税退免税（流转税）</div>
+            <div class="mval" id="o2_cn_vat">—</div>
+            <p id="o2_cn_vat_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">4. 美国州零售销售税（流转税 · Wayfair案）</div>
+            <div class="mval" id="o2_us_st">—</div>
+            <p id="o2_us_st_p"></p>
+          </div>
+        </div>
+        <div id="o2_summary" class="alert ok" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="t3" class="tab">
+    <div class="card">
+      <h2>康达北美成套装备业务五阶段演进导览（点击各阶段循序推演）</h2>
+      <div class="stage-nav" id="stageNav">
+        <button type="button" class="stage-pill active" data-st="0">
+          <span class="st-num">阶段一 · 起步期</span>
+          <span class="st-name">纯离岸直接出口</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="1">
+          <span class="st-num">阶段二 · 产能前移</span>
+          <span class="st-name">俄亥俄纯组装分公司</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="2">
+          <span class="st-num">阶段三 · 越界陷阱</span>
+          <span class="st-name">分公司兼管本地签约</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="3">
+          <span class="st-num">阶段四 · 外部隔离</span>
+          <span class="st-name">美国独立经销商买断</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="4">
+          <span class="st-num">阶段五 · 内部法人隔离</span>
+          <span class="st-name">另设美国销售子公司</span>
+        </button>
+      </div>
+
+      <div class="story-box" id="stageStory"></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;gap:8px">
+          <button class="btn" type="button" id="prevStageBtn">上一演进阶段</button>
+          <button class="btn primary" type="button" id="nextStageBtn">下一演进阶段</button>
+        </div>
+        <span style="font-size:13px;color:var(--muted)" id="stageStepHint">当前查看 阶段一 / 共五阶段</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>财务总监资本预算敏感性参数</h2>
+        <label class="row">
+          <span>北美终端客户合同销售额（万元）</span>
+          <input type="number" id="s3_rev" value="5000" min="1000" step="200">
+        </label>
+        <label class="row">
+          <span>设备生产制造成本（万元）</span>
+          <input type="number" id="s3_cogs" value="3000" min="500" step="100">
+        </label>
+        <label class="row">
+          <span>直销模式集团营销与运营总费用（万元）</span>
+          <input type="number" id="s3_opex" value="200" min="50" step="25">
+        </label>
+        <label class="row">
+          <span>康达杭州母公司中国所得税税率</span>
+          <select id="s3_cn_rate">
+            <option value="0.25">25%（居民企业一般法定税率）</option>
+            <option value="0.15">15%（高新技术企业优惠税率变体）</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>俄亥俄组装厂生产资产计税基础占比（%）</span>
+          <input type="number" id="s3_us_asset_pct" value="25" min="5" max="80" step="5">
+        </label>
+        <label class="row">
+          <span>阶段三中国税局认可的境外分支利润占比（%）</span>
+          <input type="number" id="s3_cn_branch_pct" value="33.33" min="10" max="100" step="5">
+        </label>
+        <label class="row">
+          <span>阶段四独立经销商要求终端毛利折让率（%）</span>
+          <input type="number" id="s3_dist_disc" value="16" min="5" max="35" step="1">
+        </label>
+        <label class="row">
+          <span>阶段五美国销售子公司常规营业利润率（%）</span>
+          <input type="number" id="s3_sub_om" value="5" min="2" max="15" step="0.5">
+        </label>
+        <label class="row">
+          <span>阶段五子公司法人维护与转让定价文档年费（万元）</span>
+          <input type="number" id="s3_sub_fric" value="30" min="0" step="5">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="s3_repat">
+          <div>
+            <span>测算阶段五美国销售子公司当期全额分红汇回</span>
+            <small>勾选后叠加中美协定10%美国股息预提税及中国母公司间接抵免效应</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>当前选中阶段核心财务与税务指标</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="k">康达集团税前利润</div><div class="v" id="o3_k_pre">—</div></div>
+          <div class="kpi"><div class="k">美国所得税（含预提）</div><div class="v" id="o3_k_us">—</div></div>
+          <div class="kpi"><div class="k">中国实缴所得税</div><div class="v" id="o3_k_cn">—</div></div>
+          <div class="kpi"><div class="k">集团税后净现金流</div><div class="v" id="o3_k_net">—</div></div>
+        </div>
+
+        <h3>五阶段税后净现金流与税负损耗直观对比</h3>
+        <div class="bars" id="o3_bars"></div>
+        <div class="legend">
+          <span><i style="background:var(--c-cash)"></i>集团税后净现金流</span>
+          <span><i style="background:var(--c-cn)"></i>中国所得税</span>
+          <span><i style="background:var(--c-us)"></i>美国所得税</span>
+          <span><i style="background:var(--c-fric)"></i>经销商折让或合规摩擦</span>
+        </div>
+
+        <h3 style="margin-top:16px">五阶段供应链与渠道架构全口径对比表（万元）</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>演进阶段方案</th>
+                <th>集团税前利润</th>
+                <th>美国税额</th>
+                <th>中国抵免限额</th>
+                <th>中国实缴税额</th>
+                <th>合并总税负</th>
+                <th>集团税后净现金流</th>
+              </tr>
+            </thead>
+            <tbody id="o3_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  // Theme toggle
+  $('themeBtn').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+  });
+
+  // Tabs
+  document.querySelectorAll('nav.tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));
+      document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
+      btn.setAttribute('aria-selected','true');
+      $(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // TAB 1 Presets & Calculation
+  const p1Map = {
+    self_cn: {seller:'cn_res', inv:'self', neg:'cn', title:'non_us', dest:'us_use', forpart:true, gross:2000, out:6000, us:0, excl:1500},
+    purch_mismatch: {seller:'cn_res', inv:'purch', neg:'cn', title:'us_dest', dest:'us_use', forpart:true, gross:800, out:0, us:0, excl:0},
+    split_mfg: {seller:'cn_res', inv:'self', neg:'cn', title:'us_dest', dest:'us_use', forpart:true, gross:2000, out:6000, us:2000, excl:1500},
+    us_office: {seller:'cn_res', inv:'self', neg:'us_off', title:'us_dest', dest:'us_use', forpart:false, gross:2000, out:6000, us:2000, excl:1500},
+    canada_exc: {seller:'cn_res', inv:'self', neg:'us_off', title:'non_us', dest:'third_use', forpart:true, gross:2000, out:6000, us:2000, excl:1500},
+    us_exporter_904: {seller:'us_corp', inv:'self', neg:'for_off', title:'non_us', dest:'third_use', forpart:true, gross:2000, out:0, us:8000, excl:1000}
+  };
+
+  function applyP1(key){
+    const p = p1Map[key];
+    if(!p) return;
+    $('s1_seller').value = p.seller;
+    $('s1_inv').value = p.inv;
+    $('s1_neg').value = p.neg;
+    $('s1_title').value = p.title;
+    $('s1_dest').value = p.dest;
+    $('s1_forpart').checked = p.forpart;
+    $('s1_gross').value = p.gross;
+    $('s1_asset_out').value = p.out;
+    $('s1_asset_us').value = p.us;
+    $('s1_asset_excl').value = p.excl;
+    document.querySelectorAll('[data-p1]').forEach(b=>b.classList.toggle('active', b.dataset.p1===key));
+    calcT1();
+  }
+
+  document.querySelectorAll('[data-p1]').forEach(btn=>{
+    btn.addEventListener('click', ()=>applyP1(btn.dataset.p1));
+  });
+
+  function calcT1(){
+    const seller = $('s1_seller').value;
+    const inv = $('s1_inv').value;
+    const neg = $('s1_neg').value;
+    const title = $('s1_title').value;
+    const dest = $('s1_dest').value;
+    const forpart = $('s1_forpart').checked;
+    const gross = Math.max(0, Number($('s1_gross').value)||0);
+    const aOut = Math.max(0, Number($('s1_asset_out').value)||0);
+    const aUs = Math.max(0, Number($('s1_asset_us').value)||0);
+    const aExcl = Math.max(0, Number($('s1_asset_excl').value)||0);
+
+    $('s1_mfg_box').classList.toggle('hidden', inv !== 'self');
+
+    // China determination
+    let cnSource = '';
+    let cnDesc = '';
+    let cnTax = '';
+    if (neg === 'cn') {
+      cnSource = '中国境内来源所得';
+      if (seller === 'cn_res') {
+        cnDesc = '核心谈判、签约及主要履约指令均依托杭州总部在境内完成，按交易活动发生地综合判断属中国境内所得。';
+        cnTax = '税务后果 计入母公司25%全球应税所得，不计入境外所得抵免限额分子。';
+      } else {
+        cnDesc = '非居民依托中国境内机构、场所完成谈判签约与交付，交易活动重心落在中国境内。';
+        cnTax = '税务后果 构成与中国境内机构、场所有实际联系的境内所得，按25%就净所得申报企业所得税。';
+      }
+    } else {
+      cnSource = '中国境外来源所得';
+      if (seller === 'cn_res') {
+        cnDesc = '订单由设在境外的固定营业机构在当地接单签约并完成交付，主要交易活动发生在中国境外。';
+        cnTax = '税务后果 并入中国居民企业全球所得计税，同时可依法计入对应国别的境外应纳税所得额分子计算抵免。';
+      } else {
+        cnDesc = '非居民在境外完成报价、签约与装船交付，在中国未设机构、场所，买方在境内不改变境外来源属性。';
+        cnTax = '税务后果 不属于中国境内所得，中国买方付汇货款时无须代扣代缴企业所得税。';
+      }
+    }
+
+    // US determination
+    let usPct = 0;
+    let usTitle = '';
+    let usDesc = '';
+    let usTax = '';
+    const steps = [];
+
+    steps.push('第一步 识别存货类别与纳税人身份 当前标的为' + (inv==='self'?'自产存货（排除所有权转移规则）':'外购存货（适用所有权转移规则）') + '。');
+
+    const nonResSeller = (seller !== 'us_corp');
+    if (nonResSeller && neg === 'us_off') {
+      if (dest !== 'us_use' && forpart) {
+        steps.push('第二步 检验 IRC § 865(e)(2)(B) 法定例外 虽然美国办公室参与销售，但货物供美国境外使用且境外办公室实质共同参与，排除办公室强制归属规则，回归基础定源规则。');
+      } else {
+        usPct = 100;
+        usTitle = '100% 美国来源所得（办公室优先归属）';
+        usDesc = '非居民通过美国境内办公室或固定营业场所促成销售，IRC § 865(e)(2) 优先覆盖生产地或所有权转移地规则，全额划归美国来源。';
+        usTax = '税务后果 全部 ' + fmt(gross) + ' 万元毛所得归入美国有效联系所得（ECI），扣除相关费用后按21%联邦公司税率课税。';
+        steps.push('第二步 触发 IRC § 865(e)(2) 优先归属 美国办公室是促成销售的重要因素且货物非供境外共同销售，整笔所得全额转为美国来源。');
+      }
+    }
+
+    if (usTitle === '') {
+      if (inv === 'purch') {
+        if (title === 'sham') {
+          usPct = 100;
+          usTitle = '100% 美国来源所得（反滥用实质重定）';
+          usDesc = '虽纸面约定境外转移所有权，但交易主要目的为规避税款，依 Treas. Reg. § 1.861-7(c) 反滥用但书回归谈判、存货与履约实质定为美国销售。';
+          steps.push('第二步 触发规章 § 1.861-7(c) 反滥用但书 刺破人为纸面所有权条款，按实质销售活动地定为美国来源。');
+        } else if (title === 'us_dest') {
+          usPct = 100;
+          usTitle = '100% 美国来源所得（所有权在美转移）';
+          usDesc = '外购存货依 IRC § 861(a)(6) 与所有权转移规则，权利、所有权和风险在底特律交付验收时转移，全额属美国来源。';
+          steps.push('第二步 适用所有权转移规则 所有权在美国境内转移，销售发生在美国。');
+        } else {
+          usPct = 0;
+          usTitle = '100% 外国来源所得（所有权在境外转移）';
+          usDesc = '外购存货在境外装运港完成所有权与风险转移，且无美国办公室促成销售，依 IRC § 862(a)(6) 全额属外国来源。';
+          steps.push('第二步 适用所有权转移规则 正常商业贸易下所有权在美国境外港口转移，属外国来源。');
+        }
+        usTax = nonResSeller
+          ? (usPct > 0 ? '税务后果 属美国来源，若在美构成贸易或营业有效联系则按21%净额课税，纯离岸无美国营业机构通常不征所得税。' : '税务后果 外国来源且无美国办公室参与，免征美国联邦公司所得税。')
+          : '税务后果 美国国内公司就全球所得按21%计税，该来源结论用于计算 § 904 外国税收抵免限额。';
+      } else {
+        // Self-produced inventory
+        const totalProd = aOut + aUs;
+        if (aExcl > 0) {
+          steps.push('第二步 核定直接生产资产范围 独立代工厂设备与成品仓库合计 ' + fmt(aExcl) + ' 万元不满足纳税人直接拥有且直接用于生产的法定要件，依法从分子分母中双双剔除。');
+        }
+        if (totalProd <= 0) {
+          usPct = 0;
+        } else {
+          usPct = (aUs / totalProd) * 100;
+        }
+        const usAmt = gross * (usPct / 100);
+        const forAmt = gross - usAmt;
+
+        if (seller === 'us_corp' && neg === 'for_off' && dest === 'third_use' && usPct === 100) {
+          usTitle = '一般规则100%美国来源 / 抵免限额最高50%转外国来源';
+          usDesc = '依 IRC § 863(b) 一般生产地规则全属美国来源，但依2025年税法新增并自2026年起生效的 § 904(b)(6)，美国居民企业通过境外固定营业场所销往境外使用的自产存货，计算外国税收抵免限额时可将归属该境外机构的所得（最高50%即 ' + fmt(gross*0.5) + ' 万元）按外国来源处理。';
+          usTax = '税务后果 缓解纯生产地规则下美国本土出口商在境外分支机构缴税却无抵免限额的双重征税。';
+          steps.push('第三步 适用 IRC § 863(b) 与 2026 新规 § 904(b)(6) 一般定源仍看美国生产地，仅在 § 904 抵免限额核算中允许最高 50% 回调为外国来源。');
+        } else {
+          usTitle = fmt(usPct) + '% 美国来源 / ' + fmt(100 - usPct) + '% 外国来源';
+          usDesc = '自产存货依现行 IRC § 863(b) 与规章 § 1.863-3 完全按生产活动所在地定源，所有权转移地不起作用。美国来源生产毛所得为 ' + fmt(usAmt) + ' 万元，外国来源生产毛所得为 ' + fmt(forAmt) + ' 万元。';
+          usTax = nonResSeller
+            ? (usAmt > 0 ? '税务后果 美国来源部分 ' + fmt(usAmt) + ' 万元作为美国制造分支机构有效联系所得按21%净额纳税，外国来源 ' + fmt(forAmt) + ' 万元免征美税。' : '税务后果 生产活动100%在美国境外且无美国销售办公室介入，全额免征美国联邦公司所得税。')
+            : '税务后果 美国国内公司按全球所得纳税，其中 ' + fmt(forAmt) + ' 万元计入外国来源所得。';
+          steps.push('第三步 按境内外生产资产平均调整后计税基础切分 境外生产资产占比 ' + fmt(100 - usPct) + '%，切分得外国来源毛所得 ' + fmt(forAmt) + ' 万元、美国来源毛所得 ' + fmt(usAmt) + ' 万元。');
+        }
+      }
+    }
+
+    $('o1_cn_title').textContent = cnSource;
+    $('o1_cn_desc').textContent = cnDesc;
+    $('o1_cn_tax').textContent = cnTax;
+    $('o1_us_title').textContent = usTitle;
+    $('o1_us_desc').textContent = usDesc;
+    $('o1_us_tax').textContent = usTax;
+
+    $('o1_bar_us').style.width = usPct + '%';
+    $('o1_bar_for').style.width = (100 - usPct) + '%';
+    $('o1_bar_lbl').textContent = Math.round(usPct) + '% 美 / ' + Math.round(100 - usPct) + '% 外';
+
+    const al = $('o1_alert');
+    if (seller === 'cn_res' && cnSource === '中国境内来源所得' && usPct > 0) {
+      al.className = 'alert bad';
+      al.textContent = '来源错配预警 当前交易在中国被认定为境内所得（境外抵免限额分子为0），而美国却将 ' + fmt(gross * usPct / 100) + ' 万元毛所得认定为美国来源。一旦在美产生实际税款，将在中国面临缺乏境外所得限额而无法抵免的双重征税风险。';
+    } else {
+      al.className = 'alert ok';
+      al.textContent = '管辖衔接正常 当前中美两侧的来源地划分未出现双重计入同一境内税基的直接错配，企业应同步留存合同谈判日志、提单及车间生产资产计税基础台账。';
+    }
+
+    $('o1_steps').innerHTML = steps.map(s=>'<li>'+s+'</li>').join('');
+  }
+
+  ['s1_seller','s1_inv','s1_neg','s1_title','s1_dest','s1_forpart','s1_gross','s1_asset_out','s1_asset_us','s1_asset_excl'].forEach(id=>{
+    $(id).addEventListener('input', calcT1);
+    $(id).addEventListener('change', calcT1);
+  });
+
+  // TAB 2 Calculation
+  function calcT2(){
+    const mode = $('s2_mode').value;
+    const goods = $('s2_goods').value;
+    const title = $('s2_title').value;
+    const rev = Number($('s2_state_rev').value)||0;
+    const tx = Number($('s2_state_tx').value)||0;
+
+    // 1. China CIT
+    if (mode === 'self_wh') {
+      $('o2_cn_cit').textContent = '全球所得25%计税（含美国分支归属份额）';
+      $('o2_cn_cit_p').textContent = '康达作为中国居民企业就全球所得申报，美国自营仓派驻签约团队形成的境外营业利润可按规定核算境外所得抵免限额。';
+    } else {
+      $('o2_cn_cit').textContent = '中国境内来源所得（25%合并计税）';
+      $('o2_cn_cit_p').textContent = '线上商城由杭州团队运维，电子订单在杭州服务器自动确认，按交易活动发生地标准属中国境内销售货物所得。';
+    }
+
+    // 2. US Federal CIT
+    if (mode === 'self_wh') {
+      $('o2_us_cit').textContent = '触发美国办公室归属（21%联邦有效联系所得）';
+      $('o2_us_cit_p').textContent = '自租固定仓库并派驻人员兼管本地议价签单，构成美国固定营业场所促成销售，依 IRC § 865(e)(2) 全额转为美国来源所得。';
+    } else if (goods === 'self_part') {
+      $('o2_us_cit').textContent = '100% 外国来源所得（免征美国联邦所得税）';
+      $('o2_us_cit_p').textContent = '自产备件依 § 863(b) 只看杭州生产地，即便前置存入美国独立第三方物流海外仓并在美本地发货，也不改变外国来源属性。';
+    } else {
+      if (mode === '3pl' || title === 'deliver_us') {
+        $('o2_us_cit').textContent = '美国来源外购存货所得（视在美营业程度定税）';
+        $('o2_us_cit_p').textContent = '外购日本标准件适用所有权转移规则，从美国海外仓本地发货转移所有权使所得变为美国来源，还须进一步核查在美活动是否构成从事美国贸易或营业及协定常设机构保护。';
+      } else {
+        $('o2_us_cit').textContent = '外国来源外购存货所得（免征美国联邦所得税）';
+        $('o2_us_cit_p').textContent = '外购标准件在中国离境装运时已转移所有权且无美国办公室介入，属外国来源所得。';
+      }
+    }
+
+    // 3. China VAT refund
+    if (mode === 'direct') {
+      $('o2_cn_vat').textContent = '跨境电商直邮出口退（免）税';
+      $('o2_cn_vat_p').textContent = '按海关跨境电商零售出口监管方式报关离境，凭出口报关信息适用增值税出口退（免）税政策。';
+    } else {
+      $('o2_cn_vat').textContent = '9810海外仓“离境即退税、销售再核算”';
+      $('o2_cn_vat_p').textContent = '依国家税务总局公告2025年第3号，以海关监管代码9810报关离境后即可先行申报出口预退税，缓解备货资金占压，后续按实际销售核算。';
+    }
+
+    // 4. US State Sales Tax (Wayfair)
+    const hitWayfair = (rev >= 10) || (tx >= 200);
+    if (hitWayfair || mode !== 'direct') {
+      $('o2_us_st').textContent = '须注册并代收该州零售销售税';
+      $('o2_us_st_p').textContent = '该州年销售额 ' + rev + ' 万美元、订单 ' + tx + ' 笔（或存在州内存货），已达到 South Dakota v. Wayfair 案确立的经济联结门槛（通常为10万美元或200笔），须向终端买方代收州销售税。';
+    } else {
+      $('o2_us_st').textContent = '未达该州经济联结代收门槛';
+      $('o2_us_st_p').textContent = '无州内物理存货且销售额与订单笔数均低于10万美元及200笔门槛，暂不触发远程卖家代收义务。';
+    }
+
+    $('o2_summary').textContent = '核心边界结论 代收美国州零售销售税（由买方负担的消费流转税）以及享受中国9810海外仓增值税离境预退税，均属于流转税制度安排，绝不代表美国联邦政府取得了企业所得税来源地征税权，企业切勿将州销售税税款填入中国企业所得税的外国税收抵免申报表。';
+  }
+
+  ['s2_mode','s2_goods','s2_title','s2_state_rev','s2_state_tx'].forEach(id=>{
+    $(id).addEventListener('input', calcT2);
+    $(id).addEventListener('change', calcT2);
+  });
+
+  // TAB 3 Five-Stage Progressive Decision Model
+  let curStage = 0;
+
+  function calcT3(){
+    const rev = Math.max(500, Number($('s3_rev').value)||5000);
+    const cogs = Math.max(0, Number($('s3_cogs').value)||3000);
+    const opex = Math.max(0, Number($('s3_opex').value)||200);
+    const cnRate = Number($('s3_cn_rate').value)||0.25;
+    const usRate = 0.21;
+    const usAssetPct = Math.min(100, Math.max(0, Number($('s3_us_asset_pct').value)||25)) / 100;
+    const cnBranchPct = Math.min(100, Math.max(0, Number($('s3_cn_branch_pct').value)||33.3333)) / 100;
+    const distDisc = Math.min(50, Math.max(0, Number($('s3_dist_disc').value)||16)) / 100;
+    const subOm = Math.min(30, Math.max(1, Number($('s3_sub_om').value)||5)) / 100;
+    const subFric = Math.max(0, Number($('s3_sub_fric').value)||30);
+    const repat = $('s3_repat').checked;
+
+    const gross = Math.max(0, rev - cogs);
+    const basePreTax = Math.max(0, gross - opex);
+
+    // Stage 1: Direct offshore export
+    const s1_pre = basePreTax;
+    const s1_us = 0;
+    const s1_lim = 0;
+    const s1_cn = s1_pre * cnRate;
+    const s1_totTax = s1_cn;
+    const s1_net = s1_pre - s1_totTax;
+
+    // Stage 2: Ohio pure assembly branch (no local contracting)
+    const s2_pre = basePreTax;
+    const s2_usGross = gross * usAssetPct;
+    const s2_usOpex = opex * usAssetPct;
+    const s2_usNet = Math.max(0, s2_usGross - s2_usOpex);
+    const s2_us = s2_usNet * usRate;
+    const s2_lim = s2_usNet * cnRate;
+    const s2_cred = Math.min(s2_us, s2_lim);
+    const s2_cn = Math.max(0, s2_pre * cnRate - s2_cred);
+    const s2_totTax = s2_us + s2_cn;
+    const s2_net = s2_pre - s2_totTax;
+
+    // Stage 3: Ohio branch also signs sales contracts (triggers 865(e)(2) + mismatch)
+    const s3_pre = basePreTax;
+    const s3_us = s3_pre * usRate; // 100% pulled into US ECI
+    const s3_cnRecFor = Math.round(s3_pre * cnBranchPct); // e.g. 600 out of 1800
+    const s3_lim = s3_cnRecFor * cnRate;
+    const s3_cred = Math.min(s3_us, s3_lim);
+    const s3_uncred = Math.max(0, s3_us - s3_cred);
+    const s3_cn = Math.max(0, s3_pre * cnRate - s3_cred);
+    const s3_totTax = s3_us + s3_cn;
+    const s3_net = s3_pre - s3_totTax;
+
+    // Stage 4: Independent US distributor buyout
+    const s4_marginGive = rev * distDisc;
+    const s4_kdGross = Math.max(0, gross - s4_marginGive);
+    const s4_kdOpex = opex * 0.25; // retains 25% channel liaison opex (50 out of 200)
+    const s4_pre = Math.max(0, s4_kdGross - s4_kdOpex);
+    const s4_us = 0;
+    const s4_lim = 0;
+    const s4_cn = s4_pre * cnRate;
+    const s4_totTax = s4_cn;
+    const s4_net = s4_pre - s4_totTax;
+
+    // Stage 5: Separate US sales subsidiary
+    const subOpProfit = rev * subOm; // e.g. 250
+    const subLocalOpex = opex * 0.75; // 150
+    const parentOpex = opex * 0.25; // 50
+    const subGrossMargin = subOpProfit + subLocalOpex; // 400
+    const transferPrice = rev - subGrossMargin; // 4600
+    const parentPreBeforeFric = Math.max(0, transferPrice - cogs - parentOpex); // 1550
+    // Friction split: assume sub bears half or deductible compliance fee (let's deduct 15 in US at 21% and 15 in CN at cnRate, or sub bears subFric at 21% tax shield)
+    const subNetPre = Math.max(0, subOpProfit - subFric);
+    const s5_pre = parentPreBeforeFric + subNetPre;
+    let s5_usCit = subNetPre * usRate;
+    let s5_usWht = 0;
+    let s5_cn = parentPreBeforeFric * cnRate;
+    let s5_lim = 0;
+    const subAfterCit = subNetPre - s5_usCit;
+    if (repat && subAfterCit > 0) {
+      s5_usWht = subAfterCit * 0.10; // 10% treaty dividend WHT
+      const grossUpDiv = subNetPre; // pre-tax profit underlying dividend
+      s5_lim = grossUpDiv * cnRate;
+      const totForTax = s5_usCit + s5_usWht;
+      const addCn = Math.max(0, s5_lim - totForTax);
+      s5_cn += addCn;
+    }
+    const s5_us = s5_usCit + s5_usWht;
+    const s5_totTax = s5_us + s5_cn;
+    const s5_net = s5_pre - s5_totTax;
+
+    const stages = [
+      {
+        name:'阶段一 纯离岸直接出口', pre:s1_pre, us:s1_us, lim:s1_lim, cn:s1_cn, tot:s1_totTax, net:s1_net, fric:0,
+        story:'<p><strong>商业起点与税务效果</strong> 康达在杭州完成全部制造并远程签约、宁波港船上交货。中国按交易活动发生地定为境内所得，美国按自产存货生产地定为100%外国来源（美税为0），集团税前利润 ' + fmt(s1_pre) + ' 万元，缴纳中国所得税 ' + fmt(s1_cn) + ' 万元，税后净现金流 ' + fmt(s1_net) + ' 万元。</p><p><strong>演进推力（为何走向阶段二？）</strong> 整机跨洋海运耗时长达45天，无法在底特律车企产线旁快速完成美标总装调试，交付响应速度成为拿单瓶颈，推动康达将最后总装环节前移至美国俄亥俄州。</p>'
+      },
+      {
+        name:'阶段二 俄亥俄纯组装分公司', pre:s2_pre, us:s2_us, lim:s2_lim, cn:s2_cn, tot:s2_totTax, net:s2_net, fric:0,
+        story:'<p><strong>产能前移与税务效果</strong> 俄亥俄分公司仅负责总装测试（生产资产占比 ' + fmt(usAssetPct*100) + '%），报价签约仍由杭州总部远程完成。仅 ' + fmt(s2_usNet) + ' 万元净所得归属美国并缴美税 ' + fmt(s2_us) + ' 万元，在中国抵免限额 ' + fmt(s2_lim) + ' 万元内获抵免，集团税后净现金流达 ' + fmt(s2_net) + ' 万元，交货期缩短至10天。</p><p><strong>演进推力（为何面临阶段三诱惑？）</strong> 北美大客户采购部门要求俄亥俄驻地团队现场谈判、当场签单。管理层若直接在俄亥俄分公司内增设销售签约团队，就会触发下一阶段的来源错配陷阱。</p>'
+      },
+      {
+        name:'阶段三 分公司兼管本地签约', pre:s3_pre, us:s3_us, lim:s3_lim, cn:s3_cn, tot:s3_totTax, net:s3_net, fric:0,
+        story:'<p><strong>越界签约的来源错配陷阱</strong> 俄亥俄分公司本地团队一旦接单签约，立即触发 IRC § 865(e)(2) 美国办公室归属规则，整笔 ' + fmt(s3_pre) + ' 万元净所得全额被拉入美国21%税基，美税飙升至 ' + fmt(s3_us) + ' 万元。而杭州工厂承担了绝大部分核心制造，中国税局仅认可 ' + fmt(s3_cnRecFor) + ' 万元为境外分支机构所得（抵免限额仅 ' + fmt(s3_lim) + ' 万元），导致当期高达 <strong>' + fmt(s3_uncred) + ' 万元</strong>的美国税款无法抵免，税后净现金流骤降至 ' + fmt(s3_net) + ' 万元。</p><p><strong>演进推力（为何转向阶段四？）</strong> 为切断美国办公室对杭州制造利润的穿透归属，康达首先考虑撤销分公司签约权，改由外部美国独立经销商买断分销。</p>'
+      },
+      {
+        name:'阶段四 美国独立经销商买断', pre:s4_pre, us:s4_us, lim:s4_lim, cn:s4_cn, tot:s4_totTax, net:s4_net, fric:Math.max(0, basePreTax - s4_pre),
+        story:'<p><strong>外部渠道隔离与商业代价</strong> 由法律和经济上独立的美国经销商在宁波港买断转售，经销商办公室不归属康达，美税重新归零。但经销商要求切走终端销售额 ' + fmt(distDisc*100) + '% 的渠道毛利（' + fmt(s4_marginGive) + ' 万元），即便省去部分海外营销费，康达税前利润仍缩水至 ' + fmt(s4_pre) + ' 万元，税后净现金流仅剩 ' + fmt(s4_net) + ' 万元。</p><p><strong>演进推力（为何升级至阶段五？）</strong> 外部买断让渡了高额渠道溢价且丢失了终端车企客户掌控权，促使康达改用集团内部独立法人子公司来实现税务隔离与渠道自控的双赢。</p>'
+      },
+      {
+        name:'阶段五 另设美国销售子公司', pre:s5_pre, us:s5_us, lim:s5_lim, cn:s5_cn, tot:s5_totTax, net:s5_net, fric:subFric,
+        story:'<p><strong>内部独立法人隔离方案</strong> 注册独立法人“康达美国销售子公司”，杭州母公司按符合独立交易原则的批发价 ' + fmt(transferPrice) + ' 万元离岸售予子公司，再由子公司本地团队以 ' + fmt(rev) + ' 万元签单。独立子公司办公室不穿透归属母公司，母公司 ' + fmt(parentPreBeforeFric) + ' 万元制造利润稳留中国免美税，子公司仅就常规分销利润纳税（扣除 ' + fmt(subFric) + ' 万元法人维护与转让定价文档摩擦后，集团税后净现金流达 <strong>' + fmt(s5_net) + ' 万元</strong>）。</p><p><strong>后续治理重点</strong> 来源穿透风险随之转化为母子公司内部批发价的转让定价合规（详见第19至21章）及子公司留存利润汇回的分配政策（详见第22章）。</p>'
+      }
+    ];
+
+    const cur = stages[curStage];
+    $('stageStory').innerHTML = cur.story;
+    $('stageStepHint').textContent = '当前查看 ' + cur.name + '（第 ' + (curStage+1) + ' / 5 阶段）';
+    document.querySelectorAll('.stage-pill').forEach((b,idx)=>b.classList.toggle('active', idx===curStage));
+
+    $('o3_k_pre').textContent = fmt(cur.pre) + ' 万';
+    $('o3_k_us').textContent = fmt(cur.us) + ' 万';
+    $('o3_k_cn').textContent = fmt(cur.cn) + ' 万';
+    $('o3_k_net').textContent = fmt(cur.net) + ' 万';
+
+    const maxScale = Math.max(basePreTax, 1);
+    $('o3_bars').innerHTML = stages.map((st, idx)=>{
+      const wNet = Math.max(0, (st.net / maxScale) * 100);
+      const wCn = Math.max(0, (st.cn / maxScale) * 100);
+      const wUs = Math.max(0, (st.us / maxScale) * 100);
+      const wFric = Math.max(0, (st.fric / maxScale) * 100);
+      const bold = idx === curStage ? 'font-weight:700;color:var(--accent)' : '';
+      return '<div class="barrow">' +
+        '<span style="'+bold+'">' + st.name.replace(' ',' · ') + '</span>' +
+        '<div class="bartrack">' +
+          '<div style="background:var(--c-cash);width:'+wNet+'%" title="税后净现金流 '+fmt(st.net)+'"></div>' +
+          '<div style="background:var(--c-cn);width:'+wCn+'%" title="中国税 '+fmt(st.cn)+'"></div>' +
+          '<div style="background:var(--c-us);width:'+wUs+'%" title="美国税 '+fmt(st.us)+'"></div>' +
+          '<div style="background:var(--c-fric);width:'+wFric+'%" title="毛利让渡或合规摩擦 '+fmt(st.fric)+'"></div>' +
+        '</div>' +
+        '<span style="text-align:right;'+bold+'">' + fmt(st.net) + ' 万</span>' +
+      '</div>';
+    }).join('');
+
+    $('o3_tbody').innerHTML = stages.map((st, idx)=>{
+      const cls = idx === curStage ? ' class="hl key"' : '';
+      return '<tr'+cls+'>' +
+        '<td>' + st.name + '</td>' +
+        '<td>' + fmt(st.pre) + '</td>' +
+        '<td>' + fmt(st.us) + '</td>' +
+        '<td>' + fmt(st.lim) + '</td>' +
+        '<td>' + fmt(st.cn) + '</td>' +
+        '<td>' + fmt(st.tot) + '</td>' +
+        '<td>' + fmt(st.net) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.querySelectorAll('.stage-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      curStage = Number(btn.dataset.st)||0;
+      calcT3();
+    });
+  });
+  $('prevStageBtn').addEventListener('click', ()=>{ curStage = (curStage + 4) % 5; calcT3(); });
+  $('nextStageBtn').addEventListener('click', ()=>{ curStage = (curStage + 1) % 5; calcT3(); });
+
+  ['s3_rev','s3_cogs','s3_opex','s3_cn_rate','s3_us_asset_pct','s3_cn_branch_pct','s3_dist_disc','s3_sub_om','s3_sub_fric','s3_repat'].forEach(id=>{
+    $(id).addEventListener('input', calcT3);
+    $(id).addEventListener('change', calcT3);
+  });
+
+  calcT1();
+  calcT2();
+  calcT3();
+})();
+</script>
+</body>
+</html>

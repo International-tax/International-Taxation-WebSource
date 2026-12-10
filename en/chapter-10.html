@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10 · Sourcing interest and dividends</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+  --s1:#1f5f8b; --s2:#c0662b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:170px;max-width:48vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:17px;font-weight:700;margin:2px 0}
+.juris .b{font-size:12px;color:var(--muted)}
+.juris.dom .r{color:var(--bad)}
+.juris.for .r{color:var(--ok)}
+.juris.part .r{color:var(--warn)}
+.juris.unk .r{color:var(--warn)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.em td{font-weight:700}
+tr.off td{opacity:.45}
+td input[type=number]{width:96px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.hidden{display:none !important}
+.quick{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.quick .btn{padding:3px 8px;font-size:12px}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-10.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 10 · Sourcing interest and dividends</h1>
+  <p>Compare Chinese and U.S. source rules for interest and dividends, then model how equity and shareholder loans affect Kangda’s after-tax cash flow in Germany.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">Chinese and U.S. source rules</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">Debt, equity and foreign tax credits</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">The 25% rule for dividends from foreign corporations</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Textbook scenarios</h2>
+        <div class="presets" id="p1"></div>
+      </div>
+      <div class="card">
+        <h2>Step 1: Classification and Tax Types</h2>
+        <label class="row"><span>Types of Payments</span>
+          <select id="kind">
+            <option value="int">interest</option>
+            <option value="div">Dividends, bonuses</option>
+          </select></label>
+        <label class="row"><span>Taxes applicable in China</span>
+          <select id="cnTax">
+            <option value="eit">Corporate Income Tax</option>
+            <option value="iit">Individual Income Tax</option>
+          </select></label>
+        <p class="note">On this page, it is assumed that the nature of this fund—whether it is a debt or equity—has been determined. An arrangement where returns are tied to profits may be reclassified as dividends. For more details, refer to section 10.1.3 of the textbook.</p>
+      </div>
+      <div class="card" id="intFacts">
+        <h2>Step 2: The connection between interest</h2>
+        <label class="row"><span>The legal status of the debtor</span>
+          <select id="debtor">
+            <option value="cnco">Chinese resident enterprises</option>
+            <option value="cnind">Individuals with a domicile within the territory of China</option>
+            <option value="usco">U.S. domestic companies</option>
+            <option value="usind">U.S. resident individuals</option>
+            <option value="xco">Third-country companies (such as German companies)</option>
+            <option value="xind">Individuals from third countries who are not residents</option>
+          </select></label>
+        <label class="row"><span>The institutions that actually bear the interest</span>
+          <select id="bearer">
+            <option value="hq">Debtor itself (headquarters or individual)</option>
+            <option value="cnpe">The debtor&#x27;s institutions and places within China</option>
+            <option value="usbr">The debtor&#x27;s branches or businesses in the United States</option>
+          </select></label>
+        <label class="row"><span>Location of the payment account</span>
+          <select id="acct">
+            <option value="cn">Domestic accounts in China</option>
+            <option value="ab">Overseas accounts (such as Hong Kong)</option>
+          </select></label>
+        <h3>U.S. tax exemption conditions (only applicable when the source is in the U.S.)</h3>
+        <label class="row"><span>Types of Interest</span>
+          <select id="intType">
+            <option value="loan">ordinary loans</option>
+            <option value="regbond">Bonds issued in registered form</option>
+            <option value="deposit">Bank deposits in the United States</option>
+          </select></label>
+        <label class="check"><input type="checkbox" id="recvUS"><span>The payee is an American<small>U.S. residents or U.S. domestic companies are not subject to non-resident tax exemptions.</small></span></label>
+        <label class="check"><input type="checkbox" id="recv10"><span>The payee holds at least 10% of the debtor’s voting rights<small>For example, the parent lends to its subsidiary</small></span></label>
+        <label class="check"><input type="checkbox" id="contingent"><span>Interest is calculated based on the debtor&#x27;s income, profits, or cash flow.<small>The contingent interest does not belong to the securities portfolio interest.</small></span></label>
+      </div>
+      <div class="card hidden" id="divFacts">
+        <h2>Step 2: Connotation of Dividends</h2>
+        <label class="row"><span>Companies that distribute dividends</span>
+          <select id="payer">
+            <option value="cnco">Chinese-resident enterprises registered in China</option>
+            <option value="xco_cnpoem">Registered in a third country, place of effective management in China</option>
+            <option value="usco_cnpoem">Registered in the United States, place of effective management in China</option>
+            <option value="usco">Registered in the United States and managed in the United States</option>
+            <option value="xco">Foreign companies registered in third countries (such as companies from Germany, France)</option>
+          </select></label>
+        <label class="row"><span>Proportion of total revenue from effective contacts in the United States over the past three years (%)</span>
+          <input type="number" id="eci" min="0" max="100" step="0.1" value="0"></label>
+        <p class="note">The proportion is only relevant for foreign companies under U.S. law. When it reaches 25%, dividends are classified as of U.S. origin at that ratio. For precise three-year window calculations, please refer to Tab 3.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Decision Result</h2>
+        <div id="r1verdict"></div>
+        <div class="duo">
+          <div class="juris" id="r1cn"></div>
+          <div class="juris" id="r1us"></div>
+        </div>
+        <h3>Step-by-step rationale</h3>
+        <ul class="steps" id="r1steps"></ul>
+        <p class="note">For China, see article 7(4) and (5) of the Enterprise Income Tax Implementation Regulations and article 3(5) of the Individual Income Tax Implementation Regulations. For the United States, see IRC §§ 861(a)(1)–(2), 862, 884(f), 871(h)–(i) and 881(c)–(d). After determining source, check the applicable withholding requirements and treaty rate separately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Basic data of Kangda Germany company</h2>
+        <div class="presets" id="p2"></div>
+        <label class="row"><span>Pre-tax profit of German companies (CNY 10,000)</span><input type="number" id="P" min="0" step="10" value="1000"></label>
+        <label class="row"><span>Plan C: The annual compliant interest payments to the parent company (CNY 10,000)</span><input type="number" id="I" min="0" step="10" value="200"></label>
+        <input type="range" id="Irange" min="0" max="1000" step="1" value="200" aria-label="Interest Amount Slider">
+        <label class="row"><span>Host Country Corporate Tax Rate (%)</span><input type="number" id="th" min="0" max="60" step="0.5" value="30"></label>
+        <label class="row"><span>Dividend withholding tax rate (%)</span><span class="quick" data-for="wd"></span><input type="number" id="wd" min="0" max="40" step="0.5" value="5"></label>
+        <label class="row"><span>Interest withholding tax rate (%)</span><span class="quick" data-for="wi"></span><input type="number" id="wi" min="0" max="40" step="0.5" value="10"></label>
+        <label class="row"><span>Tax rate of the Chinese parent company</span>
+          <select id="tc"><option value="25">25% general tax rate</option><option value="15">15% High-tech enterprises</option></select></label>
+        <label class="check"><input type="checkbox" id="indirect" checked><span>Meeting the conditions for indirect tax credits<small>The parent company holds at least 20% of the shares directly or indirectly, with no more than five levels of ownership.</small></span></label>
+        <label class="check"><input type="checkbox" id="crossCred" checked><span>Adopt cross-crediting without itemization by country (region)<small>Unchecked options can be switched to the variant of &quot;Interest Tax Credit&quot; in Table 10-3 of the textbook.</small></span></label>
+        <label class="row"><span>Maximum deductible interest for the host country (percentage of earnings before interest)</span><input type="number" id="cap" min="0" max="100" step="1" value="100"></label>
+        <p class="note">Assuming that a German company distributes all profits after deducting interest and taxes, the parent company lends money with its own funds, without any financing costs that can be attributed to interest. In this case, German dividends and interest are subject to the same tax credit limits within the same country. The upper limit for interest is set at 100, indicating no restrictions. A value of 30 can be used to roughly simulate the EU&#x27;s anti-tax avoidance directive, which imposes a limit of 30% on profits before interest, tax, depreciation, and amortization.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Results of the two scenarios</h2>
+        <div id="r2verdict"></div>
+        <div class="kpis" id="r2kpis"></div>
+        <div class="tablewrap"><table id="r2table"></table></div>
+        <h3>Tax Reduction Analysis</h3>
+        <ul class="steps" id="r2steps"></ul>
+      </div>
+      <div class="card">
+        <h2>The after-tax cash flow of the group changes with the amount of interest.</h2>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Final after-tax cash flow of Option C Group</span><span><i style="background:var(--s2)"></i>Total tax burden of two countries</span></div>
+        <svg id="chart" viewBox="0 0 520 240" width="100%" role="img" aria-label="Line graph showing the relationship between after-tax cash flow and total tax burden as a function of interest amount"></svg>
+        <p class="note" id="chartNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Income information of foreign companies</h2>
+        <div class="presets" id="p3"></div>
+        <label class="row"><span>Dividend Declaration Year</span><input type="number" id="decl" min="1990" max="2100" step="1" value="2026"></label>
+        <label class="row"><span>Year of Company Establishment</span><input type="number" id="found" min="1900" max="2100" step="1" value="2000"></label>
+        <div class="tablewrap"><table id="yrTable"></table></div>
+        <p class="note">The table lists the five years before the declaration year. Only the three consecutive tax payment years before the declaration year are included in the calculation. For companies that have been established for less than three years, the period since establishment is used for the calculation.</p>
+      </div>
+      <div class="card">
+        <h2>Shareholders and Dividends</h2>
+        <label class="row"><span>Total dividends received by the shareholder (in US dollars)</span><input type="number" id="divAmt" min="0" step="100" value="20000"></label>
+        <label class="row"><span>Applicable withholding rate (%)</span><span class="quick" data-for="w3"></span><input type="number" id="w3" min="0" max="40" step="0.5" value="30"></label>
+        <label class="check"><input type="checkbox" id="histMode"><span>Calculate the double dividend tax according to the historical rules before 2004<small>Under the current law, this portion of dividends is exempt from withholding tax for non-residents.</small></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Proportional Rule Calculation</h2>
+        <div id="r3verdict"></div>
+        <div class="kpis" id="r3kpis"></div>
+        <ul class="steps" id="r3steps"></ul>
+        <p class="note">See IRC §§ 861(a)(2)(B), 871(i)(2)(D) and 881(d). For a U.S. corporate shareholder holding at least 10%, the U.S.-source portion may qualify for the § 245 dividends-received deduction. Consider § 245A separately for the foreign-source portion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Teaching simulator; the data is for demonstration purposes only and does not constitute a basis for tax declaration. Tax rates, agreement terms, and withholding calculations shall be based on the laws in effect in the year of the transaction.</footer>
+
+<script id="logic">
+/* 纯计算函数，按 ES3 语法编写，便于在无浏览器环境下单独复核 */
+function round2(x){ return Math.round(x*100)/100; }
+
+function judgeSource(o){
+  var r = {cn:{}, us:{}, steps:[], pie:null, conflict:'', usShare:0};
+  if (o.kind === 'int') {
+    /* 中国 */
+    if (o.cnTax === 'eit') {
+      if (o.bearer === 'cnpe') { r.cn = {s:'dom', t:'Source within China', b:'Interest shall be borne by institutions and places within China, and shall be determined according to the location of the entity responsible for payment.'}; }
+      else if (o.bearer === 'usbr' && (o.debtor === 'cnco')) { r.cn = {s:'unk', t:'It is necessary to determine this by considering the nature of the expenses.', b:'The interest is borne by an institution located overseas, but the cost is ultimately incorporated into the Chinese resident enterprise. It is necessary to determine which institution deducts the cost before taxation.'}; }
+      else if (o.bearer === 'usbr' && (o.debtor === 'cnind')) { r.cn = {s:'dom', t:'Source within China', b:'Individuals paying interest whose residence is within China'}; }
+      else if (o.debtor === 'cnco') { r.cn = {s:'dom', t:'Source within China', b:'Enterprises that bear and pay interest within the territory of China'}; }
+      else if (o.debtor === 'cnind') { r.cn = {s:'dom', t:'Source within China', b:'Individuals who bear and pay interest have their residences within China'}; }
+      else { r.cn = {s:'for', t:'Sources outside of China', b:'Enterprises or individuals that bear and pay interest outside of China'}; }
+    } else {
+      if (o.debtor === 'cnco' || o.debtor === 'cnind') { r.cn = {s:'dom', t:'Source within China', b:'Obtained from domestic enterprises or resident individuals in China'}; }
+      else if (o.bearer === 'cnpe') { r.cn = {s:'unk', t:'It is necessary to judge based on the actual burden.', b:'The provisions on individual income tax do not explicitly mention the interest borne by foreign enterprises\' domestic institutions.'}; }
+      else { r.cn = {s:'for', t:'Sources outside of China', b:'Obtained from enterprises located outside China or non-resident individuals'}; }
+    }
+    r.steps.push({c:'info', t:`China: ${r.cn.b}. Payment through a ${(o.acct==='cn'?'Domestic':'Foreign')} account does not change the source.`});
+    /* 美国 */
+    if (o.debtor === 'usco' || o.debtor === 'usind') {
+      r.us = {s:'dom', t:'United States of America', b:'The debtor is a domestic company in the United States or a U.S. resident, Section 861(a)(1)'};
+      if (o.bearer === 'cnpe') r.steps.push({c:'info', t:'In the United States, the debtor is a domestic company in the US. Even if the interest is borne by its Chinese branch, it is still considered a US-source transaction.'});
+    } else if ((o.debtor === 'xco' || o.debtor === 'cnco') && o.bearer === 'usbr') {
+      r.us = {s:'dom', t:'United States of America', b:'The interest borne by a foreign company\'s American branch is considered as if it were paid by a domestic American company, Section 884, paragraph (f).'};
+    } else {
+      r.us = {s:'for', t:'Foreign Sources', b:'The debtor is not a U.S. person (IRC § 862(a)(1))'};
+      if ((o.debtor === 'xind' || o.debtor === 'cnind') && o.bearer === 'usbr') {
+        r.steps.push({c:'info', t:'Interest payments made by non-resident individuals in the United States are considered foreign-source income, even if they are used for operations in the United States. Moreover, the branch interest rules apply only to foreign companies. This is precisely the rule set outlined in section 10.2.3 for Mr. Zhou’s acquisition of an industrial storage facility in the United States (a situation that also involves cross-taxation constraints under the federal estate tax).'});
+      }
+    }
+    r.usShare = (r.us.s === 'dom') ? 1 : 0;
+    r.steps.push({c:'info', t:`United States: ${r.us.b}.`});
+    /* 免税 */
+    if (r.us.s === 'dom') {
+      if (o.recvUS) { r.pie = {ok:false, t:'The payee is a U.S. person subject to U.S. domestic taxation. Nonresident withholding does not apply.'}; }
+      else if (o.intType === 'deposit') { r.pie = {ok:true, t:'Interest on bank deposits in the United States, which have no valid connection with US business operations, are exempt from withholding tax for non-residents. Section 871, clause (i)(2)(A)'}; }
+      else if (o.intType === 'regbond') {
+        if (o.recv10) r.pie = {ok:false, t:'The payee holds at least 10% of the voting rights. The portfolio interest exemption does not apply.'};
+        else if (o.contingent) r.pie = {ok:false, t:'The contingent interest does not belong to the securities portfolio interest.'};
+        else r.pie = {ok:true, t:'Exemptions apply for interest from securities portfolios, with no withholding tax required for non-resident withholding tax, sections 871(h) and 881(c)'};
+      } else { r.pie = {ok:false, t:'Ordinary loans are usually not issued in the form of registered securities, and the interest on such loans is not subject to tax exemption.'}; }
+      r.steps.push({c: r.pie.ok?'pass':'fail', t:`Withholding: ${r.pie.t}. ${(r.pie.ok?'This interest still originates from the United States.':'With a withholding rate of 30% based on domestic laws or treaty rates.')}`});
+    }
+  } else {
+    var e = o.eci; if (!(e >= 0)) e = 0; if (e > 100) e = 100;
+    var cnRes = (o.payer === 'cnco' || o.payer === 'xco_cnpoem' || o.payer === 'usco_cnpoem');
+    if (cnRes) {
+      r.cn = {s:'dom', t:'Source within China', b: o.payer==='cnco' ? 'Distributing enterprises are Chinese resident enterprises' : 'The place of effective management is in China. It belongs to a Chinese resident enterprise.'};
+      if (o.cnTax === 'iit' && o.payer !== 'cnco') r.steps.push({c:'info', t:'In China, personal income tax is determined based on domestic enterprises. Whether a foreign-registered enterprise is considered a domestic enterprise requires a judgment based on specific regulations.'});
+    } else {
+      r.cn = {s:'for', t:'Sources outside of China', b:'The distributing enterprise is not a Chinese resident enterprise'};
+    }
+    r.steps.push({c:'info', t:`China: ${r.cn.b}. Source follows the location of the distributing company.`});
+    if (o.payer === 'usco' || o.payer === 'usco_cnpoem') {
+      r.us = {s:'dom', t:'United States of America', b:'The distribution company is a domestic company in the United States. Section 861, subsection (a)(2)(A)'};
+      r.usShare = 1;
+      r.steps.push({c:'info', t:`United States: ${r.us.b}. Dividends to a nonresident shareholder are subject to 30% withholding or the applicable treaty rate.`});
+    } else if (e >= 25) {
+      r.usShare = e/100;
+      r.us = {s:'part', t:`U.S.-source: ${round2(e)}%`, b:'The proportion of total revenue from the foreign company’s three-year valid connection reaches 25%, and is classified as a source in the United States, in accordance with Section 861(a)(2)(B).'};
+      r.steps.push({c:'info', t:`United States: ${r.us.b}.`});
+      r.steps.push({c:'pass', t:'Withholding tax on US-source dividends generated in accordance with the proportional rule. Under current law, these dividends are exempt from withholding tax on non-resident withholding tax, as stipulated in Section 871(i)(2)(D) and Section 881(d).'});
+    } else {
+      r.us = {s:'for', t:'Foreign Sources', b:'The proportion of total revenue from valid foreign company relationships in the last three years is less than 25%, and all dividends are of foreign origin.'};
+      r.steps.push({c:'info', t:`United States: ${r.us.b}. The proportional allocation does not apply.`});
+    }
+  }
+  if (r.cn.s === 'dom' && (r.us.s === 'dom' || r.us.s === 'part')) {
+    r.conflict = (r.us.s === 'part') ? 'partial' : 'full';
+  } else if (r.cn.s === 'unk') {
+    r.conflict = 'unknown';
+  } else { r.conflict = 'none'; }
+  return r;
+}
+
+function financePlan(p, I){
+  var P = p.P, th = p.th/100, wd = p.wd/100, wi = p.wi/100, tc = p.tc/100;
+  if (I < 0) I = 0; if (I > P) I = P;
+    var ded = (p.cap >= 100) ? I : Math.min(I, P*p.cap/100);
+  var taxable = Math.max(0, P - ded);
+  var hostTax = taxable*th;
+  var D = Math.max(0, P - I - hostTax);
+  var whtD = D*wd, whtI = I*wi;
+  var cash = D - whtD + I - whtI;
+  var indirectTax = (p.indirect && D > 0) ? hostTax : 0;
+  var income = D + indirectTax + I;
+  var limit = income*tc;
+  var avail = indirectTax + whtD + whtI;
+  var credit, topup, excess;
+  if (p.crossCred === false) {
+    var divInc = D + indirectTax, divLim = divInc*tc, divAvail = indirectTax + whtD;
+    var divCred = Math.min(divAvail, divLim), divTop = Math.max(0, divLim - divCred);
+    var intLim = I*tc, intCred = Math.min(whtI, intLim), intTop = Math.max(0, intLim - intCred);
+    credit = divCred + intCred;
+    topup = divTop + intTop;
+    excess = Math.max(0, divAvail - divCred) + Math.max(0, whtI - intCred);
+  } else {
+    credit = Math.min(avail, limit);
+    topup = Math.max(0, limit - credit);
+    excess = Math.max(0, avail - credit);
+  }
+  var finalCash = cash - topup;
+  var total = hostTax + whtD + whtI + topup;
+  return {I:I, ded:ded, nonded:I-ded, taxable:taxable, hostTax:hostTax, D:D, whtD:whtD, whtI:whtI, cash:cash,
+          income:income, limit:limit, avail:avail, credit:credit, topup:topup, excess:excess,
+          finalCash:finalCash, total:total, short:((P - I - hostTax) < 1e-9 && hostTax > 1e-9), state:(avail > limit + 1e-9) ? 'excess' : 'deficit'};
+}
+
+function financeBreakeven(p){
+  /* 方案C中可抵免境外税额首次不超过抵免限额时的利息额 */
+  var a0 = financePlan(p, 0);
+  if (a0.avail <= a0.limit + 1e-9) return {type:'none0'};
+  /* 先逐步扫描找到首次跨越的区间，再二分细化，利息扣除受限时曲线未必单调 */
+  var N = 2000, k, lo = -1, hi = -1;
+  for (k = 1; k <= N; k++) {
+    var x = financePlan(p, p.P*k/N);
+    if (x.short) break;
+    if (x.avail <= x.limit + 1e-9) { lo = p.P*(k-1)/N; hi = p.P*k/N; break; }
+  }
+  if (hi < 0) return {type:'never'};
+  for (k = 0; k < 60; k++) {
+    var mid = (lo+hi)/2, m = financePlan(p, mid);
+    if (m.avail > m.limit + 1e-9) lo = mid; else hi = mid;
+  }
+  return {type:'at', I:hi};
+}
+
+function calc25(p){
+  /* p.rows 为 [{y,eci,tot}]，p.decl 宣告年度，p.found 成立年度 */
+  var start = Math.max(p.decl - 3, p.found), end = p.decl - 1, i, se = 0, st = 0, win = [];
+  if (p.found >= p.decl) return {err:'The establishment date shall be declared; there is no such entity in the previous year, and it must be judged based on the actual situation of the current year.'};
+  for (i = 0; i < p.rows.length; i++) {
+    var row = p.rows[i];
+    var inW = (row.y >= start && row.y <= end);
+    win.push(inW);
+    if (inW) { se += row.eci; st += row.tot; }
+  }
+  if (st <= 0) return {err:'The total global revenue within the window is zero, so the ratio cannot be calculated.'};
+  var ratio = se/st;
+  var trig = ratio >= 0.25 - 1e-12;
+  var us = trig ? p.div*ratio : 0;
+  var hist = us*p.w/100;
+  return {start:start, end:end, win:win, se:se, st:st, ratio:ratio, trig:trig, us:us, fo:p.div-us,
+          histWHT:hist, curWHT:0, wht: p.hist ? hist : 0};
+}
+</script>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function fmt(x, d){
+    if (d === undefined) d = 2;
+    var s = (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+    if (d > 0) s = s.replace(/\.?0+$/, '');
+    var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function pct(x){ return fmt(x*100, 2) + '%'; }
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  /* 主题 */
+  $('themeBtn').addEventListener('click', function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    try { localStorage.setItem('ch10theme', root.getAttribute('data-theme')); } catch(e) {}
+  });
+  try { var th0 = localStorage.getItem('ch10theme'); if (th0) document.documentElement.setAttribute('data-theme', th0); } catch(e) {}
+
+  /* 标签页 */
+  var tabs = document.querySelectorAll('nav.tabs button');
+  Array.prototype.forEach.call(tabs, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function(s){ s.classList.toggle('active', s.id === b.getAttribute('data-tab')); });
+      if (b.getAttribute('data-tab') === 't2') render2();
+    });
+  });
+
+  /* 快捷税率按钮 */
+  var quickSets = {wd:[0,5,10,30], wi:[0,5,10,30], w3:[0,5,10,15,30]};
+  Array.prototype.forEach.call(document.querySelectorAll('.quick'), function(q){
+    var id = q.getAttribute('data-for');
+    quickSets[id].forEach(function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = v + '%';
+      b.addEventListener('click', function(){ $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles:true})); });
+      q.appendChild(b);
+    });
+  });
+
+  /* ---------- 标签页一 ---------- */
+  var P1 = [
+    {n:'Kangda borrowed money from a bank in Singapore', v:{kind:'int', cnTax:'eit', debtor:'cnco', bearer:'hq', acct:'ab', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'The German subsidiary pays interest to Kangda', v:{kind:'int', cnTax:'eit', debtor:'xco', bearer:'hq', acct:'ab', intType:'loan', recvUS:false, recv10:true, contingent:false}},
+    {n:'The American company\'s Chinese branch bears the interest expense', v:{kind:'int', cnTax:'eit', debtor:'usco', bearer:'cnpe', acct:'cn', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'Foreign companies\' payments in the United States', v:{kind:'int', cnTax:'eit', debtor:'xco', bearer:'usbr', acct:'ab', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'Mr. Zhou pays interest to the overseas asset management company (10.2.3)', v:{kind:'int', cnTax:'eit', debtor:'xind', bearer:'usbr', acct:'ab', intType:'loan', recvUS:false, recv10:true, contingent:false}},
+    {n:'Non-residents holding US company registered bonds', v:{kind:'int', cnTax:'iit', debtor:'usco', bearer:'hq', acct:'ab', intType:'regbond', recvUS:false, recv10:false, contingent:false}},
+    {n:'Chinese resident individuals\' overseas bank interest', v:{kind:'int', cnTax:'iit', debtor:'xco', bearer:'hq', acct:'ab', intType:'deposit', recvUS:false, recv10:false, contingent:false}},
+    {n:'Kangda German Company Dividends', v:{kind:'div', cnTax:'eit', payer:'xco', eci:0}},
+    {n:'Bell Group Dividends', v:{kind:'div', cnTax:'iit', payer:'xco', eci:30}},
+    {n:'Registered in the US, managing companies in China to distribute dividends', v:{kind:'div', cnTax:'eit', payer:'usco_cnpoem', eci:0}}
+  ];
+  var ids1 = ['kind','cnTax','debtor','bearer','acct','intType','payer','eci'];
+  var chk1 = ['recvUS','recv10','contingent'];
+  function apply1(v){
+    ids1.forEach(function(k){ if (v[k] !== undefined) $(k).value = v[k]; });
+    chk1.forEach(function(k){ if (v[k] !== undefined) $(k).checked = v[k]; });
+    render1();
+  }
+  P1.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply1(p.v); markPreset('p1', i); });
+    $('p1').appendChild(b);
+  });
+  function markPreset(box, i){
+    Array.prototype.forEach.call($(box).children, function(c, j){ c.classList.toggle('on', j === i); });
+  }
+  function read1(){
+    return {kind:$('kind').value, cnTax:$('cnTax').value, debtor:$('debtor').value, bearer:$('bearer').value,
+            acct:$('acct').value, intType:$('intType').value, recvUS:$('recvUS').checked, recv10:$('recv10').checked,
+            contingent:$('contingent').checked, payer:$('payer').value, eci:num('eci')};
+  }
+  function render1(){
+    var o = read1();
+    $('intFacts').classList.toggle('hidden', o.kind !== 'int');
+    $('divFacts').classList.toggle('hidden', o.kind !== 'div');
+    var r = judgeSource(o);
+    var cls = {dom:'dom', for:'for', part:'part', unk:'unk'};
+    $('r1cn').className = 'juris ' + cls[r.cn.s];
+    $('r1cn').innerHTML = '<div class="t">China ('+(o.cnTax==='eit'?'Corporate Income Tax':'Individual Income Tax')+')</div><div class="r">'+esc(r.cn.t)+'</div><div class="b">'+esc(r.cn.b)+'</div>';
+    $('r1us').className = 'juris ' + cls[r.us.s];
+    var extra = '';
+    if (r.pie) extra = '<div class="b">'+(r.pie.ok ? 'Exempt from nonresident withholding tax. The source of the income is unchanged.' : 'Not applicable to non-residents\' tax exemption')+'</div>';
+    $('r1us').innerHTML = '<div class="t">United States (Federal Income Tax)</div><div class="r">'+esc(r.us.t)+'</div><div class="b">'+esc(r.us.b)+'</div>'+extra;
+    var v;
+    if (r.conflict === 'full') v = '<div class="verdict v-bad">Source conflict: Both China and the United States consider this source to be their own country.<small>The country of residence of the payee may only recognize one of the source countries when calculating the tax credit. It is necessary to check the agreement&#x27;s provisions on the elimination of double taxation.</small></div>';
+    else if (r.conflict === 'partial') v = '<div class="verdict v-warn">Some sources conflict. The United States advocates a proportional approach. '+fmt(r.usShare*100)+'% refers to sources in the United States<small>All enterprises in China are considered to be of Chinese origin, based on their location of establishment.</small></div>';
+    else if (r.conflict === 'unknown') v = '<div class="verdict v-warn">The conclusions regarding China&#x27;s tax sources must be judged based on specific facts.<small>First, determine which institution actually bears and deducts this interest expense from the tax base.</small></div>';
+    else v = '<div class="verdict v-ok">No conflicts regarding the origin of taxes between China and the US have occurred.<small>In both countries, at most one of them shall be recognized as the domestic source.</small></div>';
+    $('r1verdict').innerHTML = v;
+    $('r1steps').innerHTML = r.steps.map(function(s){ return '<li class="'+s.c+'">'+esc(s.t)+'</li>'; }).join('');
+  }
+  ids1.concat(chk1).forEach(function(k){ $(k).addEventListener('input', function(){ markPreset('p1', -1); render1(); }); $(k).addEventListener('change', function(){ markPreset('p1', -1); render1(); }); });
+
+  /* ---------- 标签页二 ---------- */
+  var D2 = {P:1000, I:200, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100};
+  var P2 = [
+    {n:'Textbook Table 10-3 Option C (Cross-crediting)', v:D2},
+    {n:'Textbook Table 10-3: Comparative Variant (Separate Tax Credits)', v:{P:1000, I:200, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:false, cap:100}},
+    {n:'Comparative variant + 15% for high-tech enterprises', v:{P:1000, I:200, th:30, wd:5, wi:10, tc:'15', indirect:true, crossCred:false, cap:100}},
+    {n:'Critical interest: 3.617 million units of CNY 10,000', v:{P:1000, I:361.7, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100}},
+    {n:'Self-test question 3: EBIT is 12 million, interest is 3 million', v:{P:1200, I:300, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100}},
+    {n:'Mr. Zhou\'s second approach: (21% tax rate in the US, 30% withholding tax under agreements)', v:{P:300, I:210, th:21, wd:30, wi:30, tc:'17', indirect:false, crossCred:false, cap:100}}
+  ];
+  function apply2(v){
+    $('P').value = v.P; $('I').value = v.I; $('th').value = v.th; $('wd').value = v.wd; $('wi').value = v.wi;
+    $('tc').value = v.tc; $('indirect').checked = v.indirect; $('crossCred').checked = (v.crossCred !== false); $('cap').value = v.cap;
+    render2();
+  }
+  P2.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply2(p.v); markPreset('p2', i); });
+    $('p2').appendChild(b);
+  });
+  function read2(){
+    var p = {P:Math.max(0, num('P')), th:num('th'), wd:num('wd'), wi:num('wi'), tc:parseFloat($('tc').value), indirect:$('indirect').checked, cap:num('cap')};
+    p.I = Math.min(Math.max(0, num('I')), p.P);
+    return p;
+  }
+  function render2(){
+    var p = read2();
+    $('Irange').max = Math.max(1, Math.round(p.P));
+    $('Irange').value = Math.round(p.I);
+    var A = financePlan(p, 0), B = financePlan(p, p.I), be = financeBreakeven(p);
+    var diff = B.finalCash - A.finalCash;
+    var vcls = diff > 0.005 ? 'v-ok' : (diff < -0.005 ? 'v-bad' : 'v-info');
+    var vt = diff > 0.005 ? `Plan C retains ${fmt(diff)} × CNY 10,000 more` : (diff < -0.005 ? `Plan C retains ${fmt(-diff)} × CNY 10,000 less` : 'The after-tax cash flows of the two scenarios are the same.');
+    var st = function(x){ return x.state === 'excess' ? 'In the case of a tax credit status beyond the limit, the group\'s tax burden is determined by the host country' : 'Tax credit status within the limit; the group tax rate is determined by the Chinese tax rate'; };
+    $('r2verdict').innerHTML = '<div class="verdict '+vcls+'">'+vt+'<small>Option A '+st(A)+'. Option C '+st(B)+'. </small></div>';
+    $('r2kpis').innerHTML =
+      kpi('Scheme A after-tax cash flow', fmt(A.finalCash)) + kpi('Scheme C after tax cash flow', fmt(B.finalCash)) +
+      kpi('Host country tax shield', fmt(A.hostTax - B.hostTax)) + kpi('Tax Credit Threshold', be.type==='at' ? `Approximately ${fmt(be.I)}` : 'None');
+    var rows = [
+      ['German company\'s earnings before interest and taxes', p.P, p.P],
+      ['Interest paid to the parent company', A.I, B.I],
+      ['The interest that cannot be deducted', A.nonded, B.nonded],
+      ['Host country taxable income', A.taxable, B.taxable],
+      ['Host Country Corporate Tax', A.hostTax, B.hostTax],
+      ['Dividends allocated to the parent company', A.D, B.D],
+      ['dividend withholding tax', A.whtD, B.whtD],
+      ['Interest withholding tax', A.whtI, B.whtI],
+      ['Parent company\'s paid-in cash', A.cash, B.cash, 'em'],
+      ['Taxable income outside of China', A.income, B.income],
+      ['China\'s foreign tax credit limit', A.limit, B.limit],
+      ['Taxable foreign amount eligible for tax credit', A.avail, B.avail],
+      ['additional tax', A.topup, B.topup],
+      ['Overage tax amount for the following years after the carryover period', A.excess, B.excess],
+      ['Group\'s final after-tax cash flow', A.finalCash, B.finalCash, 'em'],
+      ['Total tax burden of two countries', A.total, B.total, 'em']
+    ];
+    $('r2table').innerHTML = '<thead><tr><th>Calculation items (CNY 10,000)</th><th class="num">Option A: Full equity dividend</th><th class="num">Scheme C bond combination</th></tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr class="'+(r[3]||'')+'"><td>'+r[0]+'</td><td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+'</td></tr>'; }).join('') + '</tbody>';
+    var s = [];
+    s.push({c:'info', t:`Interest deductions reduce host-country corporate tax by ${fmt(A.hostTax - B.hostTax)} × CNY 10,000.`});
+    s.push({c:'info', t:`Dividend withholding falls by ${fmt(A.whtD - B.whtD)} and interest withholding rises by ${fmt(B.whtI - A.whtI)} (CNY 10,000).`});
+    s.push({c:'info', t:`Additional Chinese tax changes from ${fmt(A.topup)} to ${fmt(B.topup)} (CNY 10,000).`});
+    s.push({c: diff >= 0 ? 'pass' : 'fail', t:`Net effect: ${fmt(A.hostTax - B.hostTax)} + ${fmt(A.whtD - B.whtD)} − ${fmt(B.whtI - A.whtI)} − ${fmt(B.topup - A.topup)} = ${fmt(diff)} (CNY 10,000).`});
+    if (be.type === 'at') s.push({c:'info', t:`Above about ${fmt(be.I)} × CNY 10,000 of interest, eligible foreign tax is below China’s credit limit. Further borrowing shifts tax revenue from the host country to China.`});
+    else if (be.type === 'none0') s.push({c:'info', t:'When all contributions are made, the parent company is already in a state of tax credit. The additional tax paid by the host country due to borrowing will be offset by the additional tax paid by China.'});
+    else s.push({c:'info', t:'In Germany, within the range of interest that companies can afford, the tax credit they can obtain always exceeds the Chinese limit, resulting in the parent company being in a state of tax credit over the limit.'});
+    if (B.short) s.push({c:'fail', t:'The interest and host country taxes in scenario C exceed the earnings before interest. The German company does not have sufficient cash to pay, resulting in an observation-only situation.'});
+    if (p.cap < 100) s.push({c:'fail', t:`The host country limits interest deductions to ${fmt(p.cap)}% of EBIT. Excess interest is nondeductible but still subject to withholding.`});
+    $('r2steps').innerHTML = s.map(function(x){ return '<li class="'+x.c+'">'+esc(x.t)+'</li>'; }).join('');
+    drawChart(p, be);
+  }
+  function kpi(t, v){ return '<div class="kpi"><div class="t">'+t+'</div><div class="v">'+v+'</div></div>'; }
+  function drawChart(p, be){
+    var W = 520, H = 240, L = 52, R = 12, T = 12, Bm = 34, n = 60, i, pts1 = [], pts2 = [], maxY = 0, minY = Infinity, data = [];
+    for (i = 0; i <= n; i++) {
+      var I = p.P*i/n, x = financePlan(p, I);
+      data.push([I, x.finalCash, x.total]);
+      maxY = Math.max(maxY, x.finalCash, x.total); minY = Math.min(minY, x.finalCash, x.total);
+    }
+    minY = Math.min(0, minY); if (maxY <= minY) maxY = minY + 1;
+    var sx = function(I){ return L + (W-L-R)*(p.P>0 ? I/p.P : 0); };
+    var sy = function(y){ return T + (H-T-Bm)*(1-(y-minY)/(maxY-minY)); };
+    data.forEach(function(d){ pts1.push(sx(d[0]).toFixed(1)+','+sy(d[1]).toFixed(1)); pts2.push(sx(d[0]).toFixed(1)+','+sy(d[2]).toFixed(1)); });
+    var g = '';
+    for (i = 0; i <= 4; i++) {
+      var yv = minY + (maxY-minY)*i/4, yy = sy(yv);
+      g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width="1"/>';
+      g += '<text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(yv,0)+'</text>';
+    }
+    for (i = 0; i <= 4; i++) {
+      var xv = p.P*i/4, xx = sx(xv);
+      g += '<text x="'+xx+'" y="'+(H-Bm+16)+'" text-anchor="'+(i===4?'end':'middle')+'">'+fmt(xv,0)+'</text>';
+    }
+    g += '<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">Plan C Annual Interest (CNY 10,000)</text>';
+    if (be.type === 'at') {
+      var bx = sx(be.I);
+      g += '<line x1="'+bx+'" x2="'+bx+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="var(--warn)" stroke-dasharray="4 3"/>';
+      g += '<text x="'+(bx+4)+'" y="'+(T+12)+'">Boundary '+fmt(be.I)+'</text>';
+    }
+    var cx = sx(p.I), cur = financePlan(p, p.I);
+    g += '<polyline fill="none" stroke="var(--s2)" stroke-width="2" points="'+pts2.join(' ')+'"/>';
+    g += '<polyline fill="none" stroke="var(--s1)" stroke-width="2.5" points="'+pts1.join(' ')+'"/>';
+    g += '<circle cx="'+cx+'" cy="'+sy(cur.finalCash)+'" r="4.5" fill="var(--s1)"/>';
+    g += '<circle cx="'+cx+'" cy="'+sy(cur.total)+'" r="4" fill="var(--s2)"/>';
+    $('chart').innerHTML = g;
+    $('chartNote').textContent = `At interest of ${fmt(p.I)}, the group retains ${fmt(cur.finalCash)} after tax and the two countries collect ${fmt(cur.total)} (CNY 10,000). The bend where the rising curve becomes flat marks the credit threshold.`;
+  }
+  ['P','I','th','wd','wi','tc','indirect','crossCred','cap'].forEach(function(k){
+    $(k).addEventListener('input', function(){ markPreset('p2', -1); render2(); });
+    $(k).addEventListener('change', function(){ markPreset('p2', -1); render2(); });
+  });
+  $('Irange').addEventListener('input', function(){ $('I').value = this.value; markPreset('p2', -1); render2(); });
+
+  /* ---------- 标签页三 ---------- */
+  var D3 = {decl:2026, found:2000, vals:[[200,700],[400,1000],[300,1000],[100,700],[500,1300]], div:20000, w:30, hist:false};
+  var P3 = [
+    {n:'Textbook Table 10-2 Bell Group (30%)', v:D3},
+    {n:'Self-assessment question 2: Original setting (24% not triggered)', v:{decl:2026, found:2000, vals:[[0,0],[300,900],[150,800],[200,700],[250,1000]], div:40000, w:30, hist:false}},
+    {n:'Self-test Question 2: After improvement (26% trigger)', v:{decl:2026, found:2000, vals:[[0,0],[300,900],[150,800],[200,700],[300,1000]], div:40000, w:30, hist:false}},
+    {n:'Established for less than three years', v:{decl:2026, found:2024, vals:[[0,0],[0,0],[0,0],[100,400],[300,800]], div:10000, w:30, hist:false}},
+    {n:'Comparison of withholding tax before 2004', v:{decl:2026, found:2000, vals:[[200,700],[400,1000],[300,1000],[100,700],[500,1300]], div:20000, w:30, hist:true}}
+  ];
+  function buildYears(vals){
+    var decl = Math.round(num('decl')), h = '<thead><tr><th>year</th><th class="num">Total Revenue of Effective Links in the United States</th><th class="num">Global total revenue</th><th>window</th></tr></thead><tbody>';
+    for (var i = 0; i < 5; i++) {
+      var y = decl - 5 + i, v = vals ? vals[i] : [0,0];
+      h += '<tr id="yr'+i+'"><td>'+y+'</td><td class="num"><input type="number" min="0" step="10" id="e'+i+'" value="'+v[0]+'" aria-label="'+y+' Total Effective Revenue of the United States"></td><td class="num"><input type="number" min="0" step="10" id="g'+i+'" value="'+v[1]+'" aria-label="'+y+' Total global revenue"></td><td id="win'+i+'"></td></tr>';
+    }
+    $('yrTable').innerHTML = h + '</tbody>';
+    for (var j = 0; j < 5; j++) {
+      ['e','g'].forEach(function(pfx){ $(pfx+j).addEventListener('input', function(){ markPreset('p3', -1); render3(); }); });
+    }
+  }
+  function currentVals(){ var a = []; for (var i = 0; i < 5; i++) a.push([num('e'+i), num('g'+i)]); return a; }
+  function apply3(v){
+    $('decl').value = v.decl; $('found').value = v.found; $('divAmt').value = v.div; $('w3').value = v.w; $('histMode').checked = v.hist;
+    buildYears(v.vals); render3();
+  }
+  P3.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply3(p.v); markPreset('p3', i); });
+    $('p3').appendChild(b);
+  });
+  function render3(){
+    var decl = Math.round(num('decl')), rows = [];
+    for (var i = 0; i < 5; i++) { rows.push({y:decl-5+i, eci:num('e'+i), tot:num('g'+i)}); $('yr'+i).firstChild.textContent = decl-5+i; }
+    var r = calc25({decl:decl, found:Math.round(num('found')), rows:rows, div:num('divAmt'), w:num('w3'), hist:$('histMode').checked});
+    if (r.err) {
+      $('r3verdict').innerHTML = '<div class="verdict v-warn">'+esc(r.err)+'</div>';
+      $('r3kpis').innerHTML = ''; $('r3steps').innerHTML = '';
+      for (var k = 0; k < 5; k++) $('win'+k).textContent = '';
+      return;
+    }
+    var bad = false;
+    for (var j = 0; j < 5; j++) {
+      $('win'+j).textContent = r.win[j] ? 'incorporated' : 'Not included';
+      $('yr'+j).className = r.win[j] ? '' : 'off';
+      if (r.win[j] && rows[j].eci > rows[j].tot) bad = true;
+    }
+    $('r3verdict').innerHTML = r.trig
+      ? '<div class="verdict v-warn">Trigger the 25% rule; three-year proportion '+pct(r.ratio)+'<small>In dividends '+pct(r.ratio)+' Classified as of American origin.</small></div>'
+      : '<div class="verdict v-ok">Not triggered the 25% rule; three-year proportion '+pct(r.ratio)+'<small>All dividends are of foreign origin and are not distributed proportionally.</small></div>';
+    $('r3kpis').innerHTML = kpi('U.S. source dividends', `USD ${fmt(r.us)}`) + kpi('Foreign Source Dividends', `USD ${fmt(r.fo)}`) +
+      kpi('Current withholding', '$0') + kpi('Withholding under historical rules', `USD ${fmt(r.histWHT)}`);
+    var s = [];
+    s.push({c:'info', t:`Step 1. The dividend is declared in ${decl}. The testing period runs from ${r.start} through ${r.end}. ${(r.start > decl-3 ? 'The company has been established for less than three years, and the calculation is based on the period since its establishment.' : '')}`});
+    s.push({c:'info', t:`Step 2. U.S. effectively connected gross income: ${fmt(r.se)}. Worldwide gross income: ${fmt(r.st)}.`});
+    s.push({c: r.trig ? 'fail' : 'pass', t:`Step 3. ${fmt(r.se)} ÷ ${fmt(r.st)} = ${pct(r.ratio)}. Compared with the 25% threshold: ${(r.trig ? 'achieve' : 'less than')}.`});
+    if (r.trig) s.push({c:'info', t:`U.S.-source portion: ${fmt(num('divAmt'))} × ${pct(r.ratio)} = USD ${fmt(r.us)}.`});
+    if ($('histMode').checked) s.push({c:'fail', t:`Under the historical rule, ${fmt(r.us)} × ${fmt(num('w3'))}% = USD ${fmt(r.histWHT)} in secondary dividend withholding. The 2004 legislation ended this withholding.`});
+    else s.push({c:'pass', t:'Under the current law, US-source dividends generated in accordance with the proportional rule are exempt from withholding tax for non-residents, and the withholding tax amount is 0. Selecting the option on the left allows you to view the amounts under the historical rules.'});
+    if (bad) s.push({c:'fail', t:'Note: The annual total revenue of the United States is greater than the global total revenue. Please check your input.'});
+    $('r3steps').innerHTML = s.map(function(x){ return '<li class="'+x.c+'">'+esc(x.t)+'</li>'; }).join('');
+  }
+  $('decl').addEventListener('input', function(){ markPreset('p3', -1); render3(); });
+  ['found','divAmt','w3','histMode'].forEach(function(k){
+    $(k).addEventListener('input', function(){ markPreset('p3', -1); render3(); });
+    $(k).addEventListener('change', function(){ markPreset('p3', -1); render3(); });
+  });
+
+  /* ---------- 全局复位 ---------- */
+  function resetAll(){
+    apply1(P1[0].v); markPreset('p1', 0);
+    apply2(D2); markPreset('p2', 0);
+    apply3(D3); markPreset('p3', 0);
+  }
+  $('resetAll').addEventListener('click', resetAll);
+  resetAll();
+})();
+</script>
+</body>
+</html>

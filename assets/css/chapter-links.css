@@ -1,0 +1,28 @@
+.chapter-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .3rem max(1rem, calc((100% - 72rem) / 2));
+  margin: 0;
+  max-width: none;
+  background: var(--bg, #faf9f5);
+  border-bottom: 1px solid var(--line, #d3cec2);
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+}
+.chapter-links a {
+  color: var(--ink, #272e2a);
+  padding-block: .55rem;
+  text-decoration: none;
+}
+.chapter-links a:hover, .chapter-links a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.chapter-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chapter-links .home-link::before { content: "‹"; margin-inline-end: .45rem; }
+main :is(.grid, .two) > *, main fieldset { min-inline-size: 0; }
+main select { max-inline-size: 100%; }
+main label:has(select) { min-inline-size: 0; }
+main label select { min-inline-size: 0; }
+html[lang="en"] :is(h1, h2, h3, button, legend, th, td) { overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .grid > div:has(> table), .two > .card:has(> table) { overflow-x: auto; }
+}

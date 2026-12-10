@@ -1,263 +1,768 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Determine Chinese and US individual tax residence on separate tracks, calculate the substantial presence test, and apply the six-year rule and treaty tie-breakers."
-    />
-    <title>China–US Tax Residence | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-4.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-jurisdiction.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-jurisdiction.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="chapter-4.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-4" data-tool-id="personal-residence">
-    <header class="site-header">
-      <a class="brand" href="index.html">International Taxation <span>WebSource</span></a>
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#chapters">Simulator catalog</a>
-        <a
-          class="language-switch"
-          href="../cn/chapter-4.html"
-          lang="zh-CN"
-          hreflang="zh-CN"
-          aria-label="Switch to Chinese"
-          >中文</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">Assessment foundations / Textbook Chapter 4</p>
-          <h1>China–US tax residence</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 · After-tax cash flow and marginal tax rates</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#dcd8cf;
+  --accent:#1f5fa8; --accent-soft:#e3edf8;
+  --de:#1f5fa8; --es:#c0582b; --base:#8a96a8;
+  --good:#2f7d4f; --good-soft:#e2f2e8; --warn:#b07a00; --warn-soft:#fbf0d4;
+  --bad:#b3261e; --bad-soft:#fbe3e1; --chip:#f0eee8;
+  --c-after:#2f7d4f; --c-exp:#1f5fa8; --c-imp:#c0582b;
+  --radius:12px; --fs:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --panel:#1d2128; --ink:#e7e9ee; --muted:#a2a9b6; --line:#343a44;
+    --accent:#6ea8ef; --accent-soft:#1f2e42; --de:#6ea8ef; --es:#ef8f62; --base:#7d8796;
+    --good:#5fc28a; --good-soft:#1c3327; --warn:#e6b43c; --warn-soft:#3a3018;
+    --bad:#f07a72; --bad-soft:#3f2221; --chip:#262b33;
+    --c-after:#5fc28a; --c-exp:#6ea8ef; --c-imp:#ef8f62;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --panel:#1d2128; --ink:#e7e9ee; --muted:#a2a9b6; --line:#343a44;
+  --accent:#6ea8ef; --accent-soft:#1f2e42; --de:#6ea8ef; --es:#ef8f62; --base:#7d8796;
+  --good:#5fc28a; --good-soft:#1c3327; --warn:#e6b43c; --warn-soft:#3a3018;
+  --bad:#f07a72; --bad-soft:#3f2221; --chip:#262b33;
+  --c-after:#5fc28a; --c-exp:#6ea8ef; --c-imp:#ef8f62;
+}
+:root[data-size="big"]{ --fs:20px; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+header{max-width:1280px;margin:0 auto;padding:18px 16px 8px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:1.4em;margin:0;line-height:1.3}
+header p{margin:2px 0 0;color:var(--muted);font-size:.85em}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ghost{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.82em}
+.primary{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:999px;padding:4px 14px;font-size:.82em}
+:root[data-theme="dark"] .primary{color:#0d1420}
+main{max-width:1280px;margin:0 auto;padding:0 16px 40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 14px;font-size:.9em;border-bottom-width:3px}
+.tab.on{background:var(--panel);border-bottom-color:var(--accent);font-weight:700}
+.panel{display:none}
+.panel.on{display:block}
+.mod-title{font-size:1.15em;margin:0 0 4px}
+.mod-sub{color:var(--muted);margin:0 0 14px;font-size:.88em}
+.grid{display:grid;grid-template-columns:minmax(280px,370px) 1fr;gap:16px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+.grid>*{min-width:0}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card h3{font-size:.95em;margin:0 0 10px}
+.ctl{margin-bottom:14px}
+.ctl-label{display:flex;justify-content:space-between;gap:8px;font-size:.85em;color:var(--muted);margin-bottom:4px}
+.ctl-row{display:flex;gap:10px;align-items:center}
+.ctl-row input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+.ctl-row input[type=number]{width:96px;font:inherit;font-size:.88em;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.unit{font-size:.8em;color:var(--muted);min-width:2.2em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.8em}
+.chip.on,.chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+.kpi .k{font-size:.78em;color:var(--muted)}
+.kpi .v{font-size:1.45em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.kpi .s{font-size:.75em;color:var(--muted)}
+.kpi.hl{border-color:var(--accent);background:var(--accent-soft)}
+table{border-collapse:collapse;width:100%;font-size:.86em;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;background:var(--chip)}
+.tbl-wrap{overflow-x:auto}
+.win{font-weight:700}
+.tag{display:inline-block;border-radius:999px;padding:0 8px;font-size:.78em;font-weight:700;white-space:nowrap}
+.tag.de{background:var(--accent-soft);color:var(--de)}
+.tag.es{background:var(--warn-soft);color:var(--es)}
+.tag.tie{background:var(--chip);color:var(--muted)}
+.tag.flip{background:var(--bad-soft);color:var(--bad)}
+.note{font-size:.82em;color:var(--muted);margin:8px 0 0}
+.banner{border-radius:var(--radius);padding:10px 14px;font-size:.9em;border:1px solid var(--line);background:var(--chip)}
+.banner.good{background:var(--good-soft);border-color:var(--good)}
+.banner.bad{background:var(--bad-soft);border-color:var(--bad)}
+.banner.warn{background:var(--warn-soft);border-color:var(--warn)}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--muted);font-size:12px;font-family:inherit}
+svg .ink{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8em;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.seg button{background:transparent;border:0;padding:3px 12px;font-size:.8em}
+.seg button.on{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg button.on{color:#0d1420}
+.formula{font-family:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;font-size:.85em;background:var(--chip);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+footer{max-width:1280px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.78em}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-4.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <div>
+    <h1>Chapter 4 · Cross-border after-tax cash flow and marginal tax rates</h1>
+    <p>Each module shows its monetary units alongside the inputs.</p>
+  </div>
+  <div class="tools">
+    <button class="primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="ghost" id="themeBtn" type="button">Toggle theme</button>
+    <button class="ghost" id="sizeBtn" type="button">Enlarge the font size</button>
+  </div>
+</header>
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="p1" role="tab" type="button">China’s income tax brackets and marginal rates</button>
+    <button class="tab" data-tab="p2" role="tab" type="button">Kangda’s location choice and after-tax cash flow</button>
+    <button class="tab" data-tab="p3" role="tab" type="button">Implicit and explicit taxes</button>
+  </nav>
+
+  <!-- ===== 面板一 ===== -->
+  <section class="panel on" id="p1">
+    <h2 class="mod-title">China&#x27;s Individual Income Tax Progressive and Marginal Tax Rates Laboratory</h2>
+    <p class="mod-sub">Internalized seven-level progressive tax rate schedule for comprehensive personal income tax in China (3% to 45%). Compare the original annual taxable income with the newly added taxable income. Observe how the new income is distributed across different tax brackets, as well as the differences between the average tax rate, average tax burden per unit of income, and marginal tax rates. Refer to section 4.2.2 and Table 4-1 of the corresponding textbook.</p>
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h3>Inputs (CNY)</h3>
+          <div class="chips" id="p1presets">
+            <button class="chip on" type="button" data-base="140000" data-inc="20000">Zhou Ning example (Table 4-1)</button>
+            <button class="chip" type="button" data-base="30000" data-inc="16000">Self-test 1: Li Ming</button>
+            <button class="chip" type="button" data-base="280000" data-inc="60000">High incomes across two tiers</button>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Original annual taxable income</span></div>
+            <div class="ctl-row"><input type="range" id="iitBase_r" min="0" max="1200000" step="1000"><input type="number" id="iitBase_n" min="0" max="5000000" step="1000"><span class="unit">CNY</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>New business taxable income</span></div>
+            <div class="ctl-row"><input type="range" id="iitInc_r" min="0" max="500000" step="1000"><input type="number" id="iitInc_n" min="0" max="5000000" step="1000"><span class="unit">CNY</span></div>
+          </div>
+          <p class="note">The taxable income refers to the balance obtained by subtracting the basic deduction of 60,000 units of CNY 10,000 each year, as well as special deductions, special additional deductions, and other deductions determined by law, from the total comprehensive income for the year.</p>
         </div>
-        <div
-          class="pixel-scene"
-          data-pixel-scene="residence"
-          data-label-place-a="China"
-          data-label-place-b="United States"
-          data-label-person="Individual"
-          role="img"
-          aria-label="An individual connected to separate Chinese and US residence determination paths"
-        ></div>
-      </section>
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="scenario"
-      >
-        Adjust facts <span aria-hidden="true">＋</span>
-      </button>
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <section class="form-section">
-            <h2>China · Domestic law</h2>
-            <div class="field">
-              <label for="cnDomicile">Domicile in China (habitual residence)</label>
-              <select id="cnDomicile">
-                <option value="no">No domicile</option>
-                <option value="yes">Domicile through household registration, family or economic interests</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cnDays">Days in China this year (full 24 hours)</label>
-              <input id="cnDays" type="number" min="0" max="366" step="1" value="190" required />
-            </div>
-            <div class="field">
-              <label for="cnYears">Prior consecutive years with at least 183 days</label>
-              <input id="cnYears" type="number" min="0" max="15" step="1" value="3" required />
-              <small>Counted from 2019, excluding the current year</small>
-            </div>
-            <label class="check-line">
-              <input id="cnBreak30" type="checkbox" />
-              <span>A single absence of more than 30 days occurred during the consecutive period</span>
-            </label>
-          </section>
-          <section class="form-section">
-            <h2>United States · Domestic law</h2>
-            <div class="field">
-              <label for="usStatus">Citizenship or green card</label>
-              <select id="usStatus">
-                <option value="none">Neither; apply the substantial presence test</option>
-                <option value="greencard">Lawful permanent resident (green card)</option>
-                <option value="citizen">US citizen</option>
-              </select>
-            </div>
-            <div class="field-grid three-days">
-              <div class="field">
-                <label for="usD0">Current year</label>
-                <input id="usD0" type="number" min="0" max="366" step="1" value="140" required />
-              </div>
-              <div class="field">
-                <label for="usD1">Prior year</label>
-                <input id="usD1" type="number" min="0" max="366" step="1" value="120" required />
-              </div>
-              <div class="field">
-                <label for="usD2">Two years prior</label>
-                <input id="usD2" type="number" min="0" max="366" step="1" value="60" required />
-              </div>
-            </div>
-            <small>Enter countable US days after exclusions for exempt individuals</small>
-            <label class="check-line">
-              <input id="usCloser" type="checkbox" />
-              <span>Foreign tax home and closer ties exist, with timely Form 8840 filing</span>
-            </label>
-          </section>
-          <section class="form-section">
-            <h2>Treaty · Tie-breaker facts</h2>
-            <div class="field">
-              <label for="tbHome">Permanent home</label>
-              <select id="tbHome">
-                <option value="both">Available in both countries</option>
-                <option value="cn">China only</option>
-                <option value="us">United States only</option>
-                <option value="neither">Available in neither country</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tbVital">Centre of vital interests</label>
-              <select id="tbVital">
-                <option value="cn">Closer to China</option>
-                <option value="us">Closer to the United States</option>
-                <option value="unclear">Cannot be determined</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tbAbode">Habitual abode</label>
-              <select id="tbAbode">
-                <option value="cn">China</option>
-                <option value="us">United States</option>
-                <option value="both">Both or neither country</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="tbNation">Nationality</label>
-              <select id="tbNation">
-                <option value="cn">China</option>
-                <option value="us">United States</option>
-                <option value="other">Third country or stateless</option>
-              </select>
-            </div>
-          </section>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row"><button class="button" type="reset">Reset facts ↺</button></div>
-        </form>
-        <div class="results-column">
-          <section class="panel" aria-labelledby="domestic-heading">
-            <div class="section-heading">
-              <h2 id="domestic-heading">Two domestic-law tracks</h2>
-              <p>Each country decides independently</p>
-            </div>
-            <div class="domestic-grid">
-              <article class="domestic-card china-card">
-                <span class="country-code">CN</span>
-                <strong class="domestic-verdict" id="cnResult">—</strong>
-                <span class="sim-status" id="cnBasis">—</span>
-              </article>
-              <article class="domestic-card us-card">
-                <span class="country-code">US</span>
-                <strong class="domestic-verdict" id="usResult">—</strong>
-                <span class="domestic-basis" id="usBasis">—</span>
-              </article>
-            </div>
-            <div class="dual-banner">
-              <span>Combined status</span><strong id="dualResult">—</strong>
-              <p id="dualNote"></p>
-            </div>
-          </section>
-          <section class="panel" aria-labelledby="china-scope-heading">
-            <div class="section-heading">
-              <h2 id="china-scope-heading">China · Six-year rule without domicile</h2>
-              <p>Changes income scope, not current-year residence</p>
-            </div>
-            <div class="sim-flow scope-flow">
-              <div class="sim-flow-step"><span>Current-year status</span><strong id="sixYearIdentity">—</strong></div>
-              <div class="sim-flow-step"><span>Consecutive years and reset</span><strong id="sixYearCount">—</strong></div>
-              <div class="sim-flow-step"><span>Foreign-source, foreign-paid income</span><strong id="sixYearScope">—</strong></div>
-            </div>
-            <p class="sim-note" id="cnScopeNote"></p>
-          </section>
-          <section class="panel" aria-labelledby="spt-heading">
-            <div class="section-heading">
-              <h2 id="spt-heading">US substantial presence test</h2>
-              <p>31 current-year days + 183 weighted days</p>
-            </div>
-            <p class="sim-formula" id="sptFormula">—</p>
-            <div
-              class="spt-scale"
-              id="sptMeter"
-              role="meter"
-              aria-label="Three-year weighted days"
-              aria-valuemin="0"
-              aria-valuemax="250"
-              aria-valuenow="0"
-            >
-              <span class="spt-current" id="sptCurrentSegment"></span>
-              <span class="spt-prior" id="sptPriorSegment"></span>
-              <span class="spt-earlier" id="sptEarlierSegment"></span>
-              <i id="sptThreshold" title="183-day threshold"></i>
-            </div>
-            <div class="spt-legend">
-              <span><i class="current-key"></i>Current year × 1</span>
-              <span><i class="prior-key"></i>Prior year × 1/3</span>
-              <span><i class="earlier-key"></i>Two years prior × 1/6</span>
-              <span>Scale maximum <strong id="sptScaleMax">250 days</strong></span>
-            </div>
-            <div class="spt-checks">
-              <span class="sim-status" id="spt31">—</span>
-              <span class="sim-status" id="spt183">—</span>
-              <span class="sim-status" id="sptResult">—</span>
-              <span class="sim-status neutral" id="closerStatus">—</span>
-            </div>
-          </section>
-          <section class="panel" aria-labelledby="treaty-heading">
-            <div class="section-heading">
-              <h2 id="treaty-heading">China–US treaty · Dual-resident tie-breaker</h2>
-              <p>Home → vital interests → habitual abode → nationality → MAP</p>
-            </div>
-            <div class="treaty-path" aria-live="polite">
-              <article class="tie-step" id="tieStepHome" data-state="pending">
-                <span>01</span><h3>Permanent home</h3><strong id="tieHomeResult">—</strong>
-              </article>
-              <article class="tie-step" id="tieStepVital" data-state="pending">
-                <span>02</span><h3>Vital interests</h3><strong id="tieVitalResult">—</strong>
-              </article>
-              <article class="tie-step" id="tieStepAbode" data-state="pending">
-                <span>03</span><h3>Habitual abode</h3><strong id="tieAbodeResult">—</strong>
-              </article>
-              <article class="tie-step" id="tieStepNation" data-state="pending">
-                <span>04</span><h3>Nationality</h3><strong id="tieNationResult">—</strong>
-              </article>
-              <article class="tie-step" id="tieStepMap" data-state="pending">
-                <span>05</span><h3>Competent authorities</h3><strong id="tieMapResult">—</strong>
-              </article>
-            </div>
-            <div class="treaty-outcome">
-              <span>Treaty outcome</span><strong id="treatyOutcome">—</strong>
-              <p id="treatyDetail"></p>
-            </div>
-            <p class="special-warning" id="treatyWarning"></p>
-          </section>
-          <p class="learning-note">This teaching model is not a filing determination. First-year elections, dual-status years, state tax and information returns require separate review.</p>
+        <div class="card">
+          <h3>Comprehensive Income Tax Rate Table</h3>
+          <div class="tbl-wrap"><table id="iitTable"></table></div>
+          <p class="note">The highlighted line indicates the tax rate level that applies after additional deductions of 1 yuan are made.</p>
         </div>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+      <div class="stack">
+        <div class="kpis" id="iitKpis"></div>
+        <div class="card">
+          <h3>Newly obtained income across tax brackets</h3>
+          <div class="tbl-wrap"><table id="iitSplit"></table></div>
+          <p class="note" id="iitCheck"></p>
+        </div>
+        <div class="card">
+          <h3>Marginal Tax Rate Ladder and Average Tax Rate Curve</h3>
+          <svg id="iitChart" viewBox="0 0 760 320" role="img" aria-label="Marginal Tax Rate Ladder Diagram"></svg>
+          <div class="legend">
+            <span><i style="background:var(--base);opacity:.45"></i>Original income range</span>
+            <span><i style="background:var(--accent);opacity:.7"></i>New income brackets</span>
+            <span><i style="background:var(--ink)"></i>Marginal Tax Rate Ladder</span>
+            <span><i style="background:var(--es)"></i>Average tax rate curve (dashed line)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 面板二 ===== -->
+  <section class="panel" id="p2">
+    <h2 class="mod-title">Kangda Cross-border Site Selection and After-tax Cash Flow Decision-making Platform</h2>
+    <p class="mod-sub">Kangda’s Chinese parent is choosing between German and Spanish branches for a new factory. Spain’s pre-tax profit equals the German baseline less the additional non-tax cost in Spain. Compare combined marginal tax rates, after-tax cash flow and the break-even cost under exemption, ordinary credit and deduction. Amounts are in CNY 10,000. See sections 4.3 and 4.4.1 and tables 4-2 to 4-5.</p>
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h3>Scenarios</h3>
+          <div class="chips" id="p2presets">
+            <button class="chip" type="button" data-p="25" data-de="20" data-es="15" data-pre="100" data-c="10">Table 4-2: No Overlimit Criteria</button>
+            <button class="chip on" type="button" data-p="25" data-de="30" data-es="15" data-pre="100" data-c="10">Table 4-3: Germany 30%</button>
+            <button class="chip" type="button" data-p="15" data-de="30" data-es="15" data-pre="100" data-c="10">Table 4-4: 15% for high-tech enterprises</button>
+            <button class="chip" type="button" data-p="25" data-de="30" data-es="15" data-pre="100" data-c="4">Self-test Question 2: Non-tax Costs 4</button>
+          </div>
+          <h3>Tax rate applicable to the parent company</h3>
+          <div class="seg" id="parentSeg">
+            <button type="button" data-v="25">General enterprises: 25%</button>
+            <button type="button" data-v="15">High-tech enterprises: 15%</button>
+          </div>
+          <div class="ctl">
+            <div class="ctl-row"><input type="range" id="tp_r" min="0" max="40" step="0.5"><input type="number" id="tp_n" min="0" max="60" step="0.5"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>German local effective tax rate</span></div>
+            <div class="ctl-row"><input type="range" id="tde_r" min="0" max="50" step="0.5"><input type="number" id="tde_n" min="0" max="90" step="0.5"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Local Effective Tax Rate in Spain</span></div>
+            <div class="ctl-row"><input type="range" id="tes_r" min="0" max="50" step="0.5"><input type="number" id="tes_n" min="0" max="90" step="0.5"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>German benchmark pre-tax profit</span></div>
+            <div class="ctl-row"><input type="range" id="pde_r" min="10" max="500" step="1"><input type="number" id="pde_n" min="1" max="100000" step="1"><span class="unit">× CNY 10,000</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Spanish non-tax costs (delivery delays, logistics and customer discounts)</span></div>
+            <div class="ctl-row"><input type="range" id="ces_r" min="0" max="60" step="0.5"><input type="number" id="ces_n" min="0" max="100000" step="0.5"><span class="unit">× CNY 10,000</span></div>
+          </div>
+          <p class="note">The tax rate is the locally applicable tax rate set by the educational setting. It is used to observe the mechanism and does not represent the current legal tax rates of two countries. High-tech enterprises are subject to a foreign tax credit limit of 15%, and they must apply for and be recognized based on indicators related to all production and business activities both within and outside the country.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div id="locBanner" class="banner"></div>
+        <div class="card">
+          <h3>Comparison of site selection under three deduction methods</h3>
+          <div class="tbl-wrap"><table id="locTable"></table></div>
+          <p class="note">The comprehensive MTR refers to the additional income tax incurred when each additional 1 yuan of overseas profits is generated, across both countries. The critical non-tax cost C* represents the upper limit of the non-tax cost that Spain can bear when its after-tax cash flow equals that of Germany. If the actual non-tax cost is lower than C*, then Spain will win.</p>
+        </div>
+        <div class="card">
+          <h3>After-tax cash flow comparison</h3>
+          <svg id="locChart" viewBox="0 0 760 300" role="img" aria-label="After-tax cash flow bar chart"></svg>
+          <div class="legend">
+            <span><i style="background:var(--de)"></i>German factory</span>
+            <span><i style="background:var(--es)"></i>Spanish factory</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Ordinary tax credit method, itemized analysis</h3>
+          <div class="tbl-wrap"><table id="ftcTable"></table></div>
+          <p class="note">Single item basis. Excess tax amounts can be offset over the next five years under Chinese tax laws. This platform will handle the situation where the current period cannot be utilized. For the aggregation and carry-over of taxes from multiple countries, please refer to Chapter 15 of the textbook.</p>
+        </div>
+        <div class="card">
+          <h3>Critical Non-tax Cost Formula</h3>
+          <div class="formula" id="cFormula"></div>
+          <svg id="cLine" viewBox="0 0 760 150" role="img" aria-label="Critical non-tax cost axis"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 面板三 ===== -->
+  <section class="panel" id="p3">
+    <h2 class="mod-title">Implicit tax and explicit tax balance calculator</h2>
+    <p class="mod-sub">Enter the investment capital, the pre-tax return rate and tax rate for ordinary regions, as well as the nominal tax rate of the low-tax park and the pre-tax return rate after competition. The calculator breaks down the total burden of the low-tax park into explicit tax and implicit tax, to determine whether the park is truly worthwhile. The amount is expressed in units of CNY 10,000, corresponding to Section 4.1.2 of the textbook and Test Question 4.</p>
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h3>Input parameters</h3>
+          <div class="chips" id="p3presets">
+            <button class="chip on" type="button" data-k="1000" data-rb="10" data-tb="25" data-tz="10" data-rz="8.5">Example in the textbook: units of CNY 10,000</button>
+            <button class="chip" type="button" data-k="2000" data-rb="12" data-tb="25" data-tz="10" data-rz="9.6">Self-test Question 4: units of CNY 10,000</button>
+            <button class="chip" type="button" data-k="1000" data-rb="10" data-tb="25" data-tz="10" data-rz="8.333333">The implicit tax completely erodes the benefits</button>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Investment Capital</span></div>
+            <div class="ctl-row"><input type="range" id="k_r" min="100" max="5000" step="50"><input type="number" id="k_n" min="1" max="1000000" step="10"><span class="unit">× CNY 10,000</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Ordinary Region Benchmark Pre-tax Return Rate</span></div>
+            <div class="ctl-row"><input type="range" id="rb_r" min="1" max="30" step="0.1"><input type="number" id="rb_n" min="0" max="100" step="0.1"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Income tax rate for ordinary regions</span></div>
+            <div class="ctl-row"><input type="range" id="tb_r" min="0" max="50" step="0.5"><input type="number" id="tb_n" min="0" max="90" step="0.5"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Nominal tax rate of low-tax zones</span></div>
+            <div class="ctl-row"><input type="range" id="tz_r" min="0" max="50" step="0.5"><input type="number" id="tz_n" min="0" max="90" step="0.5"><span class="unit">%</span></div>
+          </div>
+          <div class="ctl">
+            <div class="ctl-label"><span>Pre-tax rate of return after the low-tax zones are under competitive pressure</span></div>
+            <div class="ctl-row"><input type="range" id="rz_r" min="0" max="30" step="0.05"><input type="number" id="rz_n" min="0" max="100" step="0.01"><span class="unit">%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div id="impBanner" class="banner"></div>
+        <div class="kpis" id="impKpis"></div>
+        <div class="card">
+          <h3>The destination of pre-tax profits between two locations</h3>
+          <svg id="impChart" viewBox="0 0 760 190" role="img" aria-label="Diagram of the separation between explicit tax and implicit tax"></svg>
+          <div class="legend">
+            <span><i style="background:var(--c-after)"></i>After-tax cash flow</span>
+            <span><i style="background:var(--c-exp)"></i>Explicit taxes</span>
+            <span><i style="background:var(--c-imp)"></i>implicit tax</span>
+          </div>
+          <p class="note">The total length of the two horizontal bars is equal to the benchmark pre-tax profit of the ordinary area. The implicit tax is the difference between the benchmark pre-tax profit and the park pre-tax profit. It represents the portion of income that is reduced due to competitive factors that push up rent prices and reduce selling prices.</p>
+        </div>
+        <div class="card">
+          <h3>item-by-item calculation</h3>
+          <div class="tbl-wrap"><table id="impTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>All calculations in this tool are performed within the local browser, without connecting to any external network resources. The examples are for educational purposes only; actual application requires verification in accordance with current laws and regulations, as well as the specific circumstances of the enterprise.</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var NS = "http://www.w3.org/2000/svg";
+
+/* ---------- 通用格式化 ---------- */
+function fmtNum(x, d){
+  if (!isFinite(x)) return "—";
+  if (d === undefined) d = 2;
+  var p = Math.pow(10, d), s = Math.round(x*p)/p;
+  if (s === 0) s = 0;
+  return s.toLocaleString("en-US", {minimumFractionDigits:0, maximumFractionDigits:d});
+}
+function fmtPct(x, d){
+  if (!isFinite(x)) return "—";
+  if (d === undefined) d = 2;
+  return (x*100).toLocaleString("en-US",{minimumFractionDigits:d, maximumFractionDigits:d}) + "%";
+}
+function fmtPctAuto(x){
+  if (!isFinite(x)) return "—";
+  var v3 = Math.round(x*100000)/1000;
+  return Math.abs(v3*100 - Math.round(v3*100)) < 1e-6 ? fmtPct(x,2) : fmtPct(x,3);
+}
+function fmtPctShort(x){
+  if (!isFinite(x)) return "—";
+  var v = Math.round(x*10000)/100;
+  return v.toLocaleString("en-US",{maximumFractionDigits:2}) + "%";
+}
+function el(tag, attrs, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
+
+/* ---------- 滑块与数字框联动 ---------- */
+var controls = {};
+function bindPair(id, cb){
+  var r = $(id+"_r"), n = $(id+"_n");
+  controls[id] = {r:r, n:n};
+  r.addEventListener("input", function(){ n.value = r.value; cb(); });
+  n.addEventListener("input", function(){
+    var v = parseFloat(n.value);
+    if (isFinite(v)) { r.value = Math.min(Math.max(v, r.min), r.max); }
+    cb();
+  });
+}
+function getVal(id){
+  var v = parseFloat(controls[id].n.value);
+  if (!isFinite(v)) v = 0;
+  var mn = parseFloat(controls[id].n.min), mx = parseFloat(controls[id].n.max);
+  if (isFinite(mn)) v = Math.max(v, mn);
+  if (isFinite(mx)) v = Math.min(v, mx);
+  return v;
+}
+function setVal(id, v){
+  controls[id].n.value = v;
+  controls[id].r.value = Math.min(Math.max(v, controls[id].r.min), controls[id].r.max);
+}
+function markChip(container, btn){
+  var all = container.querySelectorAll(".chip");
+  for (var i=0;i<all.length;i++) all[i].classList.remove("on");
+  if (btn) btn.classList.add("on");
+}
+
+/* ========== 面板一 中国个税 ========== */
+var BR = [
+  {lo:0, hi:36000, r:0.03, qd:0},
+  {lo:36000, hi:144000, r:0.10, qd:2520},
+  {lo:144000, hi:300000, r:0.20, qd:16920},
+  {lo:300000, hi:420000, r:0.25, qd:31920},
+  {lo:420000, hi:660000, r:0.30, qd:52920},
+  {lo:660000, hi:960000, r:0.35, qd:85920},
+  {lo:960000, hi:Infinity, r:0.45, qd:181920}
+];
+function iitTax(x){
+  var t = 0;
+  for (var i=0;i<BR.length;i++){
+    var b = BR[i];
+    if (x > b.lo) t += (Math.min(x, b.hi) - b.lo) * b.r;
+  }
+  return t;
+}
+function bracketOf(x){
+  // 再多取得1元所落入的档
+  for (var i=0;i<BR.length;i++){ if (x < BR[i].hi) return i; }
+  return BR.length-1;
+}
+function quickTax(x){
+  if (x <= 0) return 0;
+  for (var i=0;i<BR.length;i++){ if (x <= BR[i].hi) return x*BR[i].r - BR[i].qd; }
+  return 0;
+}
+function hiLabel(h){ return h===Infinity ? "The above" : fmtNum(h,0); }
+
+function renderIIT(){
+  var base = getVal("iitBase"), inc = getVal("iitInc"), tot = base + inc;
+  var t0 = iitTax(base), t1 = iitTax(tot), dt = t1 - t0;
+  var atr0 = base>0 ? t0/base : 0, atr1 = tot>0 ? t1/tot : 0, iatr = inc>0 ? dt/inc : NaN;
+  var mtr0 = BR[bracketOf(base)].r, mtr1 = BR[bracketOf(tot)].r;
+
+  // KPI
+  var k = $("iitKpis"); k.innerHTML = "";
+  var items = [
+    ["Average tax rate before order placement", fmtPctAuto(atr0), `Tax: CNY ${fmtNum(t0,0)}`, ""],
+    ["Average tax rate after order placement", fmtPctAuto(atr1), `Tax: CNY ${fmtNum(t1,0)}`, ""],
+    ["Average tax burden of new business increments", isFinite(iatr)?fmtPctAuto(iatr):"—", `Additional tax: CNY ${fmtNum(dt,0)}`, "hl"],
+    ["Marginal tax rate after order placement", fmtPct(mtr1,0), `Marginal rate before the order: ${fmtPct(mtr0,0)}`, "hl"]
+  ];
+  items.forEach(function(it){
+    var d = document.createElement("div"); d.className = "kpi " + it[3];
+    d.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    d.children[0].textContent = it[0]; d.children[1].textContent = it[1]; d.children[2].textContent = it[2];
+    k.appendChild(d);
+  });
+
+  // 税率表
+  var tb = $("iitTable"); var cur = bracketOf(tot);
+  var h = "<tr><th>Series</th><th>Annual Taxable Income Range (Yuan)</th><th>Tax rate</th><th>Quick calculation deduction</th></tr>";
+  BR.forEach(function(b,i){
+    var style = i===cur ? ' style="background:var(--accent-soft);font-weight:700"' : "";
+    h += "<tr"+style+"><td>"+(i+1)+"</td><td>"+(i===0?"No more than 36,000": `Over ${fmtNum(b.lo,0)}${(b.hi===Infinity?"":` to ${fmtNum(b.hi,0)}`)}`)+"</td><td>"+fmtPct(b.r,0)+"</td><td>"+fmtNum(b.qd,0)+"</td></tr>";
+  });
+  tb.innerHTML = h;
+
+  // 拆分
+  var s = "<tr><th>New income range (yuan)</th><th>Amount of Income Tax (Yuan)</th><th>Applicable Tax Rate</th><th>New tax amount (yuan)</th></tr>";
+  var rows = 0;
+  BR.forEach(function(b){
+    var lo = Math.max(base, b.lo), hi = Math.min(tot, b.hi);
+    if (hi > lo){
+      rows++;
+      s += "<tr><td>"+fmtNum(lo,0)+" to "+fmtNum(hi,0)+"</td><td>"+fmtNum(hi-lo,0)+"</td><td>"+fmtPct(b.r,0)+"</td><td>"+fmtNum((hi-lo)*b.r,2)+"</td></tr>";
+    }
+  });
+  if (!rows) s += '<tr><td colspan="4">New income is zero</td></tr>';
+  s += '<tr><td class="win">Total</td><td class="win">'+fmtNum(inc,0)+'</td><td class="win">'+(isFinite(iatr)?fmtPctAuto(iatr):"—")+'</td><td class="win">'+fmtNum(dt,2)+'</td></tr>';
+  $("iitSplit").innerHTML = s;
+  var wrongA = inc*atr0, wrongB = tot*BR[bracketOf(Math.max(tot-0.0001,0))].r - t0;
+  $("iitCheck").textContent = `The quick-deduction formula gives annual tax of CNY ${fmtNum(quickTax(tot),2)} after the order. The pre-order average rate would suggest additional tax of only CNY ${fmtNum(wrongA,0)}. Applying the highest bracket to the entire amount would give CNY ${fmtNum(Math.max(wrongB,0),0)}. The actual increase is CNY ${fmtNum(dt,0)}.`;
+
+  drawIITChart(base, inc);
+}
+
+function niceMax(v){
+  var steps = [100000,200000,300000,400000,500000,600000,800000,1000000,1200000,1500000,2000000,3000000,5000000,8000000];
+  for (var i=0;i<steps.length;i++) if (v <= steps[i]) return steps[i];
+  return Math.ceil(v/1000000)*1000000;
+}
+function drawIITChart(base, inc){
+  var svg = $("iitChart"); clear(svg);
+  var W=760,H=320,ml=52,mr=16,mt=16,mb=40, pw=W-ml-mr, ph=H-mt-mb;
+  var tot = base+inc, xmax = niceMax(Math.max(tot*1.3, 200000)), ymax = 0.5;
+  function X(v){ return ml + pw*Math.min(v,xmax)/xmax; }
+  function Y(r){ return mt + ph*(1 - r/ymax); }
+  // 网格
+  for (var r=0; r<=0.5001; r+=0.1){
+    svg.appendChild(el("line",{x1:ml,x2:W-mr,y1:Y(r),y2:Y(r),stroke:"var(--line)","stroke-width":1}));
+    svg.appendChild(el("text",{x:ml-8,y:Y(r)+4,"text-anchor":"end"}, Math.round(r*100)+"%"));
+  }
+  for (var j=0;j<=5;j++){
+    var xv = xmax*j/5;
+    svg.appendChild(el("text",{x:X(xv),y:H-mb+18,"text-anchor":j === 5 ? "end" : "middle"}, xv ? fmtNum(xv/1000,1) + "k" : "0"));
+  }
+  svg.appendChild(el("text",{x:ml+pw/2,y:H-4,"text-anchor":"middle"},"Annual taxable income amount (yuan)"));
+  // 阴影区
+  function shade(a,b,color,op){
+    BR.forEach(function(br){
+      var lo=Math.max(a,br.lo), hi=Math.min(b,br.hi,xmax);
+      if (hi>lo) svg.appendChild(el("rect",{x:X(lo),y:Y(br.r),width:Math.max(X(hi)-X(lo),0.5),height:Y(0)-Y(br.r),fill:color,opacity:op}));
+    });
+  }
+  shade(0, base, "var(--base)", 0.4);
+  shade(base, tot, "var(--accent)", 0.65);
+  // 阶梯
+  var d = "";
+  BR.forEach(function(br,i){
+    if (br.lo >= xmax) return;
+    var hi = Math.min(br.hi, xmax);
+    d += (i===0 ? "M"+X(br.lo)+","+Y(br.r) : " L"+X(br.lo)+","+Y(br.r)) + " L"+X(hi)+","+Y(br.r);
+    if (br.hi < xmax) svg.appendChild(el("line",{x1:X(br.hi),x2:X(br.hi),y1:mt,y2:Y(0),stroke:"var(--line)","stroke-dasharray":"3 3"}));
+  });
+  svg.appendChild(el("path",{d:d,fill:"none",stroke:"var(--ink)","stroke-width":2}));
+  // 平均税率曲线
+  var p = "";
+  for (var i=1;i<=160;i++){
+    var x = xmax*i/160, a = iitTax(x)/x;
+    p += (i===1?"M":" L") + X(x).toFixed(1) + "," + Y(a).toFixed(1);
+  }
+  svg.appendChild(el("path",{d:p,fill:"none",stroke:"var(--es)","stroke-width":2,"stroke-dasharray":"6 4"}));
+  // 标记
+  function marker(x, label, side){
+    if (x<=0 || x>xmax) return;
+    var a = iitTax(x)/x;
+    svg.appendChild(el("circle",{cx:X(x),cy:Y(a),r:4.5,fill:"var(--es)",stroke:"var(--panel)","stroke-width":1.5}));
+    var left = side < 0 || X(x) > W-170;
+    var t = el("text",{x:left ? X(x)-8 : X(x)+8, y:Y(a)-12, "text-anchor":left?"end":"start", "class":"ink"}, label+" "+fmtPctAuto(a));
+    svg.appendChild(t);
+  }
+  marker(base, "Average before order", -1);
+  if (inc>0) marker(tot, "Average after order placement", 1);
+}
+
+/* ========== 面板二 康达选址 ========== */
+function host(P, th){ return Math.max(P,0)*th; }
+function methodCalc(P, th, tp, m){
+  // 返回 {tax, after, mtr, detail}
+  var Pp = Math.max(P,0);
+  if (m==="none") return {tax:0, after:P, mtr:0};
+  if (m==="ex"){ var t=Pp*th; return {tax:t, after:P-t, mtr:th}; }
+  if (m==="ftc"){
+    var ht=Pp*th, cn=Pp*tp, cr=Math.min(ht,cn), res=cn-cr, exc=Math.max(ht-cn,0);
+    return {tax:ht+res, after:P-ht-res, mtr:Math.max(th,tp), ht:ht, cn:cn, cr:cr, res:res, exc:exc};
+  }
+  if (m==="ded"){ var h=Pp*th, c=(Pp-h)*tp; return {tax:h+c, after:P-h-c, mtr:1-(1-th)*(1-tp)}; }
+}
+var METHODS = [
+  {k:"none", n:"No-tax baseline"},
+  {k:"ex", n:"Full exemption"},
+  {k:"ftc", n:"Ordinary credit"},
+  {k:"ded", n:"Tax deduction"}
+];
+function critC(Pde, mde, mes){
+  if (mes >= 1) return NaN;
+  return Pde*(1 - (1-mde)/(1-mes));
+}
+function winnerTag(a, b){
+  var eps = 1e-9;
+  if (Math.abs(a-b) < 1e-7) return {w:"tie", html:'<span class="tag tie">The same in both places</span>'};
+  return a>b ? {w:"de", html:'<span class="tag de">Leading in Germany '+fmtNum(a-b,3)+'</span>'} : {w:"es", html:'<span class="tag es">Spain leads '+fmtNum(b-a,3)+'</span>'};
+}
+function renderLoc(){
+  var tp = getVal("tp")/100, tde = getVal("tde")/100, tes = getVal("tes")/100;
+  var Pde = getVal("pde"), C = getVal("ces"), Pes = Pde - C;
+  // 母公司按钮状态
+  var segs = $("parentSeg").querySelectorAll("button");
+  for (var i=0;i<segs.length;i++) segs[i].classList.toggle("on", Math.abs(parseFloat(segs[i].getAttribute("data-v"))-tp*100)<1e-9);
+
+  var res = METHODS.map(function(m){
+    var de = methodCalc(Pde, tde, tp, m.k), es = methodCalc(Pes, tes, tp, m.k);
+    var c = m.k==="none" ? 0 : critC(Pde, de.mtr, es.mtr);
+    return {m:m, de:de, es:es, c:c, win:winnerTag(de.after, es.after)};
+  });
+  var baseWin = res[0].win.w;
+
+  var h = "<tr><th>Deduction method for country of residence</th><th>Germany Comprehensive MTR</th><th>German after-tax cash flow</th><th>Spain Comprehensive MTR</th><th>Spanish After-tax cash flow</th><th>Critical non-tax cost C*</th><th>Site Selection Results</th></tr>";
+  res.forEach(function(r){
+    var flip = (r.m.k!=="none" && r.win.w!=="tie" && baseWin!=="tie" && r.win.w!==baseWin);
+    var cTxt = r.m.k==="none" ? "0" : (isFinite(r.c) ? fmtNum(r.c,2) : "—");
+    h += "<tr"+(flip?' style="background:var(--bad-soft)"':"")+"><td>"+r.m.n+"</td><td>"+fmtPctShort(r.de.mtr)+"</td><td>"+fmtNum(r.de.after,3)+"</td><td>"+fmtPctShort(r.es.mtr)+"</td><td>"+fmtNum(r.es.after,3)+"</td><td>"+cTxt+"</td><td>"+r.win.html+(flip?' <span class="tag flip">Location Selection Reverse</span>':"")+"</td></tr>";
+  });
+  $("locTable").innerHTML = h;
+
+  // 横幅
+  var ftc = res[2], b = $("locBanner");
+  var msg = `Spanish pre-tax profit is ${fmtNum(Pes,2)} × CNY 10,000. With an ordinary credit, Germany’s combined marginal rate is max(${fmtPctShort(tp)}, ${fmtPctShort(tde)}) = ${fmtPctShort(ftc.de.mtr)}; Spain’s is max(${fmtPctShort(tp)}, ${fmtPctShort(tes)}) = ${fmtPctShort(ftc.es.mtr)}.`;
+  if (!isFinite(ftc.c)) { b.className="banner warn"; msg += "The parameter is beyond the calculable range."; }
+  else if (ftc.c < 0) { b.className="banner"; msg += "The critical non-tax cost is negative; Spain cannot exceed Germany in terms of after-tax profits, even without any non-tax costs."; }
+  else if (C < ftc.c - 1e-9) { b.className="banner bad"; msg += ` Spain’s additional non-tax cost (${fmtNum(C,2)}) is below the break-even cost (${fmtNum(ftc.c,2)}), in CNY 10,000. Spain generates more after-tax cash flow.`; }
+  else if (Math.abs(C-ftc.c) < 1e-9) { b.className="banner warn"; msg += ` The non-tax cost equals the break-even value of ${fmtNum(ftc.c,2)} × CNY 10,000. Both locations generate the same after-tax cash flow.`; }
+  else { b.className="banner good"; msg += ` The actual non-tax cost (${fmtNum(C,2)}) exceeds the break-even cost (${fmtNum(ftc.c,2)}), in CNY 10,000. Germany’s faster delivery preserves its advantage.`; }
+  if (Pes <= 0 || Pde <= 0) msg += " When the pre-tax profit is not positive, the tax rate is treated as zero. The handling of losses across periods is described in section 4.4.2 of the textbook.";
+  b.textContent = msg;
+
+  // 抵免拆解
+  var f = ftc, s = "<tr><th>Item (CNY 10,000)</th><th>German factory</th><th>Spanish factory</th></tr>";
+  var rowsF = [
+    ["Pre-tax profit", Pde, Pes],
+    ["Income tax paid by the host country", f.de.ht, f.es.ht],
+    ["The tax credit limit calculated by China based on the parent company tax rate", f.de.cn, f.es.cn],
+    ["Current tax credit amount (take the smaller value of the two)", f.de.cr, f.es.cr],
+    ["additional tax", f.de.res, f.es.res],
+    ["Excess tax amount (to be borne by the enterprise in the current period)", f.de.exc, f.es.exc],
+    ["Combined income tax of two countries", f.de.tax, f.es.tax],
+    ["After-tax cash flow", f.de.after, f.es.after]
+  ];
+  rowsF.forEach(function(r,i){
+    var hl = (i===5 && (r[1]>0||r[2]>0)) ? ' style="color:var(--bad);font-weight:700"' : (i===7?' class="win"':"");
+    s += "<tr"+hl+"><td>"+r[0]+"</td><td>"+fmtNum(r[1],3)+"</td><td>"+fmtNum(r[2],3)+"</td></tr>";
+  });
+  $("ftcTable").innerHTML = s;
+
+  // 公式
+  $("cFormula").textContent = `Ordinary credit: C* = ${fmtNum(Pde,2)} × [1 − (1 − ${fmtPctShort(ftc.de.mtr)}) ÷ (1 − ${fmtPctShort(ftc.es.mtr)})] = ${(isFinite(ftc.c)?fmtNum(ftc.c,2):"—")} (CNY 10,000)`;
+
+  drawLocChart(res);
+  drawCLine(res, C);
+}
+function drawLocChart(res){
+  var svg = $("locChart"); clear(svg);
+  var W=760,H=300,ml=46,mr=12,mt=40,mb=44,pw=W-ml-mr,ph=H-mt-mb;
+  var vmax = 0, vmin = 0;
+  res.forEach(function(r){ vmax=Math.max(vmax,r.de.after,r.es.after); vmin=Math.min(vmin,r.de.after,r.es.after); });
+  if (vmax<=0) vmax=1;
+  var span = vmax - vmin;
+  function Y(v){ return mt + ph*(vmax - v)/span; }
+  for (var g=0; g<=4; g++){
+    var v = vmin + span*g/4;
+    svg.appendChild(el("line",{x1:ml,x2:W-mr,y1:Y(v),y2:Y(v),stroke:"var(--line)"}));
+    svg.appendChild(el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end"}, fmtNum(v,0)));
+  }
+  var gw = pw/res.length, bw = Math.min(54, gw*0.32);
+  res.forEach(function(r,i){
+    var cx = ml + gw*i + gw/2;
+    [["de",r.de.after,-1],["es",r.es.after,1]].forEach(function(b){
+      var x = cx + (b[2]<0 ? -bw-3 : 3), y0 = Y(0), y1 = Y(b[1]);
+      var top = Math.min(y0,y1), hgt = Math.max(Math.abs(y1-y0),1);
+      var isWin = (r.win.w===b[0]);
+      svg.appendChild(el("rect",{x:x,y:top,width:bw,height:hgt,rx:3,fill:"var(--"+b[0]+")",opacity:isWin?1:0.45}));
+      svg.appendChild(el("text",{x:x+bw/2,y:top-5,"text-anchor":"middle","class":"ink"}, fmtNum(b[1],2)));
+    });
+    svg.appendChild(el("text",{x:cx,y:H-mb+18,"text-anchor":"middle","class":"ink"}, r.m.n));
+    svg.appendChild(el("text",{x:cx,y:H-mb+34,"text-anchor":"middle"}, "MTR " + fmtPctShort(r.de.mtr) + " / " + fmtPctShort(r.es.mtr)));
+  });
+  svg.appendChild(el("text",{x:ml,y:13},"After-tax cash flow (CNY 10,000), the colored bar represents the winning factory location under this method"));
+}
+function drawCLine(res, C){
+  var svg = $("cLine"); clear(svg);
+  var W=760,H=150,ml=150,mr=24;
+  var vals=[C]; res.slice(1).forEach(function(r){ if(isFinite(r.c)) vals.push(r.c); });
+  var vmax = Math.max.apply(null, vals.concat([10]))*1.15, vmin = Math.min.apply(null, vals.concat([0]));
+  function X(v){ return ml + (W-ml-mr)*(v - vmin)/(vmax - vmin); }
+  var rows = res.slice(1);
+  rows.forEach(function(r,i){
+    var y = 26 + i*36;
+    svg.appendChild(el("text",{x:ml-10,y:y+4,"text-anchor":"end","class":"ink"}, r.m.n));
+    svg.appendChild(el("line",{x1:X(vmin),x2:X(vmax),y1:y,y2:y,stroke:"var(--line)","stroke-width":6,"stroke-linecap":"round"}));
+    if (isFinite(r.c) && r.c > vmin){
+      svg.appendChild(el("line",{x1:X(Math.max(vmin,0)),x2:X(Math.max(r.c,vmin)),y1:y,y2:y,stroke:"var(--es)","stroke-width":6,"stroke-linecap":"round",opacity:0.55}));
+    }
+    if (isFinite(r.c)){
+      svg.appendChild(el("circle",{cx:X(r.c),cy:y,r:6,fill:"var(--es)"}));
+      svg.appendChild(el("text",{x:X(r.c),y:y-10,"text-anchor":"middle"}, "C* " + fmtNum(r.c,2)));
+    }
+  });
+  var xc = X(C);
+  svg.appendChild(el("line",{x1:xc,x2:xc,y1:10,y2:H-14,stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"4 3"}));
+  svg.appendChild(el("text",{x:xc,y:H-2,"text-anchor":"middle","class":"ink"}, `Actual non-tax cost: ${fmtNum(C,2)}`));
+}
+
+/* ========== 面板三 隐性税 ========== */
+function renderImp(){
+  var K=getVal("k"), rb=getVal("rb")/100, tb=getVal("tb")/100, tz=getVal("tz")/100, rz=getVal("rz")/100;
+  var Pb=K*rb, Tb=Pb*tb, Ab=Pb-Tb;
+  var Pz=K*rz, Ez=Pz*tz, Iz=Pb-Pz, Az=Pz-Ez, TotZ=Ez+Iz;
+  var diff = Az - Ab;
+  var be = (1-tz)>0 ? Ab/(1-tz)/K : NaN;
+  var impRate = Pb>0 ? Iz/Pb : NaN, totRate = Pb>0 ? TotZ/Pb : NaN, expRate = Pb>0 ? Ez/Pb : NaN;
+
+  var kp = $("impKpis"); kp.innerHTML="";
+  [["Parked explicit taxes", `${fmtNum(Ez,3)} × CNY 10,000`, "Based on the pre-tax profit of the park × nominal tax rate", ""],
+   ["park implicit tax", `${fmtNum(Iz,3)} × CNY 10,000`, `Implicit tax rate: ${fmtPct(impRate)}`, ""],
+   ["Total burden of the park", `${fmtNum(TotZ,3)} × CNY 10,000`, `Combined rate: ${fmtPct(totRate)}; standard location: ${fmtPct(tb)}`, "hl"],
+   ["After-tax cash flow difference", `${(diff>=0?"+":"")}${fmtNum(diff,3)} × CNY 10,000`, `Tax zone: ${fmtNum(Az,3)}; standard location: ${fmtNum(Ab,3)}`, "hl"]
+  ].forEach(function(it){
+    var d=document.createElement("div"); d.className="kpi "+it[3];
+    d.innerHTML='<div class="k"></div><div class="v"></div><div class="s"></div>';
+    d.children[0].textContent=it[0]; d.children[1].textContent=it[1]; d.children[2].textContent=it[2];
+    kp.appendChild(d);
+  });
+
+  var b=$("impBanner");
+  var beTxt = isFinite(be) ? `The zone needs a pre-tax return of at least ${fmtPct(be,3)} to match the standard location.` : "";
+  if (Math.abs(diff) < 0.005){ b.className="banner warn"; b.textContent=`The implicit tax absorbs the entire statutory tax saving. After-tax cash flow and the combined rate are the same at both sites. ${beTxt}`; }
+  else if (diff>0){ b.className="banner good"; b.textContent=`The zone yields ${fmtNum(diff,3)} more in after-tax cash, less than the explicit tax saving of ${fmtNum(Pb*tb - Ez,3)} (CNY 10,000). Implicit tax absorbs the balance. ${beTxt}`; }
+  else { b.className="banner bad"; b.textContent=`The zone yields ${fmtNum(-diff,3)} × CNY 10,000 less in after-tax cash. Implicit tax outweighs the explicit tax saving. ${beTxt}`; }
+
+  var t = "<tr><th>Item (CNY 10,000)</th><th>ordinary areas</th><th>low-tax zones</th></tr>";
+  [["pre-tax rate of return", fmtPct(rb), fmtPct(rz,3)],
+   ["Pre-tax profit", fmtNum(Pb,3), fmtNum(Pz,3)],
+   ["Explicit taxes", fmtNum(Tb,3), fmtNum(Ez,3)],
+   ["Implicit tax (Base profit before tax − Park profit before tax)", "0", fmtNum(Iz,3)],
+   ["Total burden (explicit tax + implicit tax)", fmtNum(Tb,3), fmtNum(TotZ,3)],
+   ["Overall tax rate (total burden ÷ pre-tax benchmark profit)", fmtPct(tb), fmtPct(totRate)],
+   ["After-tax cash flow", fmtNum(Ab,3), fmtNum(Az,3)]
+  ].forEach(function(r,i){ t += "<tr"+(i===6?' class="win"':"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"; });
+  $("impTable").innerHTML = t;
+
+  drawImp(Pb, [{n:"ordinary areas", a:Ab, e:Tb, i:0},{n:"low-tax zones", a:Az, e:Ez, i:Iz}]);
+}
+function drawImp(Pb, bars){
+  var svg=$("impChart"); clear(svg);
+  var W=760, ml=90, mr=20, pw=W-ml-mr;
+  var total = Math.max(Pb, bars[1].a+bars[1].e+bars[1].i, 1e-9);
+  function Wd(v){ return pw*Math.max(v,0)/total; }
+  bars.forEach(function(b,k){
+    var y = 22 + k*72, x = ml;
+    svg.appendChild(el("text",{x:ml-10,y:y+24,"text-anchor":"end","class":"ink"}, b.n));
+    [["a","var(--c-after)","after tax"],["e","var(--c-exp)","Explicit taxes"],["i","var(--c-imp)","implicit tax"]].forEach(function(p){
+      var v=b[p[0]], w=Wd(v);
+      if (w<=0) return;
+      svg.appendChild(el("rect",{x:x,y:y,width:w,height:38,fill:p[1]}));
+      if (w>58) svg.appendChild(el("text",{x:x+w/2,y:y+24,"text-anchor":"middle",fill:"#fff",style:"fill:#fff;font-weight:700"}, p[2]+" "+fmtNum(v,2)));
+      x += w;
+    });
+  });
+  svg.appendChild(el("text",{x:ml,y:182},`Full bar: baseline pre-tax profit of ${fmtNum(Pb,2)} × CNY 10,000 at the standard location`));
+}
+
+/* ---------- 默认值与复位 ---------- */
+var DEF = {iitBase:140000, iitInc:20000, tp:25, tde:30, tes:15, pde:100, ces:10, k:1000, rb:10, tb:25, tz:10, rz:8.5};
+function resetAll(){
+  for (var key in DEF) setVal(key, DEF[key]);
+  markChip($("p1presets"), $("p1presets").querySelector('[data-base="140000"]'));
+  markChip($("p2presets"), $("p2presets").querySelectorAll(".chip")[1]);
+  markChip($("p3presets"), $("p3presets").querySelector(".chip"));
+  renderIIT(); renderLoc(); renderImp();
+}
+
+/* ---------- 事件 ---------- */
+["iitBase","iitInc"].forEach(function(id){ bindPair(id, function(){ markChip($("p1presets"), null); renderIIT(); }); });
+["tp","tde","tes","pde","ces"].forEach(function(id){ bindPair(id, function(){ markChip($("p2presets"), null); renderLoc(); }); });
+["k","rb","tb","tz","rz"].forEach(function(id){ bindPair(id, function(){ markChip($("p3presets"), null); renderImp(); }); });
+
+$("p1presets").addEventListener("click", function(e){
+  var c = e.target.closest(".chip"); if(!c) return;
+  setVal("iitBase", +c.getAttribute("data-base")); setVal("iitInc", +c.getAttribute("data-inc"));
+  markChip(this, c); renderIIT();
+});
+$("p2presets").addEventListener("click", function(e){
+  var c = e.target.closest(".chip"); if(!c) return;
+  setVal("tp", +c.getAttribute("data-p")); setVal("tde", +c.getAttribute("data-de")); setVal("tes", +c.getAttribute("data-es"));
+  setVal("pde", +c.getAttribute("data-pre")); setVal("ces", +c.getAttribute("data-c"));
+  markChip(this, c); renderLoc();
+});
+$("p3presets").addEventListener("click", function(e){
+  var c = e.target.closest(".chip"); if(!c) return;
+  ["k","rb","tb","tz","rz"].forEach(function(id){ setVal(id, +c.getAttribute("data-"+id)); });
+  markChip(this, c); renderImp();
+});
+$("parentSeg").addEventListener("click", function(e){
+  var bt = e.target.closest("button"); if(!bt) return;
+  setVal("tp", +bt.getAttribute("data-v")); markChip($("p2presets"), null); renderLoc();
+});
+var tabs = document.querySelectorAll(".tab");
+for (var i=0;i<tabs.length;i++){
+  tabs[i].addEventListener("click", function(){
+    for (var j=0;j<tabs.length;j++){ tabs[j].classList.remove("on"); }
+    var ps = document.querySelectorAll(".panel"); for (var q=0;q<ps.length;q++) ps[q].classList.remove("on");
+    this.classList.add("on"); $(this.getAttribute("data-tab")).classList.add("on");
+  });
+}
+$("resetAll").addEventListener("click", resetAll);
+$("themeBtn").addEventListener("click", function(){
+  var root = document.documentElement, cur = root.getAttribute("data-theme");
+  var dark = cur ? cur==="dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+$("sizeBtn").addEventListener("click", function(){
+  var root = document.documentElement, big = root.getAttribute("data-size")==="big";
+  if (big) root.removeAttribute("data-size"); else root.setAttribute("data-size","big");
+  this.textContent = big ? "Enlarge the font size" : "Resume font size";
+});
+
+resetAll();
+})();
+</script>
+</body>
 </html>

@@ -3,7 +3,10 @@ import { bodyLimit } from 'hono/body-limit';
 import { z } from 'zod';
 
 const app = new Hono();
-const pages = ['index.html', 'chapter-1.html', 'chapter-1-cases.html', 'chapter-1-profit.html', 'chapter-2.html', 'chapter-3.html', 'chapter-4.html', 'chapter-5.html', 'chapter-5-source.html', 'chapter-6.html', 'chapter-7.html'];
+const pages = [
+  'index.html', ...Array.from({ length: 12 }, (_, i) => `chapter-${i + 1}.html`),
+  'chapter-1-cases.html', 'chapter-1-profit.html', 'chapter-5-source.html',
+];
 const tokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const selector = z.string().min(1).max(600).regex(/^(?:main|#[A-Za-z][A-Za-z0-9_-]*|\[data-review-key="[a-f0-9]+"\]|\.catalog-card\[data-tool-id="[a-z0-9-]+"\]|[a-z]+\[(?:data-pixel-scene|data-case|data-step|data-method|data-rate|data-compare|data-case-panel|aria-labelledby)="[A-Za-z0-9_ .-]+"\])$/);
 const targetSchema = z.object({

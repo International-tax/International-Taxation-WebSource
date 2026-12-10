@@ -1,0 +1,16 @@
+{
+  "name": "international-taxation-websource",
+  "private": true,
+  "scripts": {
+    "vendor:charts": "cp node_modules/@mermaid-js/tiny/dist/mermaid.tiny.js assets/js/mermaid.tiny.js && cp node_modules/@mermaid-js/tiny/LICENSE assets/js/mermaid.LICENSE",
+    "check": "python3 scripts/check_site.py",
+    "test": "node --test tests/foreign-tax-credit.test.cjs",
+    "test:browser": "node tests/chapters.browser.mjs"
+  },
+  "dependencies": {
+    "@mermaid-js/tiny": "12.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

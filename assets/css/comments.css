@@ -1,4 +1,18 @@
-.review-root { font-family: var(--font-cn); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.review-root {
+  --paper: var(--panel, #fff);
+  --primary: var(--accent, #754329);
+  --primary-soft: var(--accent-soft, #f4ebe5);
+  --primary-light: var(--line, #d3cec2);
+  --primary-muted: var(--muted, #655d57);
+  --secondary-dark: #774731;
+  --white: #fff;
+  --shadow: 0 14px 40px #30251e26;
+  --font-ui: system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+}
 .review-root [hidden] { display: none !important; }
 .review-root button, .review-root input, .review-root select, .review-root textarea { font: inherit; }
 .review-button { min-height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); padding: 7px 12px; cursor: pointer; line-height: 1.4; }

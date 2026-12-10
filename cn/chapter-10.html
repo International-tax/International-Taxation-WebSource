@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第10章 利息与股息所得来源地模拟器（Opus版）</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+  --s1:#1f5f8b; --s2:#c0662b;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none; --s1:#7db6de; --s2:#f0a36b;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:170px;max-width:48vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:17px;font-weight:700;margin:2px 0}
+.juris .b{font-size:12px;color:var(--muted)}
+.juris.dom .r{color:var(--bad)}
+.juris.for .r{color:var(--ok)}
+.juris.part .r{color:var(--warn)}
+.juris.unk .r{color:var(--warn)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.em td{font-weight:700}
+tr.off td{opacity:.45}
+td input[type=number]{width:96px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.hidden{display:none !important}
+.quick{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.quick .btn{padding:3px 8px;font-size:12px}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-10.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <h1>第10章 利息与股息所得来源地模拟器</h1>
+  <p>先定性、后定源，再看扣缴、协定与居民国抵免。对照中国与美国的利息、股息来源规则，测算康达德国公司股权出资与股东贷款的税后现金流。数据均为教学示例。</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">恢复教材默认算例</button>
+    <button class="btn" id="themeBtn" type="button">切换深浅色</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">一 中美来源地判定器</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">二 债股税后现金流与抵免</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">三 外国公司股息25%比例规则</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>教材情形</h2>
+        <div class="presets" id="p1"></div>
+      </div>
+      <div class="card">
+        <h2>第一步 定性与税种</h2>
+        <label class="row"><span>支付类型</span>
+          <select id="kind">
+            <option value="int">利息</option>
+            <option value="div">股息、红利</option>
+          </select></label>
+        <label class="row"><span>中国适用税种</span>
+          <select id="cnTax">
+            <option value="eit">企业所得税</option>
+            <option value="iit">个人所得税</option>
+          </select></label>
+        <p class="note">本页假定这笔资金是债还是股已经确定。名为借款、回报随利润浮动的安排，可能被重新定性为股息，详见教材10.1.3节。</p>
+      </div>
+      <div class="card" id="intFacts">
+        <h2>第二步 利息的联结事实</h2>
+        <label class="row"><span>债务人的法律身份</span>
+          <select id="debtor">
+            <option value="cnco">中国居民企业</option>
+            <option value="cnind">在中国境内有住所的个人</option>
+            <option value="usco">美国国内公司</option>
+            <option value="usind">美国居民个人</option>
+            <option value="xco">第三国公司（如德国公司）</option>
+            <option value="xind">第三国非居民个人</option>
+          </select></label>
+        <label class="row"><span>实际负担利息的机构</span>
+          <select id="bearer">
+            <option value="hq">债务人本身（总部或本人）</option>
+            <option value="cnpe">债务人在中国境内的机构、场所</option>
+            <option value="usbr">债务人在美国的分支机构或营业</option>
+          </select></label>
+        <label class="row"><span>付息账户所在地</span>
+          <select id="acct">
+            <option value="cn">中国境内账户</option>
+            <option value="ab">境外账户（如香港）</option>
+          </select></label>
+        <h3>美国免税条件（仅在美国来源时检验）</h3>
+        <label class="row"><span>利息类型</span>
+          <select id="intType">
+            <option value="loan">普通借款</option>
+            <option value="regbond">以注册形式发行的债券</option>
+            <option value="deposit">美国银行存款</option>
+          </select></label>
+        <label class="check"><input type="checkbox" id="recvUS"><span>收款人是美国人<small>美国居民个人或美国国内公司不适用非居民免税</small></span></label>
+        <label class="check"><input type="checkbox" id="recv10"><span>收款人持有债务人10%以上表决权<small>例如母公司借钱给子公司</small></span></label>
+        <label class="check"><input type="checkbox" id="contingent"><span>利息按债务人收入、利润或现金流计算<small>或有利息不属于证券组合利息</small></span></label>
+      </div>
+      <div class="card hidden" id="divFacts">
+        <h2>第二步 股息的联结事实</h2>
+        <label class="row"><span>分配股息的公司</span>
+          <select id="payer">
+            <option value="cnco">在中国注册的中国居民企业</option>
+            <option value="xco_cnpoem">第三国注册、实际管理机构在中国</option>
+            <option value="usco_cnpoem">美国注册、实际管理机构在中国</option>
+            <option value="usco">美国注册并在美国管理</option>
+            <option value="xco">第三国注册的外国公司（如德国、法国公司）</option>
+          </select></label>
+        <label class="row"><span>近三年美国有效联系总收入占比（%）</span>
+          <input type="number" id="eci" min="0" max="100" step="0.1" value="0"></label>
+        <p class="note">占比只对美国法下的外国公司有意义。达到25%时，股息按该比例归为美国来源。精确的三年窗口测算请用标签页三。</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>判定结果</h2>
+        <div id="r1verdict"></div>
+        <div class="duo">
+          <div class="juris" id="r1cn"></div>
+          <div class="juris" id="r1us"></div>
+        </div>
+        <h3>逐步理由</h3>
+        <ul class="steps" id="r1steps"></ul>
+        <p class="note">中国一栏依《企业所得税法实施条例》第七条第（四）、（五）项和《个人所得税法实施条例》第三条第（五）项。美国一栏依第861条第(a)(1)、(a)(2)款，第862条，第884条第(f)款，第871条第(h)、(i)款和第881条第(c)、(d)款。来源判定之后是否扣缴及协定税率，须另行核对。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>康达德国公司的基本数据</h2>
+        <div class="presets" id="p2"></div>
+        <label class="row"><span>德国公司息税前利润（万元）</span><input type="number" id="P" min="0" step="10" value="1000"></label>
+        <label class="row"><span>方案C每年支付给母公司的合规利息（万元）</span><input type="number" id="I" min="0" step="10" value="200"></label>
+        <input type="range" id="Irange" min="0" max="1000" step="1" value="200" aria-label="利息额滑块">
+        <label class="row"><span>东道国企业所得税综合税率（%）</span><input type="number" id="th" min="0" max="60" step="0.5" value="30"></label>
+        <label class="row"><span>股息预提税率（%）</span><span class="quick" data-for="wd"></span><input type="number" id="wd" min="0" max="40" step="0.5" value="5"></label>
+        <label class="row"><span>利息预提税率（%）</span><span class="quick" data-for="wi"></span><input type="number" id="wi" min="0" max="40" step="0.5" value="10"></label>
+        <label class="row"><span>中国母公司税率</span>
+          <select id="tc"><option value="25">25% 一般税率</option><option value="15">15% 高新技术企业</option></select></label>
+        <label class="check"><input type="checkbox" id="indirect" checked><span>满足间接抵免条件<small>母公司直接或间接持股20%以上，不超过五层</small></span></label>
+        <label class="check"><input type="checkbox" id="crossCred" checked><span>采用分国（地区）不分项交叉抵免<small>取消勾选可切换为教材表10-3“利息单独抵免”对照变体</small></span></label>
+        <label class="row"><span>东道国可扣除利息上限（占息税前利润%）</span><input type="number" id="cap" min="0" max="100" step="1" value="100"></label>
+        <p class="note">假定德国公司把扣除利息和税款后的利润全部分配，母公司以自有资金放贷、没有可归属于利息的融资成本，德国股息与利息在同一国别限额内抵免。利息上限取100表示不受限制，30可粗略模拟欧盟反避税指令按息税折旧摊销前利润30%的上限。</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>两个方案的结果</h2>
+        <div id="r2verdict"></div>
+        <div class="kpis" id="r2kpis"></div>
+        <div class="tablewrap"><table id="r2table"></table></div>
+        <h3>节税拆解</h3>
+        <ul class="steps" id="r2steps"></ul>
+      </div>
+      <div class="card">
+        <h2>集团税后现金流随利息额的变化</h2>
+        <div class="legend"><span><i style="background:var(--s1)"></i>方案C集团最终税后现金流</span><span><i style="background:var(--s2)"></i>两国合计税负</span></div>
+        <svg id="chart" viewBox="0 0 520 240" width="100%" role="img" aria-label="税后现金流与合计税负随利息额变化的折线图"></svg>
+        <p class="note" id="chartNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>外国公司的收入资料</h2>
+        <div class="presets" id="p3"></div>
+        <label class="row"><span>股息宣告年度</span><input type="number" id="decl" min="1990" max="2100" step="1" value="2026"></label>
+        <label class="row"><span>公司成立年度</span><input type="number" id="found" min="1900" max="2100" step="1" value="2000"></label>
+        <div class="tablewrap"><table id="yrTable"></table></div>
+        <p class="note">表中列出宣告年度前五年。只有宣告年度前连续三个纳税年度计入窗口，成立不满三年的按成立以来的期间计算。</p>
+      </div>
+      <div class="card">
+        <h2>股东与股息</h2>
+        <label class="row"><span>该股东分得的股息总额（美元）</span><input type="number" id="divAmt" min="0" step="100" value="20000"></label>
+        <label class="row"><span>适用的扣缴税率（%）</span><span class="quick" data-for="w3"></span><input type="number" id="w3" min="0" max="40" step="0.5" value="30"></label>
+        <label class="check"><input type="checkbox" id="histMode"><span>按2004年以前的历史规则计算二次股息税<small>现行法下这部分股息免征非居民预提税</small></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>比例规则测算</h2>
+        <div id="r3verdict"></div>
+        <div class="kpis" id="r3kpis"></div>
+        <ul class="steps" id="r3steps"></ul>
+        <p class="note">依据《美国国内收入法典》第861条第(a)(2)(B)款、第871条第(i)(2)(D)款和第881条第(d)款。股东若为持股10%以上的美国国内公司，美国来源部分可适用第245条的股息扣除，外国来源部分再看第245A条。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>教学模拟器，数据为示例，不构成纳税申报依据。各国税率、协定条款与扣缴口径以交易当年有效的法律文本为准。</footer>
+
+<script id="logic">
+/* 纯计算函数，按 ES3 语法编写，便于在无浏览器环境下单独复核 */
+function round2(x){ return Math.round(x*100)/100; }
+
+function judgeSource(o){
+  var r = {cn:{}, us:{}, steps:[], pie:null, conflict:'', usShare:0};
+  if (o.kind === 'int') {
+    /* 中国 */
+    if (o.cnTax === 'eit') {
+      if (o.bearer === 'cnpe') { r.cn = {s:'dom', t:'中国境内来源', b:'利息由中国境内机构、场所负担，按负担主体所在地确定'}; }
+      else if (o.bearer === 'usbr' && (o.debtor === 'cnco')) { r.cn = {s:'unk', t:'须结合列支情况判断', b:'负担利息的机构在境外，但成本最终并入中国居民企业，须查明由哪一机构税前列支'}; }
+      else if (o.bearer === 'usbr' && (o.debtor === 'cnind')) { r.cn = {s:'dom', t:'中国境内来源', b:'付息个人住所在中国境内'}; }
+      else if (o.debtor === 'cnco') { r.cn = {s:'dom', t:'中国境内来源', b:'负担、支付利息的企业在中国境内'}; }
+      else if (o.debtor === 'cnind') { r.cn = {s:'dom', t:'中国境内来源', b:'负担、支付利息的个人住所在中国境内'}; }
+      else { r.cn = {s:'for', t:'中国境外来源', b:'负担、支付利息的企业或个人在中国境外'}; }
+    } else {
+      if (o.debtor === 'cnco' || o.debtor === 'cnind') { r.cn = {s:'dom', t:'中国境内来源', b:'从中国境内企业或居民个人取得'}; }
+      else if (o.bearer === 'cnpe') { r.cn = {s:'unk', t:'须结合实际负担判断', b:'个人所得税条文未直接列明外国企业境内机构负担的利息'}; }
+      else { r.cn = {s:'for', t:'中国境外来源', b:'从中国境外企业或非居民个人取得'}; }
+    }
+    r.steps.push({c:'info', t:'中国 '+r.cn.b+'。付息账户在'+(o.acct==='cn'?'境内':'境外')+'，不影响来源结论。'});
+    /* 美国 */
+    if (o.debtor === 'usco' || o.debtor === 'usind') {
+      r.us = {s:'dom', t:'美国来源', b:'债务人为美国国内公司或美国居民，第861条第(a)(1)款'};
+      if (o.bearer === 'cnpe') r.steps.push({c:'info', t:'美国 债务人是美国国内公司，即使利息由其中国分支负担，仍为美国来源。'});
+    } else if ((o.debtor === 'xco' || o.debtor === 'cnco') && o.bearer === 'usbr') {
+      r.us = {s:'dom', t:'美国来源', b:'外国公司美国分支负担的利息视同美国国内公司支付，第884条第(f)款'};
+    } else {
+      r.us = {s:'for', t:'外国来源', b:'债务人不是美国人，第862条第(a)(1)款'};
+      if ((o.debtor === 'xind' || o.debtor === 'cnind') && o.bearer === 'usbr') {
+        r.steps.push({c:'info', t:'美国 非居民个人支付的利息即使用于美国营业也属外国来源，且分支利息规则仅适用于外国公司，这正是10.2.3节周先生购置美国工业仓储案的规则接口（同时面临美国联邦遗产税跨税种制衡）。'});
+      }
+    }
+    r.usShare = (r.us.s === 'dom') ? 1 : 0;
+    r.steps.push({c:'info', t:'美国 '+r.us.b+'。'});
+    /* 免税 */
+    if (r.us.s === 'dom') {
+      if (o.recvUS) { r.pie = {ok:false, t:'收款人是美国人，按美国国内规则纳税，不涉及非居民扣缴'}; }
+      else if (o.intType === 'deposit') { r.pie = {ok:true, t:'美国银行存款利息，与美国营业无有效联系的，免征非居民预提税，第871条第(i)(2)(A)款'}; }
+      else if (o.intType === 'regbond') {
+        if (o.recv10) r.pie = {ok:false, t:'收款人持有10%以上表决权，不属于证券组合利息'};
+        else if (o.contingent) r.pie = {ok:false, t:'或有利息不属于证券组合利息'};
+        else r.pie = {ok:true, t:'符合证券组合利息条件，免征非居民预提税，第871条第(h)款、第881条第(c)款'};
+      } else { r.pie = {ok:false, t:'普通借款通常不以注册形式发行，不适用证券组合利息免税'}; }
+      r.steps.push({c: r.pie.ok?'pass':'fail', t:'扣缴 '+r.pie.t+(r.pie.ok?'。这笔利息仍属美国来源。':'。按30%国内法税率或协定税率扣缴。')});
+    }
+  } else {
+    var e = o.eci; if (!(e >= 0)) e = 0; if (e > 100) e = 100;
+    var cnRes = (o.payer === 'cnco' || o.payer === 'xco_cnpoem' || o.payer === 'usco_cnpoem');
+    if (cnRes) {
+      r.cn = {s:'dom', t:'中国境内来源', b: o.payer==='cnco' ? '分配企业是中国居民企业' : '分配企业实际管理机构在中国，属中国居民企业'};
+      if (o.cnTax === 'iit' && o.payer !== 'cnco') r.steps.push({c:'info', t:'中国 个人所得税以境内企业为准，境外注册企业是否属境内企业须结合具体规定判断。'});
+    } else {
+      r.cn = {s:'for', t:'中国境外来源', b:'分配企业不是中国居民企业'};
+    }
+    r.steps.push({c:'info', t:'中国 '+r.cn.b+'，按分配企业所在地确定。'});
+    if (o.payer === 'usco' || o.payer === 'usco_cnpoem') {
+      r.us = {s:'dom', t:'美国来源', b:'分配公司是美国国内公司，第861条第(a)(2)(A)款'};
+      r.usShare = 1;
+      r.steps.push({c:'info', t:'美国 '+r.us.b+'。非居民股东按30%或协定税率扣缴。'});
+    } else if (e >= 25) {
+      r.usShare = e/100;
+      r.us = {s:'part', t:'美国来源 '+round2(e)+'%', b:'外国公司三年有效联系总收入占比达到25%，按比例归为美国来源，第861条第(a)(2)(B)款'};
+      r.steps.push({c:'info', t:'美国 '+r.us.b+'。'});
+      r.steps.push({c:'pass', t:'扣缴 按比例规则产生的美国来源股息，现行法下免征非居民预提税，第871条第(i)(2)(D)款、第881条第(d)款。'});
+    } else {
+      r.us = {s:'for', t:'外国来源', b:'外国公司三年有效联系总收入占比低于25%，股息全部为外国来源'};
+      r.steps.push({c:'info', t:'美国 '+r.us.b+'，不按比例切分。'});
+    }
+  }
+  if (r.cn.s === 'dom' && (r.us.s === 'dom' || r.us.s === 'part')) {
+    r.conflict = (r.us.s === 'part') ? 'partial' : 'full';
+  } else if (r.cn.s === 'unk') {
+    r.conflict = 'unknown';
+  } else { r.conflict = 'none'; }
+  return r;
+}
+
+function financePlan(p, I){
+  var P = p.P, th = p.th/100, wd = p.wd/100, wi = p.wi/100, tc = p.tc/100;
+  if (I < 0) I = 0; if (I > P) I = P;
+    var ded = (p.cap >= 100) ? I : Math.min(I, P*p.cap/100);
+  var taxable = Math.max(0, P - ded);
+  var hostTax = taxable*th;
+  var D = Math.max(0, P - I - hostTax);
+  var whtD = D*wd, whtI = I*wi;
+  var cash = D - whtD + I - whtI;
+  var indirectTax = (p.indirect && D > 0) ? hostTax : 0;
+  var income = D + indirectTax + I;
+  var limit = income*tc;
+  var avail = indirectTax + whtD + whtI;
+  var credit, topup, excess;
+  if (p.crossCred === false) {
+    var divInc = D + indirectTax, divLim = divInc*tc, divAvail = indirectTax + whtD;
+    var divCred = Math.min(divAvail, divLim), divTop = Math.max(0, divLim - divCred);
+    var intLim = I*tc, intCred = Math.min(whtI, intLim), intTop = Math.max(0, intLim - intCred);
+    credit = divCred + intCred;
+    topup = divTop + intTop;
+    excess = Math.max(0, divAvail - divCred) + Math.max(0, whtI - intCred);
+  } else {
+    credit = Math.min(avail, limit);
+    topup = Math.max(0, limit - credit);
+    excess = Math.max(0, avail - credit);
+  }
+  var finalCash = cash - topup;
+  var total = hostTax + whtD + whtI + topup;
+  return {I:I, ded:ded, nonded:I-ded, taxable:taxable, hostTax:hostTax, D:D, whtD:whtD, whtI:whtI, cash:cash,
+          income:income, limit:limit, avail:avail, credit:credit, topup:topup, excess:excess,
+          finalCash:finalCash, total:total, short:((P - I - hostTax) < 1e-9 && hostTax > 1e-9), state:(avail > limit + 1e-9) ? 'excess' : 'deficit'};
+}
+
+function financeBreakeven(p){
+  /* 方案C中可抵免境外税额首次不超过抵免限额时的利息额 */
+  var a0 = financePlan(p, 0);
+  if (a0.avail <= a0.limit + 1e-9) return {type:'none0'};
+  /* 先逐步扫描找到首次跨越的区间，再二分细化，利息扣除受限时曲线未必单调 */
+  var N = 2000, k, lo = -1, hi = -1;
+  for (k = 1; k <= N; k++) {
+    var x = financePlan(p, p.P*k/N);
+    if (x.short) break;
+    if (x.avail <= x.limit + 1e-9) { lo = p.P*(k-1)/N; hi = p.P*k/N; break; }
+  }
+  if (hi < 0) return {type:'never'};
+  for (k = 0; k < 60; k++) {
+    var mid = (lo+hi)/2, m = financePlan(p, mid);
+    if (m.avail > m.limit + 1e-9) lo = mid; else hi = mid;
+  }
+  return {type:'at', I:hi};
+}
+
+function calc25(p){
+  /* p.rows 为 [{y,eci,tot}]，p.decl 宣告年度，p.found 成立年度 */
+  var start = Math.max(p.decl - 3, p.found), end = p.decl - 1, i, se = 0, st = 0, win = [];
+  if (p.found >= p.decl) return {err:'成立当年即宣告，前一年度不存在，须按当年实际情况另行判断'};
+  for (i = 0; i < p.rows.length; i++) {
+    var row = p.rows[i];
+    var inW = (row.y >= start && row.y <= end);
+    win.push(inW);
+    if (inW) { se += row.eci; st += row.tot; }
+  }
+  if (st <= 0) return {err:'窗口内全球总收入为零，无法计算比例'};
+  var ratio = se/st;
+  var trig = ratio >= 0.25 - 1e-12;
+  var us = trig ? p.div*ratio : 0;
+  var hist = us*p.w/100;
+  return {start:start, end:end, win:win, se:se, st:st, ratio:ratio, trig:trig, us:us, fo:p.div-us,
+          histWHT:hist, curWHT:0, wht: p.hist ? hist : 0};
+}
+</script>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function fmt(x, d){
+    if (d === undefined) d = 2;
+    var s = (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+    if (d > 0) s = s.replace(/\.?0+$/, '');
+    var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+  function pct(x){ return fmt(x*100, 2) + '%'; }
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  /* 主题 */
+  $('themeBtn').addEventListener('click', function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    try { localStorage.setItem('ch10theme', root.getAttribute('data-theme')); } catch(e) {}
+  });
+  try { var th0 = localStorage.getItem('ch10theme'); if (th0) document.documentElement.setAttribute('data-theme', th0); } catch(e) {}
+
+  /* 标签页 */
+  var tabs = document.querySelectorAll('nav.tabs button');
+  Array.prototype.forEach.call(tabs, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function(s){ s.classList.toggle('active', s.id === b.getAttribute('data-tab')); });
+      if (b.getAttribute('data-tab') === 't2') render2();
+    });
+  });
+
+  /* 快捷税率按钮 */
+  var quickSets = {wd:[0,5,10,30], wi:[0,5,10,30], w3:[0,5,10,15,30]};
+  Array.prototype.forEach.call(document.querySelectorAll('.quick'), function(q){
+    var id = q.getAttribute('data-for');
+    quickSets[id].forEach(function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = v + '%';
+      b.addEventListener('click', function(){ $(id).value = v; $(id).dispatchEvent(new Event('input', {bubbles:true})); });
+      q.appendChild(b);
+    });
+  });
+
+  /* ---------- 标签页一 ---------- */
+  var P1 = [
+    {n:'康达借新加坡银行贷款', v:{kind:'int', cnTax:'eit', debtor:'cnco', bearer:'hq', acct:'ab', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'德国子公司向康达付息', v:{kind:'int', cnTax:'eit', debtor:'xco', bearer:'hq', acct:'ab', intType:'loan', recvUS:false, recv10:true, contingent:false}},
+    {n:'美国公司中国分公司负担利息', v:{kind:'int', cnTax:'eit', debtor:'usco', bearer:'cnpe', acct:'cn', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'外国公司美国分支付息', v:{kind:'int', cnTax:'eit', debtor:'xco', bearer:'usbr', acct:'ab', intType:'loan', recvUS:false, recv10:false, contingent:false}},
+    {n:'周先生向境外资管公司付息（10.2.3）', v:{kind:'int', cnTax:'eit', debtor:'xind', bearer:'usbr', acct:'ab', intType:'loan', recvUS:false, recv10:true, contingent:false}},
+    {n:'非居民持有美国公司注册债券', v:{kind:'int', cnTax:'iit', debtor:'usco', bearer:'hq', acct:'ab', intType:'regbond', recvUS:false, recv10:false, contingent:false}},
+    {n:'中国居民个人境外银行利息', v:{kind:'int', cnTax:'iit', debtor:'xco', bearer:'hq', acct:'ab', intType:'deposit', recvUS:false, recv10:false, contingent:false}},
+    {n:'康达德国公司分红', v:{kind:'div', cnTax:'eit', payer:'xco', eci:0}},
+    {n:'贝尔集团股息', v:{kind:'div', cnTax:'iit', payer:'xco', eci:30}},
+    {n:'美国注册、管理在中国的公司分红', v:{kind:'div', cnTax:'eit', payer:'usco_cnpoem', eci:0}}
+  ];
+  var ids1 = ['kind','cnTax','debtor','bearer','acct','intType','payer','eci'];
+  var chk1 = ['recvUS','recv10','contingent'];
+  function apply1(v){
+    ids1.forEach(function(k){ if (v[k] !== undefined) $(k).value = v[k]; });
+    chk1.forEach(function(k){ if (v[k] !== undefined) $(k).checked = v[k]; });
+    render1();
+  }
+  P1.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply1(p.v); markPreset('p1', i); });
+    $('p1').appendChild(b);
+  });
+  function markPreset(box, i){
+    Array.prototype.forEach.call($(box).children, function(c, j){ c.classList.toggle('on', j === i); });
+  }
+  function read1(){
+    return {kind:$('kind').value, cnTax:$('cnTax').value, debtor:$('debtor').value, bearer:$('bearer').value,
+            acct:$('acct').value, intType:$('intType').value, recvUS:$('recvUS').checked, recv10:$('recv10').checked,
+            contingent:$('contingent').checked, payer:$('payer').value, eci:num('eci')};
+  }
+  function render1(){
+    var o = read1();
+    $('intFacts').classList.toggle('hidden', o.kind !== 'int');
+    $('divFacts').classList.toggle('hidden', o.kind !== 'div');
+    var r = judgeSource(o);
+    var cls = {dom:'dom', for:'for', part:'part', unk:'unk'};
+    $('r1cn').className = 'juris ' + cls[r.cn.s];
+    $('r1cn').innerHTML = '<div class="t">中国（'+(o.cnTax==='eit'?'企业所得税':'个人所得税')+'）</div><div class="r">'+esc(r.cn.t)+'</div><div class="b">'+esc(r.cn.b)+'</div>';
+    $('r1us').className = 'juris ' + cls[r.us.s];
+    var extra = '';
+    if (r.pie) extra = '<div class="b">'+(r.pie.ok ? '免征非居民预提税，来源不变' : '不适用非居民免税')+'</div>';
+    $('r1us').innerHTML = '<div class="t">美国（联邦所得税）</div><div class="r">'+esc(r.us.t)+'</div><div class="b">'+esc(r.us.b)+'</div>'+extra;
+    var v;
+    if (r.conflict === 'full') v = '<div class="verdict v-bad">来源冲突　中美两国都认定为本国来源<small>收款人的居民国在计算抵免时，可能只承认其中一国的来源结论，须查协定的消除双重征税条款。</small></div>';
+    else if (r.conflict === 'partial') v = '<div class="verdict v-warn">部分来源冲突　美国按比例主张 '+fmt(r.usShare*100)+'% 为美国来源<small>中国按分配企业所在地认定全部为中国来源。</small></div>';
+    else if (r.conflict === 'unknown') v = '<div class="verdict v-warn">中国来源结论须结合具体事实判断<small>先查明哪一机构实际负担并税前列支这笔利息。</small></div>';
+    else v = '<div class="verdict v-ok">未发生中美来源冲突<small>两国中至多一国认定为本国来源。</small></div>';
+    $('r1verdict').innerHTML = v;
+    $('r1steps').innerHTML = r.steps.map(function(s){ return '<li class="'+s.c+'">'+esc(s.t)+'</li>'; }).join('');
+  }
+  ids1.concat(chk1).forEach(function(k){ $(k).addEventListener('input', function(){ markPreset('p1', -1); render1(); }); $(k).addEventListener('change', function(){ markPreset('p1', -1); render1(); }); });
+
+  /* ---------- 标签页二 ---------- */
+  var D2 = {P:1000, I:200, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100};
+  var P2 = [
+    {n:'教材表10-3 方案C（交叉抵免）', v:D2},
+    {n:'教材表10-3 对照变体（单独抵免）', v:{P:1000, I:200, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:false, cap:100}},
+    {n:'对照变体 + 高新15%', v:{P:1000, I:200, th:30, wd:5, wi:10, tc:'15', indirect:true, crossCred:false, cap:100}},
+    {n:'临界利息 361.70万元', v:{P:1000, I:361.7, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100}},
+    {n:'自测第三题（EBIT 1,200万，利息300万）', v:{P:1200, I:300, th:30, wd:5, wi:10, tc:'25', indirect:true, crossCred:true, cap:100}},
+    {n:'周先生路径二对照（美21%税率，无协定30%预提税）', v:{P:300, I:210, th:21, wd:30, wi:30, tc:'17', indirect:false, crossCred:false, cap:100}}
+  ];
+  function apply2(v){
+    $('P').value = v.P; $('I').value = v.I; $('th').value = v.th; $('wd').value = v.wd; $('wi').value = v.wi;
+    $('tc').value = v.tc; $('indirect').checked = v.indirect; $('crossCred').checked = (v.crossCred !== false); $('cap').value = v.cap;
+    render2();
+  }
+  P2.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply2(p.v); markPreset('p2', i); });
+    $('p2').appendChild(b);
+  });
+  function read2(){
+    var p = {P:Math.max(0, num('P')), th:num('th'), wd:num('wd'), wi:num('wi'), tc:parseFloat($('tc').value), indirect:$('indirect').checked, cap:num('cap')};
+    p.I = Math.min(Math.max(0, num('I')), p.P);
+    return p;
+  }
+  function render2(){
+    var p = read2();
+    $('Irange').max = Math.max(1, Math.round(p.P));
+    $('Irange').value = Math.round(p.I);
+    var A = financePlan(p, 0), B = financePlan(p, p.I), be = financeBreakeven(p);
+    var diff = B.finalCash - A.finalCash;
+    var vcls = diff > 0.005 ? 'v-ok' : (diff < -0.005 ? 'v-bad' : 'v-info');
+    var vt = diff > 0.005 ? '方案C多留下 '+fmt(diff)+' 万元' : (diff < -0.005 ? '方案C少留下 '+fmt(-diff)+' 万元' : '两个方案的集团税后现金流相同');
+    var st = function(x){ return x.state === 'excess' ? '超限抵免状态，集团税负由东道国决定' : '限额内抵免状态，集团税负由中国税率决定'; };
+    $('r2verdict').innerHTML = '<div class="verdict '+vcls+'">'+vt+'<small>方案A '+st(A)+'。方案C '+st(B)+'。</small></div>';
+    $('r2kpis').innerHTML =
+      kpi('方案A税后现金流', fmt(A.finalCash)) + kpi('方案C税后现金流', fmt(B.finalCash)) +
+      kpi('东道国债务税盾', fmt(A.hostTax - B.hostTax)) + kpi('抵免状态分界利息', be.type==='at' ? '约 '+fmt(be.I) : '无');
+    var rows = [
+      ['德国公司息税前利润', p.P, p.P],
+      ['支付给母公司的利息', A.I, B.I],
+      ['其中不得扣除的利息', A.nonded, B.nonded],
+      ['东道国应纳税所得额', A.taxable, B.taxable],
+      ['东道国企业所得税', A.hostTax, B.hostTax],
+      ['分配给母公司的股息', A.D, B.D],
+      ['股息预提税', A.whtD, B.whtD],
+      ['利息预提税', A.whtI, B.whtI],
+      ['母公司实收现金', A.cash, B.cash, 'em'],
+      ['中国境外应纳税所得额', A.income, B.income],
+      ['中国抵免限额', A.limit, B.limit],
+      ['可抵免的境外税额', A.avail, B.avail],
+      ['中国补税', A.topup, B.topup],
+      ['结转以后年度的超限税额', A.excess, B.excess],
+      ['集团最终税后现金流', A.finalCash, B.finalCash, 'em'],
+      ['两国合计税负', A.total, B.total, 'em']
+    ];
+    $('r2table').innerHTML = '<thead><tr><th>计算项目（万元）</th><th class="num">方案A全股权分红</th><th class="num">方案C股债结合</th></tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr class="'+(r[3]||'')+'"><td>'+r[0]+'</td><td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+'</td></tr>'; }).join('') + '</tbody>';
+    var s = [];
+    s.push({c:'info', t:'东道国企业所得税减少 '+fmt(A.hostTax - B.hostTax)+' 万元，这是债务税盾。'});
+    s.push({c:'info', t:'股息预提税减少 '+fmt(A.whtD - B.whtD)+' 万元，利息预提税增加 '+fmt(B.whtI - A.whtI)+' 万元。'});
+    s.push({c:'info', t:'中国补税由 '+fmt(A.topup)+' 万元变为 '+fmt(B.topup)+' 万元。'});
+    s.push({c: diff >= 0 ? 'pass' : 'fail', t:'合计 '+fmt(A.hostTax - B.hostTax)+' + '+fmt(A.whtD - B.whtD)+' − '+fmt(B.whtI - A.whtI)+' − '+fmt(B.topup - A.topup)+' = '+fmt(diff)+' 万元。'});
+    if (be.type === 'at') s.push({c:'info', t:'利息超过约 '+fmt(be.I)+' 万元后，可抵免税额低于中国限额，继续增加借款只是把税款从东道国转到中国。'});
+    else if (be.type === 'none0') s.push({c:'info', t:'全部出资时母公司已处于限额内抵免状态，借款形成的东道国节税会被中国补税抵消。'});
+    else s.push({c:'info', t:'在德国公司付得起的利息范围内，可抵免税额始终超过中国限额，母公司一直处于超限抵免状态。'});
+    if (B.short) s.push({c:'fail', t:'方案C的利息加东道国税款超过息税前利润，德国公司现金不足以支付，结果仅供观察。'});
+    if (p.cap < 100) s.push({c:'fail', t:'东道国利息扣除上限为息税前利润的 '+fmt(p.cap)+'%，超出部分不能扣除，仍要承担利息预提税。'});
+    $('r2steps').innerHTML = s.map(function(x){ return '<li class="'+x.c+'">'+esc(x.t)+'</li>'; }).join('');
+    drawChart(p, be);
+  }
+  function kpi(t, v){ return '<div class="kpi"><div class="t">'+t+'</div><div class="v">'+v+'</div></div>'; }
+  function drawChart(p, be){
+    var W = 520, H = 240, L = 52, R = 12, T = 12, Bm = 34, n = 60, i, pts1 = [], pts2 = [], maxY = 0, minY = Infinity, data = [];
+    for (i = 0; i <= n; i++) {
+      var I = p.P*i/n, x = financePlan(p, I);
+      data.push([I, x.finalCash, x.total]);
+      maxY = Math.max(maxY, x.finalCash, x.total); minY = Math.min(minY, x.finalCash, x.total);
+    }
+    minY = Math.min(0, minY); if (maxY <= minY) maxY = minY + 1;
+    var sx = function(I){ return L + (W-L-R)*(p.P>0 ? I/p.P : 0); };
+    var sy = function(y){ return T + (H-T-Bm)*(1-(y-minY)/(maxY-minY)); };
+    data.forEach(function(d){ pts1.push(sx(d[0]).toFixed(1)+','+sy(d[1]).toFixed(1)); pts2.push(sx(d[0]).toFixed(1)+','+sy(d[2]).toFixed(1)); });
+    var g = '';
+    for (i = 0; i <= 4; i++) {
+      var yv = minY + (maxY-minY)*i/4, yy = sy(yv);
+      g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width="1"/>';
+      g += '<text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(yv,0)+'</text>';
+    }
+    for (i = 0; i <= 4; i++) {
+      var xv = p.P*i/4, xx = sx(xv);
+      g += '<text x="'+xx+'" y="'+(H-Bm+16)+'" text-anchor="'+(i===4?'end':'middle')+'">'+fmt(xv,0)+'</text>';
+    }
+    g += '<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">方案C年利息（万元）</text>';
+    if (be.type === 'at') {
+      var bx = sx(be.I);
+      g += '<line x1="'+bx+'" x2="'+bx+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="var(--warn)" stroke-dasharray="4 3"/>';
+      g += '<text x="'+(bx+4)+'" y="'+(T+12)+'">分界 '+fmt(be.I)+'</text>';
+    }
+    var cx = sx(p.I), cur = financePlan(p, p.I);
+    g += '<polyline fill="none" stroke="var(--s2)" stroke-width="2" points="'+pts2.join(' ')+'"/>';
+    g += '<polyline fill="none" stroke="var(--s1)" stroke-width="2.5" points="'+pts1.join(' ')+'"/>';
+    g += '<circle cx="'+cx+'" cy="'+sy(cur.finalCash)+'" r="4.5" fill="var(--s1)"/>';
+    g += '<circle cx="'+cx+'" cy="'+sy(cur.total)+'" r="4" fill="var(--s2)"/>';
+    $('chart').innerHTML = g;
+    $('chartNote').textContent = '当前利息 '+fmt(p.I)+' 万元，集团税后现金流 '+fmt(cur.finalCash)+' 万元，两国合计税负 '+fmt(cur.total)+' 万元。曲线由升转平的位置就是抵免状态的分界点。';
+  }
+  ['P','I','th','wd','wi','tc','indirect','crossCred','cap'].forEach(function(k){
+    $(k).addEventListener('input', function(){ markPreset('p2', -1); render2(); });
+    $(k).addEventListener('change', function(){ markPreset('p2', -1); render2(); });
+  });
+  $('Irange').addEventListener('input', function(){ $('I').value = this.value; markPreset('p2', -1); render2(); });
+
+  /* ---------- 标签页三 ---------- */
+  var D3 = {decl:2026, found:2000, vals:[[200,700],[400,1000],[300,1000],[100,700],[500,1300]], div:20000, w:30, hist:false};
+  var P3 = [
+    {n:'教材表10-2 贝尔集团（30%）', v:D3},
+    {n:'自测第二题 原设定（24%未触发）', v:{decl:2026, found:2000, vals:[[0,0],[300,900],[150,800],[200,700],[250,1000]], div:40000, w:30, hist:false}},
+    {n:'自测第二题 提高后（26%触发）', v:{decl:2026, found:2000, vals:[[0,0],[300,900],[150,800],[200,700],[300,1000]], div:40000, w:30, hist:false}},
+    {n:'成立不满三年', v:{decl:2026, found:2024, vals:[[0,0],[0,0],[0,0],[100,400],[300,800]], div:10000, w:30, hist:false}},
+    {n:'2004年前历史二次预提税对照', v:{decl:2026, found:2000, vals:[[200,700],[400,1000],[300,1000],[100,700],[500,1300]], div:20000, w:30, hist:true}}
+  ];
+  function buildYears(vals){
+    var decl = Math.round(num('decl')), h = '<thead><tr><th>年度</th><th class="num">美国有效联系总收入</th><th class="num">全球总收入</th><th>窗口</th></tr></thead><tbody>';
+    for (var i = 0; i < 5; i++) {
+      var y = decl - 5 + i, v = vals ? vals[i] : [0,0];
+      h += '<tr id="yr'+i+'"><td>'+y+'</td><td class="num"><input type="number" min="0" step="10" id="e'+i+'" value="'+v[0]+'" aria-label="'+y+'年美国有效联系总收入"></td><td class="num"><input type="number" min="0" step="10" id="g'+i+'" value="'+v[1]+'" aria-label="'+y+'年全球总收入"></td><td id="win'+i+'"></td></tr>';
+    }
+    $('yrTable').innerHTML = h + '</tbody>';
+    for (var j = 0; j < 5; j++) {
+      ['e','g'].forEach(function(pfx){ $(pfx+j).addEventListener('input', function(){ markPreset('p3', -1); render3(); }); });
+    }
+  }
+  function currentVals(){ var a = []; for (var i = 0; i < 5; i++) a.push([num('e'+i), num('g'+i)]); return a; }
+  function apply3(v){
+    $('decl').value = v.decl; $('found').value = v.found; $('divAmt').value = v.div; $('w3').value = v.w; $('histMode').checked = v.hist;
+    buildYears(v.vals); render3();
+  }
+  P3.forEach(function(p, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = p.n;
+    b.addEventListener('click', function(){ apply3(p.v); markPreset('p3', i); });
+    $('p3').appendChild(b);
+  });
+  function render3(){
+    var decl = Math.round(num('decl')), rows = [];
+    for (var i = 0; i < 5; i++) { rows.push({y:decl-5+i, eci:num('e'+i), tot:num('g'+i)}); $('yr'+i).firstChild.textContent = decl-5+i; }
+    var r = calc25({decl:decl, found:Math.round(num('found')), rows:rows, div:num('divAmt'), w:num('w3'), hist:$('histMode').checked});
+    if (r.err) {
+      $('r3verdict').innerHTML = '<div class="verdict v-warn">'+esc(r.err)+'</div>';
+      $('r3kpis').innerHTML = ''; $('r3steps').innerHTML = '';
+      for (var k = 0; k < 5; k++) $('win'+k).textContent = '';
+      return;
+    }
+    var bad = false;
+    for (var j = 0; j < 5; j++) {
+      $('win'+j).textContent = r.win[j] ? '计入' : '不计入';
+      $('yr'+j).className = r.win[j] ? '' : 'off';
+      if (r.win[j] && rows[j].eci > rows[j].tot) bad = true;
+    }
+    $('r3verdict').innerHTML = r.trig
+      ? '<div class="verdict v-warn">触发25%比例规则　三年占比 '+pct(r.ratio)+'<small>股息中 '+pct(r.ratio)+' 归为美国来源。</small></div>'
+      : '<div class="verdict v-ok">未触发25%比例规则　三年占比 '+pct(r.ratio)+'<small>股息全部为外国来源，不按比例切分。</small></div>';
+    $('r3kpis').innerHTML = kpi('美国来源股息', fmt(r.us)+' 美元') + kpi('外国来源股息', fmt(r.fo)+' 美元') +
+      kpi('现行法扣缴税额', '0 美元') + kpi('历史规则扣缴税额', fmt(r.histWHT)+' 美元');
+    var s = [];
+    s.push({c:'info', t:'第一步 框定窗口。宣告年度为 '+decl+' 年，计入 '+r.start+' 年至 '+r.end+' 年'+(r.start > decl-3 ? '，公司成立不满三年，按成立以来的期间计算' : '')+'。'});
+    s.push({c:'info', t:'第二步 汇总。美国有效联系总收入 '+fmt(r.se)+'，全球总收入 '+fmt(r.st)+'。'});
+    s.push({c: r.trig ? 'fail' : 'pass', t:'第三步 比例为 '+fmt(r.se)+' ÷ '+fmt(r.st)+' = '+pct(r.ratio)+'，'+(r.trig ? '达到' : '低于')+'25%门槛。'});
+    if (r.trig) s.push({c:'info', t:'美国来源部分 '+fmt(num('divAmt'))+' × '+pct(r.ratio)+' = '+fmt(r.us)+' 美元。'});
+    if ($('histMode').checked) s.push({c:'fail', t:'历史规则下 '+fmt(r.us)+' × '+fmt(num('w3'))+'% = '+fmt(r.histWHT)+' 美元二次股息税。2004年立法后已不再征收。'});
+    else s.push({c:'pass', t:'现行法下，按比例规则产生的美国来源股息免征非居民预提税，扣缴税额为0。勾选左侧选项可查看历史规则下的金额。'});
+    if (bad) s.push({c:'fail', t:'提示 有年度的美国有效联系总收入大于全球总收入，请检查输入。'});
+    $('r3steps').innerHTML = s.map(function(x){ return '<li class="'+x.c+'">'+esc(x.t)+'</li>'; }).join('');
+  }
+  $('decl').addEventListener('input', function(){ markPreset('p3', -1); render3(); });
+  ['found','divAmt','w3','histMode'].forEach(function(k){
+    $(k).addEventListener('input', function(){ markPreset('p3', -1); render3(); });
+    $(k).addEventListener('change', function(){ markPreset('p3', -1); render3(); });
+  });
+
+  /* ---------- 全局复位 ---------- */
+  function resetAll(){
+    apply1(P1[0].v); markPreset('p1', 0);
+    apply2(D2); markPreset('p2', 0);
+    apply3(D3); markPreset('p3', 0);
+  }
+  $('resetAll').addEventListener('click', resetAll);
+  resetAll();
+})();
+</script>
+</body>
+</html>

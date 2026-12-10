@@ -1,292 +1,633 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Follow cross-border payments and tax charts to calculate withholding, residence-country credits, top-up tax and net income for interest and dividends."
-    />
-    <title>Interest and Dividend Withholding Tax | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-7.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-transactions.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <script src="../assets/js/pixel.js" defer></script>
-    <script defer src="../assets/js/pixel-transactions.js"></script>
-    <script src="../assets/js/catalog.js" defer></script>
-    <script src="../assets/js/catalog-view.js" defer></script>
-    <script src="chapter-7.js" defer></script>
-    <script src="../assets/js/learning.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-7" data-tool-id="withholding">
-    <header class="site-header">
-      <a class="brand" href="index.html"
-        >International Taxation <span>WebSource</span></a
-      >
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a><a href="index.html#chapters">Simulator catalog</a
-        ><a
-          class="language-switch"
-          href="../cn/chapter-7.html"
-          lang="zh-CN"
-          hreflang="zh-CN"
-          aria-label="Switch to Chinese"
-          >中文</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">Integrated application / Textbook Chapter 7</p>
-          <h1 id="page-title">Interest and Dividend Withholding Tax</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 · Business entities and investment structures</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1160px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1160px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.row output{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:170px;max-width:50vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.slider{padding:6px 0;border-bottom:1px dashed var(--line)}
+.slider .lab{display:flex;justify-content:space-between;gap:8px}
+.slider output{font-variant-numeric:tabular-nums;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg button{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600;border:1px solid transparent}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.npv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:560px){.npv{grid-template-columns:minmax(0,1fr)}}
+.npv div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.npv b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.npv span{font-size:13px;color:var(--muted)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}
+thead th{background:var(--chip);font-weight:600}
+tr.sum td{font-weight:700;background:var(--accent-soft)}
+tr.sep td{border-top:2px solid var(--line)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+ul.list{margin:6px 0 0;padding-left:20px}
+ul.list li{margin:4px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:var(--chip);margin-left:4px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.path span{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px}
+.path i{font-style:normal;color:var(--muted)}
+.kv{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:6px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.reco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:640px){.reco{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reco div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:var(--bg);font-size:14px}
+.reco div.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.reco div.alt{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.reco small{display:block;font-weight:400;font-size:12px}
+.mtx td,.mtx th{text-align:left;white-space:normal;vertical-align:top}
+.mtx td:first-child{white-space:nowrap;font-weight:600;min-width:90px}
+footer{max-width:1160px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12.5px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-7.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 7 · Business entities and cross-border investment structures</h1>
+  <p>Kangda is building a factory in Germany. Compare branch and subsidiary cash flows, U.S. entity classifications and outbound investment requirements. Amounts are in CNY 10,000.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">Five-year cash flow for a branch or subsidiary</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">U.S. entity classification elections</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">Entity choice and compliance</button>
+</nav>
+
+<main>
+<!-- ===================== 标签页一 ===================== -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Parameter settings</h2>
+        <div class="presets">
+          <button class="btn" type="button" data-preset="base">Table 7-2: Germany 30%</button>
+          <button class="btn" type="button" data-preset="low">15% low tax rate, with a portion retained and then distributed again</button>
+          <button class="btn" type="button" data-preset="us">American-style loss rules</button>
         </div>
-        <div class="hero-scene">
-          <div
-            class="pixel-scene"
-            data-pixel-scene="withholding"
-            data-label-person="Recipient"
-            data-label-company="Payer"
-            data-label-place-a="Source country"
-            data-label-place-b="Residence country"
-            data-label-left="Gross payment"
-            data-label-right="Withholding and top-up"
-            data-label-amount="¥100,000"
-            role="img"
-            aria-label="A source-country payer sends income to a residence-country recipient, with source withholding and residence-country top-up tax"
-          ></div>
+        <h3>Home country loss rules</h3>
+        <div class="seg" id="regimeSeg">
+          <button type="button" data-v="CN" aria-pressed="true">Chinese Rules (Article 17)</button>
+          <button type="button" data-v="US" aria-pressed="false">US rules (carry-forward for the current period)</button>
         </div>
-      </section>
-
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="scenario"
-      >
-        Adjust calculation inputs <span aria-hidden="true">＋</span>
-      </button>
-
-      <div class="workspace chapter-7-workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <p class="eyebrow">Calculation inputs</p>
-          <h2>Set the payment and rates</h2>
-          <fieldset class="income-type">
-            <legend>Income type</legend>
-            <div class="mode-grid">
-              <label class="mode-card" for="interest"
-                ><input
-                  id="interest"
-                  type="radio"
-                  name="incomeType"
-                  value="interest"
-                  checked
-                /><span>Interest</span></label
-              >
-              <label class="mode-card" for="dividend"
-                ><input
-                  id="dividend"
-                  type="radio"
-                  name="incomeType"
-                  value="dividend"
-                /><span>Dividend</span></label
-              >
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="gross">Gross income</label>
-            <input
-              id="gross"
-              type="number"
-              min="0"
-              step="0.01"
-              value="100000"
-              aria-describedby="gross-help form-error"
-              required
-            />
-            <small id="gross-help">Total interest or dividends before source withholding</small>
-          </div>
-          <div class="field">
-            <label for="domestic">Source domestic rate (%)</label>
-            <input
-              id="domestic"
-              type="number"
-              min="0"
-              max="100"
-              step="0.1"
-              value="20"
-              aria-describedby="domestic-help form-error"
-              required
-            />
-            <small id="domestic-help">Withholding rate before any treaty relief</small>
-          </div>
-          <div class="field">
-            <label for="treaty">Treaty rate cap (%)</label>
-            <input
-              id="treaty"
-              type="number"
-              min="0"
-              max="100"
-              step="0.1"
-              value="10"
-              aria-describedby="treaty-help form-error"
-              required
-            />
-            <small id="treaty-help">Used only when treaty conditions are met</small>
-          </div>
-          <div class="field">
-            <label for="residence">Residence-country rate (%)</label>
-            <input
-              id="residence"
-              type="number"
-              min="0"
-              max="100"
-              step="0.1"
-              value="25"
-              aria-describedby="residence-help form-error"
-              required
-            />
-            <small id="residence-help">Applied to this income before the foreign tax credit</small>
-          </div>
-          <div class="field">
-            <label for="qualify">Treaty eligibility</label>
-            <select id="qualify" aria-describedby="qualify-help">
-              <option value="yes" selected>Yes</option>
-              <option value="no">No or relief not yet obtained</option>
-            </select>
-            <small id="qualify-help">If not, the source domestic rate applies</small>
-          </div>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row">
-            <button class="button" type="reset">Restore defaults ↺</button>
-          </div>
-          <p class="sim-note">
-            This simplified model assumes source tax is creditable in the residence country and excludes expenses, indirect credits and other income.
-          </p>
-        </form>
-
-        <div class="results-column">
-          <section class="panel summary-panel" aria-labelledby="summary-heading">
-            <header class="section-heading">
-              <h2 id="summary-heading">Results</h2>
-              <p id="treaty-status" class="sim-status">Treaty cap reduces withholding</p>
-            </header>
-            <div class="sim-metrics" aria-live="polite" aria-atomic="true">
-              <div class="sim-metric">
-                <span>Actual source withholding</span><strong id="sourceTax">¥10,000</strong>
-              </div>
-              <div class="sim-metric">
-                <span>Residence tax before credit</span><strong id="residenceTax">¥25,000</strong>
-              </div>
-              <div class="sim-metric">
-                <span>Actual credit</span><strong id="credit">¥10,000</strong>
-              </div>
-              <div class="sim-metric">
-                <span>Residence top-up tax</span><strong id="topup">¥15,000</strong>
-              </div>
-              <div class="sim-metric after-tax-metric">
-                <span>Final after-tax income</span><strong id="afterTax">¥75,000</strong>
-              </div>
-            </div>
-            <div class="rate-strip" aria-label="Applicable rates">
-              <div><span>Domestic rate</span><strong id="domesticRate">20%</strong></div>
-              <div><span>Treaty cap</span><strong id="treatyRate">10%</strong></div>
-              <div><span>Effective withholding rate</span><strong id="effectiveRate">10%</strong></div>
-            </div>
-            <p id="summary-note" class="sim-note">
-              Treaty conditions are met, so the lower of the 20% domestic rate and the 10% treaty cap applies.
-            </p>
-          </section>
-
-          <section class="panel flow-panel" aria-labelledby="flow-heading">
-            <header class="section-heading">
-              <h2 id="flow-heading">From payment to top-up</h2>
-            </header>
-            <ol class="sim-flow chapter-7-flow">
-              <li class="sim-flow-step payment-step">
-                <span>01 · Payment</span><strong id="flowGross">¥100,000</strong
-                ><small id="flowGrossNote">Source country pays gross interest</small>
-              </li>
-              <li class="sim-flow-step withholding-step">
-                <span>02 · Source withholding</span><strong id="flowSourceTax">¥10,000</strong
-                ><small id="flowRate">Effective withholding rate: 10%</small>
-              </li>
-              <li class="sim-flow-step receipt-step">
-                <span>03 · Receipt</span><strong id="flowReceipt">¥90,000</strong
-                ><small>Gross income less source tax</small>
-              </li>
-              <li class="sim-flow-step topup-step">
-                <span>04 · Residence top-up</span><strong id="flowTopup">¥15,000</strong
-                ><small id="flowCredit">Tax before credit: ¥25,000; credit used: ¥10,000</small>
-              </li>
-            </ol>
-            <p id="formula" class="sim-formula">
-              Withholding = ¥100,000 × 10% = ¥10,000; top-up = ¥25,000 − ¥10,000 = ¥15,000
-            </p>
-          </section>
-
-          <section class="panel tax-bars" aria-labelledby="bars-heading">
-            <header class="section-heading">
-              <h2 id="bars-heading">Tax and income composition</h2>
-              <p>Segment widths show each share</p>
-            </header>
-            <div class="sim-bars">
-              <div class="sim-bar-row">
-                <div class="sim-bar-label">Use of gross income<small>Source tax + top-up + after-tax income</small></div>
-                <div
-                  class="sim-track gross-track"
-                  id="grossBar"
-                  role="img"
-                  aria-label="Gross income: source tax ¥10,000, residence top-up ¥15,000, after-tax income ¥75,000"
-                >
-                  <span id="grossSourceBar" class="segment-source" style="width: 10%" aria-hidden="true"></span
-                  ><span id="grossTopupBar" class="segment-topup" style="width: 15%" aria-hidden="true"></span
-                  ><span id="grossAfterBar" class="segment-after" style="width: 75%" aria-hidden="true"></span>
-                </div>
-                <strong id="grossBarTotal">¥100,000</strong>
-              </div>
-              <div class="sim-bar-row">
-                <div class="sim-bar-label">Residence tax composition<small>Actual credit + residence top-up</small></div>
-                <div
-                  class="sim-track residence-track"
-                  id="residenceBar"
-                  role="img"
-                  aria-label="Residence tax before credit: actual credit ¥10,000 and residence top-up ¥15,000"
-                >
-                  <span id="residenceCreditBar" class="segment-credit" style="width: 40%" aria-hidden="true"></span
-                  ><span id="residenceTopupBar" class="segment-topup" style="width: 60%" aria-hidden="true"></span>
-                </div>
-                <strong id="residenceBarTotal">¥25,000</strong>
-              </div>
-            </div>
-            <div class="sim-key" aria-label="Legend">
-              <span><i style="--c: var(--tool-rust)"></i>Source tax</span>
-              <span><i style="--c: var(--tool-blue)"></i>Residence top-up</span>
-              <span><i style="--c: var(--tool-green)"></i>After-tax income</span>
-              <span><i style="--c: #c7b9a7"></i>Actual credit</span>
-            </div>
-          </section>
-
-          <section class="panel check-panel" aria-labelledby="checkTitle">
-            <p class="eyebrow">Quick checks</p>
-            <h2 id="checkTitle">Interest: debt, source and beneficial ownership</h2>
-            <p id="checkText">
-              Confirm genuine debt, interest character and who bears the cost; also check beneficial ownership and source-country exemptions.
-            </p>
-            <p class="sim-note">
-              This page is for teaching calculations. Actual cases also require a review of income character, domestic law, the relevant treaty articles and filing evidence.
-            </p>
-          </section>
-        </div>
+        <div class="slider"><div class="lab"><span>Corporate tax rate in the home country</span><output id="o_home"></output></div><input type="range" id="home" min="10" max="35" step="1"></div>
+        <div class="slider"><div class="lab"><span>Loss amount in the first year</span><output id="o_l1"></output></div><input type="range" id="l1" min="0" max="80" step="1"></div>
+        <div class="slider"><div class="lab"><span>Loss amount in the second year</span><output id="o_l2"></output></div><input type="range" id="l2" min="0" max="80" step="1"></div>
+        <div class="slider"><div class="lab"><span>Profits before taxes in years 3 to 5</span><output id="o_p"></output></div><input type="range" id="p" min="0" max="200" step="5"></div>
+        <div class="slider"><div class="lab"><span>Host Country Effective Tax Rate</span><output id="o_host"></output></div><input type="range" id="host" min="0" max="40" step="1"></div>
+        <div class="slider"><div class="lab"><span>Dividend withholding tax rate</span><output id="o_wht"></output></div><input type="range" id="wht" min="0" max="15" step="0.5"></div>
+        <div class="slider"><div class="lab"><span>The proportion of annual profits repatriated by subsidiaries</span><output id="o_pay"></output></div><input type="range" id="pay" min="0" max="100" step="5"></div>
+        <label class="check"><input type="checkbox" id="liq"><span>At the end of the 5th year, all retained profits of the subsidiary will be returned in one lump sum.<small>Used to verify that the deferred tax amount is not equal to zero.</small></span></label>
+        <div class="slider"><div class="lab"><span>discount rate</span><output id="o_r"></output></div><input type="range" id="r" min="0" max="20" step="0.5"></div>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+      <div class="card">
+        <h2>Model assumptions</h2>
+        <ul class="list note">
+          <li>The losses of the host country can be carried forward indefinitely. The tax liabilities of the branch company and the subsidiary in the host country are the same.</li>
+          <li>Under Chinese rules, losses incurred by a branch company cannot be used to offset domestic profits. Instead, the losses can only be offset against future income in the same country. Any overseas tax exceeding the limit can be carried forward for up to 5 years.</li>
+          <li>Under U.S. rules, branch losses can be offset against domestic income in the year of loss (assuming the domestic income is sufficient). In subsequent years, up to 50% of foreign income can be reclassified as of U.S. origin, in accordance with Section 904(f).</li>
+          <li>The dividends of a subsidiary are distributed based on the profit of the most recent year. The indirect tax burden is calculated as “the tax amount of the host country in the current year × dividends ÷ after-tax profit of the current year”. If the equity ratio meets the conditions for indirect tax credit and the low tax rate stipulated in the agreement, then the dividends of the subsidiary in the United States are fully deductible under Section 245A, and the withholding tax cannot be used for tax credit.</li>
+          <li>The cash flow of the subsidiary structure includes the cash retained in the subsidiary, which is also counted as part of the group&#x27;s cash, in accordance with the figures in Table 7-2 of the textbook.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Comparison of after-tax net present values over five years</h2>
+        <div class="npv">
+          <div><span>Net Present Value of the branch company</span><b id="npvB"></b></div>
+          <div><span>Net Present Value of Subsidiaries</span><b id="npvS"></b></div>
+          <div><span>Branch company minus subsidiary company</span><b id="npvD"></b></div>
+        </div>
+        <div id="cfVerdict" class="verdict"></div>
+        <div id="cfFlags"></div>
+      </div>
+      <div class="card">
+        <h2>Annual breakdown</h2>
+        <div class="tablewrap"><table id="cfTable"></table></div>
+        <p class="note" id="cfNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 标签页二 ===================== -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Step-by-step judgment</h2>
+        <div class="presets">
+          <button class="btn" type="button" data-ctb="kdllc">Kangda America, LLC (Textbook 7.3.3)</button>
+          <button class="btn" type="button" data-ctb="gmbhde">The German GmbH of the American parent company is designated as a disregarded entity</button>
+          <button class="btn" type="button" data-ctb="ag">German AG</button>
+        </div>
+        <h3>Step 1: Place of Incorporation and Legal Form</h3>
+        <label class="row"><span>Home country</span>
+          <select id="c_place"><option value="US">Within the United States (established under federal or state law)</option><option value="F">Outside the United States</option></select></label>
+        <label class="row"><span>Legal Forms</span><select id="c_form"></select></label>
+        <h3>Step 2: Number of members</h3>
+        <label class="row"><span>Number of members (owners)</span>
+          <select id="c_mem"><option value="1">Single Member</option><option value="2">two or more members</option></select></label>
+        <h3>Step 3: Whether to submit the 8832 form</h3>
+        <label class="row"><span>8832 Table</span><select id="c_elect"></select></label>
+        <label class="row"><span>Country of ownership</span>
+          <select id="c_owner"><option value="CN">China (Kangda China, the parent company, etc.)</option><option value="US">United States</option></select></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Judgment Result</h2>
+        <div class="path" id="ctbPath"></div>
+        <div id="ctbVerdict" class="verdict"></div>
+        <dl class="kv" id="ctbKv"></dl>
+        <div id="ctbFlags" style="margin-top:12px"></div>
+      </div>
+      <div class="card">
+        <h2>Three-step judgment process</h2>
+        <ul class="list note">
+          <li>Of course, companies. Those established in accordance with federal or state laws of the United States, as well as foreign entity forms listed in Rule 301.7701-2(b)(8) for each country (such as Chinese joint ventures, German AGs, public limited companies in Hong Kong and Singapore), shall be treated as companies and cannot be changed.</li>
+          <li>Default classification. For qualified entities within the United States, the number of members is considered; a single member is considered a disregarded entity, while two or more members constitute a partnership. For qualified entities outside the United States, the liability of members is considered; if all members bear limited liability, it is assumed to be a corporation. If at least one member bears unlimited liability, and there are two or more members, it constitutes a partnership. A single member is considered a disregarded entity.</li>
+          <li>Re-election. A single-member entity can choose between the company and the disregarded entity. For entities with multiple members, it can choose between the company and partnerships. After the re-election, it is generally not allowed to re-elect within 60 months.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 标签页三 ===================== -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Project Features</h2>
+        <div class="presets">
+          <button class="btn" type="button" data-odi="kd">Kangda German Factory Establishment (Textbook 7.6)</button>
+          <button class="btn" type="button" data-odi="survey">Market research before establishing a factory</button>
+          <button class="btn" type="button" data-odi="hk">Exercise 3 · USD 400 million held through Hong Kong</button>
+        </div>
+        <h3>Business Stages</h3>
+        <div class="seg" id="stageSeg">
+          <button type="button" data-v="survey" aria-pressed="false">Market Research and Aftersales</button>
+          <button type="button" data-v="project" aria-pressed="false">Time-limited projects or installation projects</button>
+          <button type="button" data-v="plant" aria-pressed="true">Establishing a factory for manufacturing</button>
+        </div>
+        <label class="check"><input type="checkbox" id="q_liab"><span>There is a higher risk of product liability, environmental protection issues, or work-related injury compensation.</span></label>
+        <label class="check"><input type="checkbox" id="q_fin"><span>It is necessary to obtain independent financing from the host country or to attract investors in the future<small>For example, using local assets to secure euro loans, capital increase and share expansion, as well as transferring equity in the future for exit</small></span></label>
+        <label class="check"><input type="checkbox" id="q_jv"><span>Introduction of the host country joint venture partner</span></label>
+        <label class="check"><input type="checkbox" id="q_multi"><span>The plan involves deployment in two or more European countries.<small>It may be necessary to have an intermediate holding company for coordination.</small></span></label>
+        <label class="check"><input type="checkbox" id="q_hold"><span>To be held through a holding company in Hong Kong or Singapore</span></label>
+        <label class="check"><input type="checkbox" id="q_sens"><span>Involving sensitive countries and regions or sensitive industries</span></label>
+        <label class="check"><input type="checkbox" id="q_acq"><span>Acquire the voting rights of host country enterprises that possess key technologies<small>Instead of creating new greenfield factories</small></span></label>
+        <label class="check"><input type="checkbox" id="q_us"><span>Introducing American investors or investing in the United States</span></label>
+        <h3>Investment Entities and Amounts</h3>
+        <label class="row"><span>Investment Entities</span>
+          <select id="q_owner"><option value="local">Local enterprises</option><option value="central">Centralized Management Enterprises</option></select></label>
+        <div class="slider"><div class="lab"><span>Chinese investment (USD 100 million)</span><output id="o_amt"></output></div><input type="range" id="q_amt" min="0.1" max="10" step="0.1"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Recommended organizational forms</h2>
+        <div class="reco" id="recoBox"></div>
+        <div id="odiVerdict" class="verdict"></div>
+        <div id="odiReasons"></div>
+      </div>
+      <div class="card">
+        <h2>Compliance Checklist</h2>
+        <div class="tablewrap"><table class="mtx" id="odiTable"></table></div>
+        <p class="note">The list is organized according to the rules listed in Section 7.5 of the textbook, for use in class discussions. The rules regarding foreign investment and foreign capital review in China, the European Union, and the United States have all been updated in 2026. Actual procedures shall be based on the effective texts and requirements specified by the relevant authorities at the time of project implementation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>&quot;Fundamentals of International Taxation&quot; Chapter 7 Supplementary Teaching Simulator · Opus Edition · December 2026 · All calculations are completed locally, no network connection required</footer>
+
+<script>
+/*ENGINE-START*/
+function hostTaxes(profits, host){
+  var nol=0, out=[];
+  for (var i=0;i<profits.length;i++){
+    var pi=profits[i];
+    if (pi<0){ nol+=-pi; out.push(0); }
+    else { var use=Math.min(nol,pi); nol-=use; out.push(host*(pi-use)); }
+  }
+  return out;
+}
+function useCarry(pool, need, year, life){
+  // pool: [{amt, y}] oldest first; returns amount used
+  var used=0;
+  for (var k=0;k<pool.length && need>1e-12;k++){
+    var c=pool[k]; if (year-c.y>life || c.amt<=0) continue;
+    var u=Math.min(c.amt,need); c.amt-=u; need-=u; used+=u;
+  }
+  return used;
+}
+function npv(cf, r){ var s=0; for (var i=0;i<cf.length;i++) s+=cf[i]/Math.pow(1+r,i+1); return s; }
+
+function simulate(p){
+  // p: {regime, home, l1, l2, prof, host, wht, pay, liq, r} rates as decimals
+  var profits=[-p.l1,-p.l2,p.prof,p.prof,p.prof];
+  var n=profits.length, ht=hostTaxes(profits,p.host);
+  var life = p.regime==='CN' ? 5 : 10;
+  // ---- 分公司 ----
+  var B={homeAdj:[],cf:[],recap:[],limit:[]};
+  var cnNol=0, ofl=0, poolB=[];
+  for (var t=0;t<n;t++){
+    var pi=profits[t], adj=0, recap=0, limit=0;
+    if (pi<0){
+      if (p.regime==='CN'){ cnNol+=-pi; adj=0; }
+      else { ofl+=-pi; adj=-p.home*(-pi); }
+    } else {
+      var foreignTI, homeTax;
+      if (p.regime==='CN'){
+        var use=Math.min(cnNol,pi); cnNol-=use; foreignTI=pi-use; homeTax=p.home*foreignTI;
+      } else {
+        recap=Math.min(ofl,0.5*pi); ofl-=recap; foreignTI=pi-recap; homeTax=p.home*pi;
+      }
+      limit=p.home*foreignTI;
+      var direct=Math.min(ht[t],limit);
+      var cfu=useCarry(poolB,limit-direct,t,life);
+      if (ht[t]>direct) poolB.push({amt:ht[t]-direct,y:t});
+      adj=homeTax-direct-cfu;
+    }
+    B.homeAdj.push(adj); B.recap.push(recap); B.limit.push(limit);
+    B.cf.push(pi-ht[t]-adj);
+  }
+  B.npv=npv(B.cf,p.r);
+  // ---- 子公司 ----
+  var S={div:[],wht:[],indirect:[],homeTax:[],cf:[],retained:[],toChina:[]};
+  var deficit=0, layers=[], poolS=[], retained=0;
+  for (var t2=0;t2<n;t2++){
+    var after=profits[t2]-ht[t2];
+    if (after<0){ deficit+=-after; }
+    else {
+      var ab=Math.min(deficit,after); deficit-=ab;
+      layers.push({avail:after-ab, ratio: after>0 ? ht[t2]/after : 0});
+    }
+    var distributable=0; layers.forEach(function(L){distributable+=L.avail;});
+    var div=(p.liq && t2===n-1) ? distributable : p.pay*distributable;
+    var need=div, ind=0;
+    for (var k=layers.length-1;k>=0 && need>1e-12;k--){
+      var take=Math.min(layers[k].avail,need); layers[k].avail-=take; need-=take; ind+=take*layers[k].ratio;
+    }
+    var w=p.wht*div, hadj=0;
+    if (div>0 && p.regime==='CN'){
+      var lim=p.home*(div+ind), cred=w+ind, d2=Math.min(cred,lim);
+      var cu=useCarry(poolS,lim-d2,t2,life);
+      if (cred>d2) poolS.push({amt:cred-d2,y:t2});
+      hadj=lim-d2-cu;
+    } else { ind = p.regime==='CN' ? ind : 0; }
+    retained+=after-div;
+    S.div.push(div); S.wht.push(w); S.indirect.push(p.regime==='CN'?ind:0); S.homeTax.push(hadj);
+    S.cf.push(after-w-hadj); S.retained.push(retained); S.toChina.push(div-w-hadj);
+  }
+  S.npv=npv(S.cf,p.r);
+  var sum=function(a){return a.reduce(function(x,y){return x+y;},0);};
+  return {profits:profits, hostTax:ht, B:B, S:S,
+    totHost:sum(ht), totB:sum(B.homeAdj), totW:sum(S.wht), totSH:sum(S.homeTax), sum:sum};
+}
+
+function ctbClassify(c){
+  // c: {place:'US'|'F', form, mem:1|2, elect:'none'|'corp'|'part'|'de'}
+  var F=CTB_FORMS[c.place][c.form];
+  var r={form:F, perSe:!!F.perSe, mem:c.mem};
+  var mem = F.minMem ? Math.max(F.minMem,c.mem) : c.mem;
+  r.mem=mem;
+  if (F.perSe){
+    r.def='corp'; r.options=['corp']; r.final='corp'; r.reason='Of course, the company';
+  } else {
+    if (c.place==='US'){ r.def = mem===1 ? 'de' : 'part'; r.reason='Qualified entities within the United States are classified based on the number of members they have.'; }
+    else if (F.allLimited){ r.def='corp'; r.reason='Qualified entities outside the United States: all members bear limited liability.'; }
+    else { r.def = mem===1 ? 'de' : 'part'; r.reason='Candidates outside the United States shall have at least one member who bears unlimited liability.'; }
+    r.options = mem===1 ? ['corp','de'] : ['corp','part'];
+    r.final = (c.elect!=='none' && r.options.indexOf(c.elect)>=0) ? c.elect : r.def;
+  }
+  // 另一国视角：外国实体看设立国，美国实体看所有者所在国
+  r.otherOpaque = F.opaque;
+  r.usTransparent = r.final!=='corp';
+  r.hybrid = r.usTransparent && F.opaque;
+  r.reverse = !r.usTransparent && !F.opaque;
+  return r;
+}
+var CTB_FORMS={
+  US:{
+    inc:{name:'A company registered under the state law (Inc. or Corp.)',perSe:true,opaque:true,view:'Independent tax-paying companies'},
+    llc:{name:'Limited Liability Company (LLC)',perSe:false,allLimited:true,opaque:true,view:'With independent property and limited liability, Chinese companies are generally treated as independent foreign enterprises.'},
+    lp:{name:'General Partnership or Limited Partnership',perSe:false,allLimited:false,minMem:2,opaque:false,view:'The characterization of foreign partnership enterprises must be determined on a case-by-case basis, taking into account their legal characteristics. In this case, they are treated as transparent entities.'}
+  },
+  F:{
+    cngf:{name:'Chinese joint-stock companies',perSe:true,opaque:true,view:'Chinese resident enterprises are required to pay corporate income tax on all their earnings.'},
+    cnyx:{name:'Chinese Limited Liability Company',perSe:false,allLimited:true,opaque:true,view:'Chinese resident enterprises are required to pay corporate income tax on all their earnings.'},
+    cnpt:{name:'Chinese partnership (at least one unlimited partner)',perSe:false,allLimited:false,minMem:2,opaque:false,view:'If the enterprise income tax is not paid, the partners shall pay taxes after the distribution.'},
+    deag:{name:'German Commercial Company (AG)',perSe:true,opaque:true,view:'German resident enterprises, which pay German corporate income tax and business tax'},
+    degmbh:{name:'German Limited Liability Company (GmbH)',perSe:false,allLimited:true,opaque:true,view:'German resident enterprises, which pay German corporate income tax and business tax'},
+    dekg:{name:'German joint enterprise (KG, at least one unlimited liability shareholder)',perSe:false,allLimited:false,minMem:2,opaque:false,view:'In Germany, corporate income tax is usually passed on to the partners, but the partnership itself still has to pay German sales tax.'},
+    hkplc:{name:'Hong Kong Public Company Limited',perSe:true,opaque:true,view:'Independent tax-paying companies'},
+    hkltd:{name:'Hong Kong, China Private Limited',perSe:false,allLimited:true,opaque:true,view:'Independent tax-paying companies'},
+    sgplc:{name:'Singapore Public Limited',perSe:true,opaque:true,view:'Independent tax-paying companies'},
+    sgltd:{name:'Singapore Private Limited',perSe:false,allLimited:true,opaque:true,view:'Independent tax-paying companies'}
+  }
+};
+var CLS={corp:'Corporation',part:'partnership',de:'disregarded entity'};
+
+function odiAssess(q){
+  // q: {stage, liab, fin, jv, multi, hold, sens, acq, us, owner, amt}
+  var R={rec:null, alt:[], reasons:[], rows:[]};
+  if (q.stage==='survey'){
+    R.rec='rep';
+    R.reasons.push('The business is limited to market research, liaison, and after-sales coordination. A representative office is sufficient to handle these tasks. Staff stationed in the representative office should not negotiate and sign contracts on behalf of the company. Otherwise, it may constitute a permanent establishment (Chapter 13).');
+    if (q.liab||q.fin) R.reasons.push('The responsibilities or financing needs that have been selected for consideration usually do not appear during the research phase. They must be re-evaluated when entering the phase of factory construction.');
+  } else if (q.stage==='project' && !q.liab && !q.fin && !q.jv){
+    R.rec='branch';
+    R.reasons.push('The project term is clear, there is no need for independent financing and no significant risk of liability. The establishment and withdrawal of a branch company are straightforward. Profits are taxed collectively in the year of profit generation. Dividends and withholding tax are not deducted when profits are repaid.');
+    R.reasons.push('A branch company\'s prior losses cannot be used to offset its domestic profits in China (Article 17 of the Corporate Income Tax Law). Such losses can only be used to offset future income in the same country.');
+  } else {
+    R.rec='sub';
+    if (q.stage==='project') R.reasons.push('Although the project timeline is clear, responsibilities, financing, or joint venture requirements are better suited to be undertaken by a separate legal entity.');
+    if (q.liab) R.reasons.push('Subsidiaries are liable only up to the extent of their contributions, thus separating the host country\'s product liability, environmental issues, and labor disputes from the Chinese parent company.');
+    if (q.fin) R.reasons.push('Subsidiaries can use local assets to secure independent loans and increase capital through shareholding, and can exit in the future by transferring equity.');
+    if (q.jv) R.reasons.push('The introduction of joint venture partners must be carried out through equity joint ventures. The shareholding ratio affects the lower dividend tax rates and the indirect tax credit provisions in the agreement (Chapter 12, Chapter 15).');
+    R.reasons.push('Profits retained in a subsidiary are not subject to taxation in China during the retention period, resulting in a deferral. However, it is necessary to pay attention to the rules regarding controlled foreign enterprises (Chapter 19).');
+  }
+  if (q.hold){
+    if (q.multi && R.rec==='sub'){ R.alt.push('hold'); R.reasons.push('Under the layout of multiple European countries, the intermediate holding company can coordinate reinvestment and exit strategies. However, it is necessary to simultaneously conduct the tests related to the place of effective management in Chapter 6 and the main objectives in Chapter 12.'); }
+    else R.reasons.push('The entity has already selected to be controlled by an intermediate holding company, but there is no need for a multi-country expansion strategy. The risks associated with having intermediate layers, such as residency status risks, agreement-related risks, and compliance costs, make it difficult to justify the additional costs. Therefore, it is not recommended at this time.');
+  } else if (q.multi && R.rec==='sub'){
+    R.alt.push('hold'); R.reasons.push('After the multi-country layout is established, it is possible to re-evaluate the need for additional intermediate holding companies.');
+  }
+  // ---- 发展改革部门 ----
+  var ndrc;
+  if (q.sens) ndrc='Sensitive foreign investments require approval, and the approving authority is the National Development and Reform Commission (Order No. 49, Article 12).';
+  else if (q.owner==='central' || q.amt>=3) ndrc=`Non-sensitive direct investments use the filing procedure. ${(q.owner==='central'?'Centralized Management Enterprises':'Local enterprises with Chinese investment of USD 300 million or more')} must file with the NDRC under article 13 of Order No. 49.`;
+  else ndrc='Non-sensitive direct investments require registration. Local enterprises with a Chinese investment amount of less than 300 million US dollars must register with the provincial development and reform department where they are located (Article 13 of Order No. 49).';
+  if (q.amt>=1) ndrc+=' For Chinese investors with an investment amount of $100 million or more, a report on the preliminary work must be submitted at least 10 working days before the commencement of the important preliminary work.';
+  if (q.hold) ndrc+=' The declaration must be traced back to the final destination. For non-sensitive reinvestments carried out by intermediate holding companies using their own funds, a report on overseas reinvestment must be submitted 10 working days prior to the execution of the investment.';
+  if (q.stage==='survey') ndrc='During the research phase, if there are no investments in overseas equity, fixed assets, or financing guarantees, the registration process for foreign investment is generally not triggered. Once the factory construction phase begins, the establishment of new overseas fixed assets is considered a form of foreign investment (Article 2 of Order No. 49), and the procedures must be carried out based on the amount and sensitivity of the investment.';
+  R.rows.push(['Development and Reform Department',ndrc]);
+  // ---- 商务部门 ----
+  var mof = q.sens ? 'For projects involving sensitive countries or regions, or sensitive industries, approval from the Ministry of Commerce is required. A "Enterprise Overseas Investment Certificate" must be obtained (Ministry of Commerce Order No. 3 of 2014).'
+    : `Other cases require filing: ${(q.owner==='central'?'Central enterprises shall be filed with the Ministry of Commerce.':'Local enterprises shall file with the provincial commerce authorities in their respective regions.')} Obtain the Enterprise Overseas Investment Certificate under MOFCOM Order No. 3 of 2014.`;
+  if (q.stage==='survey') mof='The registration and fund transfer of non-operating entities such as representative offices shall be handled in accordance with the current requirements of the commerce and foreign exchange authorities. After entering the phase of factory establishment, the approval or filing procedures shall be carried out in accordance with Order No. 3.';
+  R.rows.push(['Business departments',mof]);
+  // ---- 外汇 ----
+  R.rows.push(['Foreign Exchange Management','After obtaining the approved or registered documents, proceed to the bank to handle the registration of foreign direct investment foreign exchange (Document No. Hui Fa [2015] No. 13). The purchase of foreign exchange can be made based on this registration. Any dividends returned later, the proceeds from equity transfers, and funds from liquidation will all be based on this registration.']);
+  // ---- 税务 ----
+  var tax='For payments of service fees and royalties that exceed $50,000 in value made to foreign countries, tax filings for foreign payments must be completed, except under legal circumstances (Announcement No. 40 of 2013 by the State Taxation Administration and the State Administration of Foreign Exchange).';
+  if (R.rec==='branch') tax=`Branch profits enter the parent’s tax base in the year earned. Foreign taxes qualify for a direct credit under article 23. Branch losses can offset only future income from the same country. ${tax}`;
+  if (R.rec==='sub') tax=`For a subsidiary’s dividend, article 24 and Cai Shui [2017] No. 84 allow an indirect credit with at least 20% ownership at each tier, up to five tiers. ${tax}`;
+  R.rows.push(['Chinese Taxation',tax]);
+  // ---- 东道国 ----
+  var host='The German branch must carry out business registration. Once it constitutes a permanent establishment, it is subject to German corporate income tax and business tax.';
+  if (R.rec!=='branch') host='The subsidiary is registered in accordance with German law, and is taxed as a German resident enterprise.';
+  if (R.rec==='rep') host='The representative office only engages in preparatory and auxiliary activities. Cross-border contracts may be considered as permanent establishments.';
+  if (q.acq) host+=' The voting rights of companies that acquire key technologies may trigger reviews under Germany\'s "Economic Foreign Law" and "Economic Foreign Regulations." The declaration thresholds vary by industry, ranging from 10%, 20%, to 25%, etc. Approval of the review should be a prerequisite for the transaction. The main provisions of EU Regulation (EU) 2026/1386 will take effect on January 17, 2028, requiring member states to standardize the review procedures.';
+  else if (R.rec!=='rep') host+=' The possibility of triggering foreign investment review for a new greenfield factory is relatively low. It is still necessary to verify whether the industry in which the factory operates falls within the scope of the review.';
+  R.rows.push(['Host country access',host]);
+  if (q.us) R.rows.push(['American rules','The Committee on Foreign Investment in the United States (CFIUS) reviews foreign acquisitions of control over U.S. businesses and certain noncontrolling investments involving critical technology, critical infrastructure or sensitive personal data. Separately, 31 C.F.R. Part 850 restricts certain U.S. outbound investments involving semiconductors, quantum information and AI in countries of concern. The text discusses the expansion of these restrictions under 2025 legislation. Check whether the proposed activity falls within scope.']);
+  if (q.hold) R.rows.push(['Architectural risks','The board of directors, financial seal, and key management personnel of the intermediate holding company, if located within China, may be considered a Chinese resident enterprise (Chapter 6). The main purpose test in the Sino-German tax agreement may refuse to grant any substantial advantages to those who lack such intermediate-level agreements (Chapter 12).']);
+  return R;
+}
+/*ENGINE-END*/
+
+// ======================== 界面逻辑 ========================
+var $=function(id){return document.getElementById(id);};
+function fmt(x,d){ if (d===undefined) d=2; if (Math.abs(x)<0.005) x=0; return x.toFixed(d); }
+
+// ---------- 标签页 ----------
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('nav.tabs button').forEach(function(x){x.setAttribute('aria-selected','false');});
+    b.setAttribute('aria-selected','true');
+    document.querySelectorAll('section.tab').forEach(function(s){s.classList.remove('active');});
+    $(b.dataset.tab).classList.add('active');
+  });
+});
+$('themeBtn').addEventListener('click',function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  var dark = cur ? cur==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', dark?'light':'dark');
+});
+
+// ---------- 标签页一 ----------
+var CF_PRESETS={
+  base:{regime:'CN',home:25,l1:20,l2:20,p:100,host:30,wht:5,pay:100,liq:false,r:8},
+  low:{regime:'CN',home:25,l1:20,l2:20,p:100,host:15,wht:5,pay:0,liq:true,r:8},
+  us:{regime:'US',home:25,l1:20,l2:20,p:100,host:30,wht:5,pay:100,liq:false,r:8}
+};
+var regime='CN';
+function setSeg(segId,v){ document.querySelectorAll('#'+segId+' button').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.v===v?'true':'false');}); }
+function applyCF(ps){
+  regime=ps.regime; setSeg('regimeSeg',regime);
+  ['home','l1','l2','p','host','wht','pay','r'].forEach(function(k){$(k).value=ps[k];});
+  $('liq').checked=ps.liq; renderCF();
+}
+document.querySelectorAll('#regimeSeg button').forEach(function(b){ b.addEventListener('click',function(){regime=b.dataset.v; setSeg('regimeSeg',regime); renderCF();}); });
+document.querySelectorAll('[data-preset]').forEach(function(b){ b.addEventListener('click',function(){applyCF(CF_PRESETS[b.dataset.preset]);}); });
+['home','l1','l2','p','host','wht','pay','r','liq'].forEach(function(k){ $(k).addEventListener('input',renderCF); });
+
+function renderCF(){
+  var v=function(k){return parseFloat($(k).value);};
+  $('o_home').textContent=v('home')+'%'; $('o_l1').textContent=`${v('l1')} × CNY 10,000`; $('o_l2').textContent=`${v('l2')} × CNY 10,000`;
+  $('o_p').textContent=`${v('p')} × CNY 10,000`; $('o_host').textContent=v('host')+'%'; $('o_wht').textContent=v('wht')+'%';
+  $('o_pay').textContent=v('pay')+'%'; $('o_r').textContent=v('r')+'%';
+  var P={regime:regime,home:v('home')/100,l1:v('l1'),l2:v('l2'),prof:v('p'),host:v('host')/100,wht:v('wht')/100,pay:v('pay')/100,liq:$('liq').checked,r:v('r')/100};
+  var R=simulate(P), B=R.B, S=R.S, d=B.npv-S.npv;
+  $('npvB').textContent=fmt(B.npv); $('npvS').textContent=fmt(S.npv); $('npvD').textContent=(d>=0?'+':'')+fmt(d);
+  var yrs=['Year 1','Year 2','Year 3','Year 4','Year 5'];
+  var row=function(label,arr,last,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td>'+arr.map(function(x){return '<td>'+fmt(x)+'</td>';}).join('')+'<td>'+last+'</td></tr>'; };
+  var homeLabel = regime==='CN' ? 'The branch company has additional tax payments in China' : 'Additional tax payment in the home country (negative value represents tax savings in the current period)';
+  var h='<thead><tr><th>Project</th>'+yrs.map(function(y){return '<th>'+y+'</th>';}).join('')+'<th>Total or Present Value</th></tr></thead><tbody>';
+  h+=row('Host country’s pre-tax profits of the new factory',R.profits,fmt(R.sum(R.profits)));
+  h+=row('Host country income tax (same for both structures)',R.hostTax,fmt(R.totHost));
+  if (regime==='US') h+=row('Article 904(f) Recoverable Amount',B.recap,fmt(R.sum(B.recap)));
+  h+=row(homeLabel,B.homeAdj,fmt(R.totB));
+  h+=row('After-tax cash flow of the branch company',B.cf,`NPV: ${fmt(B.npv)}`,'sum');
+  h+=row('dividends of subsidiaries',S.div,fmt(R.sum(S.div)),'sep');
+  h+=row('dividend withholding tax',S.wht,fmt(R.totW));
+  if (regime==='CN') h+=row('indirect tax burden',S.indirect,fmt(R.sum(S.indirect)));
+  h+=row(regime==='CN'?'Subsidiary dividend in China - additional tax':'Additional tax on dividends of subsidiaries in the parent country (Article 245A)',S.homeTax,fmt(R.totSH));
+  h+=row('Accumulated undistributed profits of the subsidiary (negative numbers indicate uncompensated losses)',S.retained,'—');
+  h+=row('After-tax cash flow of subsidiary structure',S.cf,`NPV: ${fmt(S.npv)}`,'sum');
+  $('cfTable').innerHTML=h+'</tbody>';
+  $('cfNote').textContent=`Total tax is ${fmt(R.totHost+R.totB)} for the branch and ${fmt(R.totHost+R.totW+R.totSH)} for the subsidiary, including withholding (CNY 10,000). Cash flows are discounted at year end.`;
+
+  // 结论
+  var vd=$('cfVerdict'), better = Math.abs(d)<0.05 ? 'tie' : (d>0?'B':'S');
+  var reason=[];
+  if (R.totW>0.005 && (regime==='US' || v('host')>=v('home'))) reason.push(`The subsidiary incurs withholding of ${fmt(R.totW)} × CNY 10,000. Home-country treatment: ${(regime==='US'?'No tax credit':'As the tax credit exceeds the limit, no tax credit can be granted')}. Remitted branch profits are not subject to withholding.`);
+  if (regime==='CN' && R.totB>0.005) reason.push(`China collects additional tax of ${fmt(R.totB)} × CNY 10,000 as branch profits arise, regardless of remittance.${(v('pay')<100?'The delay in the distribution of profits by the subsidiary affected the Chinese tax obligations.':'')}`);
+  if (regime==='CN' && R.totSH>0.005) reason.push(`China collects ${fmt(R.totSH)} × CNY 10,000 in additional tax on the subsidiary’s dividend. Host tax on profits used to absorb losses does not pass through as an indirect credit.`);
+  if (regime==='US') reason.push('Savings in the loss period of the first two years of the branch are recovered under Article 904(f). The overall tax burden remains unchanged, but time value is gained.');
+  if (better==='tie'){ vd.className='verdict v-info'; vd.innerHTML='The net present value for the two architectures is basically the same<small>'+reason.join('. ')+'</small>'; }
+  else { vd.className='verdict '+(better==='B'?'v-warn':'v-ok'); vd.innerHTML=(better==='B'?'branch office':'subsidiary company')+' Leading in terms of taxation by about '+fmt(Math.abs(d))+' × CNY 10,000<small>'+(reason.length?reason.join('. ')+'. ':'')+' The tax difference must also be weighed against non-tax factors such as limited liability, local financing, and equity exit strategies (Textbook Section 7.4).</small>'; }
+
+  var fl=[];
+  if (regime==='CN' && (v('l1')+v('l2'))>0) fl.push(['v-info','Under Chinese regulations, losses incurred by a branch in the previous two years cannot be used to offset domestic profits. In both structures, the tax burden in China remains the same for the previous two years. A branch does not have the current-period offsetting feature of dividends in the American model.']);
+  if (regime==='CN' && v('host')<12.5) fl.push(['v-bad','If the tax rate of the host country is less than 12.5%, it meets the criteria of the "significantly low actual tax burden" defined by Chinese regulations for controlled foreign enterprises. Profits that are not distributed due to lack of reasonable business needs may be considered as distributed and included in the current period\'s income (Chapter 19).']);
+  else if (regime==='CN' && v('host')<v('home') && v('pay')<100) fl.push(['v-warn','The tax rate of the host country is lower than that of China. The retained profits of the subsidiary result in a deferred tax. A deferred tax does not equal a tax exemption. It is possible to check the option “Distributed in one lump sum at the end of the 5th year” to verify the true nature of the deferred tax.']);
+  if (regime==='US') fl.push(['v-info','The American model retains the tax rate slider for the home country. For ease of comparison, section 7.3.4 of the textbook uses a 25% rate, which can be adjusted down to 21% to observe the results under the federal tax rate in the United States. Articles 91 and 1503(d) and other restrictions are not included in this model.']);
+  $('cfFlags').innerHTML=fl.map(function(f){return '<div class="verdict '+f[0]+'" style="font-weight:400">'+f[1]+'</div>';}).join('');
+}
+
+// ---------- 标签页二 ----------
+var CTB_PRESETS={
+  kdllc:{place:'US',form:'llc',mem:'1',elect:'none',owner:'CN'},
+  gmbhde:{place:'F',form:'degmbh',mem:'1',elect:'de',owner:'US'},
+  ag:{place:'F',form:'deag',mem:'1',elect:'none',owner:'CN'}
+};
+function fillForms(){
+  var place=$('c_place').value, cur=$('c_form').value, F=CTB_FORMS[place];
+  $('c_form').innerHTML=Object.keys(F).map(function(k){return '<option value="'+k+'">'+F[k].name+(F[k].perSe?'(Of course, the company)':'')+'</option>';}).join('');
+  if (F[cur]) $('c_form').value=cur;
+}
+function fillElect(r){
+  var cur=$('c_elect').value;
+  var opts=[['none','Not submitted yet, maintaining default classification.']];
+  if (!r.perSe) r.options.forEach(function(o){ if (o!==r.def) opts.push([o,`File Form 8832 to elect ${CLS[o]}`]); });
+  $('c_elect').innerHTML=opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('');
+  $('c_elect').value = opts.some(function(o){return o[0]===cur;}) ? cur : 'none';
+  $('c_elect').disabled=r.perSe;
+}
+function renderCTB(){
+  var c={place:$('c_place').value,form:$('c_form').value,mem:parseInt($('c_mem').value,10),elect:$('c_elect').value||'none'};
+  var pre=ctbClassify({place:c.place,form:c.form,mem:c.mem,elect:'none'});
+  fillElect(pre); c.elect=$('c_elect').value;
+  var r=ctbClassify(c), F=r.form;
+  if (F.minMem){ $('c_mem').value='2'; $('c_mem').disabled=true; } else $('c_mem').disabled=r.perSe;
+  var steps=[(c.place==='US'?'within the United States':'Outside the United States')+' · '+F.name, r.perSe?'Of course, the company cannot be re-elected.':'qualified entity', r.perSe?'Pay taxes according to the size of the company':(`Default: ${CLS[r.def]}`), r.perSe?'':(c.elect==='none'?'Not elected':`Elected classification: ${CLS[r.final]}`)].filter(Boolean);
+  $('ctbPath').innerHTML=steps.map(function(s,i){return (i?'<i>→</i>':'')+'<span>'+s+'</span>';}).join('');
+  var vd=$('ctbVerdict');
+  vd.className='verdict '+(r.hybrid||r.reverse?'v-warn':'v-ok');
+  vd.innerHTML='The federal income tax in the United States is classified as '+CLS[r.final]+'<small>'+r.reason+'. '+(r.final==='de'?'Income and expenses are directly attributable to the sole owner, essentially acting as branches of the owner\'s business.':r.final==='part'?'The entity itself does not pay federal income tax; the income and losses are distributed among the members for taxation.':'The entity pays a 21% federal income tax as an independent taxpayer, and shareholders are taxed again during the distribution process.')+'</small>';
+  var ownerCN=$('c_owner').value==='CN';
+  var otherLabel = c.place==='US' ? (ownerCN?'From the perspective of Chinese tax law':'From the perspective of the country of the owners') : 'From the perspective of territorial tax law';
+  var otherView = c.place==='US' ? (ownerCN?F.view:'U.S. owners are subject to U.S. tax regulations; there is no perspective from other countries.') : F.view;
+  $('ctbKv').innerHTML='<dt>Default Category</dt><dd>'+CLS[r.def]+'</dd><dt>Optional Categories</dt><dd>'+(r.perSe?'No, cannot be changed.':r.options.map(function(o){return CLS[o];}).join(' or '))+'</dd><dt>Final Classification</dt><dd>'+CLS[r.final]+'</dd><dt>'+otherLabel+'</dt><dd>'+otherView+'</dd>';
+  var fl=[];
+  var crossBorder = c.place==='F' || ownerCN;
+  if (crossBorder && r.hybrid) fl.push(['v-bad',`Hybrid entity. The United States treats it as ${CLS[r.final]} and fiscally transparent; ${(c.place==='US'?'China':'Home country')} treats it as a separate taxpayer. The mismatch can affect treaty entitlement (chapter 12) and create double deductions or deduction without inclusion. See BEPS Action 2 and chapter 21.`]);
+  if (crossBorder && r.reverse) fl.push(['v-warn',`Reverse hybrid. The United States taxes the entity as a corporation, while ${(c.place==='US'?'Country of ownership':'Home country')} treats it as transparent. Taxation may be deferred in both jurisdictions, potentially triggering anti-hybrid rules.`]);
+  if (c.place==='US' && c.form==='llc' && ownerCN) fl.push(['v-info','The same name, but different nature. The American LLC is merely a legal framework that combines limited liability with flexible governance. It cannot be equated with a limited liability company under China\'s Company Law.']);
+  if (!r.perSe && c.elect!=='none') fl.push(['v-info','After a change of election, a full 60 months must elapse before another election can be held (26 C.F.R. § 301.7701-3(c)(1)(iv)).']);
+  if (c.place==='F' && r.final==='de' && !ownerCN && F.allLimited) fl.push(['v-info','This is an example from section 7.3.2 of the textbook. A GmbH is considered a separate legal entity in Germany. The American parent company enjoys limited liability. However, in American tax law, it is treated as a foreign branch. Losses can be offset against the American income, and profits are also taxed in the United States within the same period.']);
+  if (!fl.length) fl.push(['v-ok','The two countries have consistent tax policies, and no risk of mixed misalignment has been identified.']);
+  $('ctbFlags').innerHTML=fl.map(function(f){return '<div class="verdict '+f[0]+'" style="font-weight:400">'+f[1]+'</div>';}).join('');
+}
+$('c_place').addEventListener('change',function(){fillForms(); $('c_mem').disabled=false; renderCTB();});
+['c_form','c_mem','c_elect','c_owner'].forEach(function(id){$(id).addEventListener('change',function(){ if(id==='c_form') $('c_mem').disabled=false; renderCTB();});});
+function applyCTB(ps){
+  $('c_place').value=ps.place; fillForms(); $('c_form').value=ps.form; $('c_mem').disabled=false; $('c_mem').value=ps.mem; $('c_owner').value=ps.owner;
+  $('c_elect').innerHTML='<option value="'+ps.elect+'"></option>'; $('c_elect').value=ps.elect; renderCTB();
+}
+document.querySelectorAll('[data-ctb]').forEach(function(b){b.addEventListener('click',function(){applyCTB(CTB_PRESETS[b.dataset.ctb]);});});
+
+// ---------- 标签页三 ----------
+var ODI_PRESETS={
+  kd:{stage:'plant',liab:true,fin:true,jv:false,multi:false,hold:false,sens:false,acq:false,us:false,owner:'local',amt:0.5},
+  survey:{stage:'survey',liab:false,fin:false,jv:false,multi:false,hold:false,sens:false,acq:false,us:false,owner:'local',amt:0.1},
+  hk:{stage:'plant',liab:true,fin:true,jv:false,multi:true,hold:true,sens:false,acq:false,us:false,owner:'local',amt:4}
+};
+var stage='plant';
+document.querySelectorAll('#stageSeg button').forEach(function(b){b.addEventListener('click',function(){stage=b.dataset.v; setSeg('stageSeg',stage); renderODI();});});
+var ODI_KEYS=['liab','fin','jv','multi','hold','sens','acq','us'];
+ODI_KEYS.forEach(function(k){$('q_'+k).addEventListener('change',renderODI);});
+$('q_owner').addEventListener('change',renderODI); $('q_amt').addEventListener('input',renderODI);
+function applyODI(ps){ stage=ps.stage; setSeg('stageSeg',stage); ODI_KEYS.forEach(function(k){$('q_'+k).checked=ps[k];}); $('q_owner').value=ps.owner; $('q_amt').value=ps.amt; renderODI(); }
+document.querySelectorAll('[data-odi]').forEach(function(b){b.addEventListener('click',function(){applyODI(ODI_PRESETS[b.dataset.odi]);});});
+function renderODI(){
+  var q={stage:stage,owner:$('q_owner').value,amt:parseFloat($('q_amt').value)};
+  ODI_KEYS.forEach(function(k){q[k]=$('q_'+k).checked;});
+  $('o_amt').textContent=`${q.amt.toFixed(1)} × USD 100 million`;
+  var R=odiAssess(q);
+  var names={rep:['Representative Office','Preparatory assistance'],branch:['branch office','Unincorporated business entities'],sub:[q.jv?'Joint Venture Subsidiary':'subsidiary company','Host country\'s independent legal entity'],hold:['Intermediate Holding Company','Coordination among multiple countries']};
+  $('recoBox').innerHTML=['rep','branch','sub','hold'].map(function(k){
+    var cls = R.rec===k ? 'on' : (R.alt.indexOf(k)>=0 ? 'alt' : '');
+    return '<div class="'+cls+'">'+names[k][0]+'<small>'+(cls==='on'?'Recommended':cls==='alt'?'Evaluable':names[k][1])+'</small></div>';
+  }).join('');
+  var vd=$('odiVerdict');
+  vd.className='verdict '+(q.sens?'v-bad':'v-ok');
+  vd.innerHTML='It is recommended to adopt '+names[R.rec][0]+(R.alt.length?'and evaluate the intermediate holding company':'')+'<small>'+(q.sens?'Projects involving sensitive countries or regions, or sensitive industries, require approval from both the development and commerce departments. The approval time must be included in the project budget.':'The project is not considered sensitive, and the development and commerce departments generally handle it through filing procedures.')+'</small>';
+  $('odiReasons').innerHTML='<ul class="list">'+R.reasons.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+  $('odiTable').innerHTML='<thead><tr><th>Segment</th><th>Requirements</th></tr></thead><tbody>'+R.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody>';
+}
+
+// ---------- 一键复位 ----------
+function resetAll(){ applyCF(CF_PRESETS.base); applyCTB(CTB_PRESETS.kdllc); applyODI(ODI_PRESETS.kd); }
+$('resetAll').addEventListener('click',resetAll);
+resetAll();
+</script>
+</body>
 </html>

@@ -1,94 +1,530 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="通过工作日比例带和所得来源条，按境内外服务日分配跨境劳务报酬。" />
-    <title>跨境劳务报酬分配 | 国际税收教学资源</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-6.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-transactions.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-transactions.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="chapter-6.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-6" data-tool-id="labor">
-    <header class="site-header">
-      <a class="brand" href="index.html">国际税收 <span>International Taxation</span></a>
-      <nav class="nav-links" aria-label="网站导航">
-        <a href="index.html">首页</a>
-        <a href="index.html#chapters">模拟器目录</a>
-        <a class="language-switch" href="../en/chapter-6.html" lang="en" hreflang="en" aria-label="切换为英文">English</a>
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">综合应用 / 教材第六章</p>
-          <h1>跨境劳务报酬分配</h1>
-        </div>
-        <div class="pixel-scene" data-pixel-scene="labor" data-label-person="跨境工作者" data-label-place-a="本国" data-label-place-b="境外" data-label-amount="劳务报酬" role="img" aria-label="跨境工作者在本国与境外提供劳务并取得报酬"></div>
-      </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业居民与倒置工作台</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row:last-child{border-bottom:none}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:150px;max-width:48vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.skip{opacity:.55}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.meter{position:relative;height:30px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.meter .zone{position:absolute;top:0;bottom:0}
+.meter .mark{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.meter .lbl{position:absolute;top:5px;font-size:11px;color:var(--muted)}
+.bars .bar{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bars .track{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bars .fill{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.bars .fill.lo{background:var(--bad)}
+.bars .gate{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:25%}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-6.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <h1>第六章 企业税收居民身份与税收倒置模拟器</h1>
+  <p>配合《国际税收基础》第6章使用。三个工作台分别演练中国居民企业与82号文判定、美国《国内收入法典》第7874条反倒置门槛，以及跨国并购与总部选址的三支柱权衡。</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll">恢复教材默认算例</button>
+    <button class="btn" id="themeBtn">切换深浅色</button>
+  </div>
+</header>
 
-      <nav class="tool-context" data-tool-context aria-label="相关基础"></nav>
-      <button class="parameter-toggle button" type="button" aria-expanded="false" aria-controls="scenario">调整参数 <span aria-hidden="true">＋</span></button>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">一 中国居民企业与82号文判定</button>
+  <button role="tab" aria-selected="false" data-tab="t2">二 第7874条反倒置门槛测算</button>
+  <button role="tab" aria-selected="false" data-tab="t3">三 并购与总部选址三支柱权衡</button>
+</nav>
 
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <section id="controlsWork" aria-labelledby="work-controls-title">
-            <p class="eyebrow">年度服务</p>
-            <h2 id="work-controls-title">报酬与工作日</h2>
-            <div class="field">
-              <label for="salary">报酬总额（元）</label>
-              <input id="salary" type="number" min="0" step="1000" value="480000" required />
-            </div>
-            <div class="field">
-              <label for="totalDays">全部服务日 <output id="totalDaysOut" for="totalDays">240 天</output></label>
-              <input id="totalDays" type="range" min="1" max="365" step="1" value="240" />
-            </div>
-            <div class="field">
-              <label for="domesticDays">本国服务日 <output id="domesticDaysOut" for="domesticDays">90 天</output></label>
-              <input id="domesticDays" type="range" min="0" max="240" step="1" value="90" />
-            </div>
-            <p class="input-help">“本国”随所适用的来源地规则而变；其余服务日计入境外。</p>
-          </section>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row"><button class="button" type="reset">重置参数 ↺</button></div>
-        </form>
-
-        <div class="results-column">
-          <section class="panel result-panel" id="workPanel" aria-labelledby="work-title">
-            <div class="section-heading"><div><p class="eyebrow">WORKDAY ALLOCATION</p><h2 id="work-title">服务日在哪里，报酬就分配到那里</h2></div></div>
-            <div class="sim-metrics work-metrics">
-              <div class="sim-metric"><span>本国来源报酬</span><strong id="domesticIncome">—</strong></div>
-              <div class="sim-metric"><span>境外来源报酬</span><strong id="foreignIncome">—</strong></div>
-              <div class="sim-metric"><span>境外来源比例</span><strong id="foreignPct">—</strong></div>
-            </div>
-            <section class="visual-section" aria-labelledby="calendar-title">
-              <div class="section-heading"><h3 id="calendar-title">工作日比例带</h3><p id="calendar-summary">—</p></div>
-              <div id="calendar-band" class="calendar-band" role="img" aria-label="本国与境外工作日比例"></div>
-              <div class="calendar-key"><span><i class="domestic-key"></i>本国服务</span><span><i class="foreign-key"></i>境外服务</span></div>
-            </section>
-            <section class="visual-section" aria-labelledby="work-source-title">
-              <div class="section-heading"><h3 id="work-source-title">报酬来源条</h3><p>总额 × 各地工作日 ÷ 全部工作日</p></div>
-              <div id="work-source-bar" class="work-source-bar" role="img" aria-label="本国与境外来源报酬比例"><span id="domesticBar" class="domestic-part"></span><span id="foreignBar" class="foreign-part"></span></div>
-              <div id="work-source-labels" class="work-source-labels"></div>
-              <p id="workFormula" class="sim-formula"></p>
-            </section>
-            <p class="sim-note">这里只分配来源。最终纳税还要分别判断居民身份、来源国国内法、协定短期受雇规则和居民国抵免。</p>
-            <p class="chapter-next"><a href="chapter-1.html">继续用乔丹案例计算抵免 →</a></p>
-          </section>
-        </div>
+<main>
+<!-- 工作台一 -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div class="card">
+      <h2>公司事实</h2>
+      <div class="presets">
+        <button class="btn" data-p1="kangda">康达亚太控股（教材默认）</button>
+        <button class="btn" data-p1="kangdaSub">康达亚太控股（具备当地实质）</button>
+        <button class="btn" data-p1="xinghai">星海科技（特拉华设立）</button>
+        <button class="btn" data-p1="xinghaiKY">星海科技（改为开曼设立）</button>
+        <button class="btn" data-p1="cmcc">香港注册中资控股上市公司</button>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="学习顺序"></nav>
-    </main>
-  </body>
+      <label class="row"><span>设立地</span>
+        <select id="inc">
+          <option value="cn">中国境内（大陆）</option>
+          <option value="hk">中国香港特别行政区</option>
+          <option value="sg">新加坡</option>
+          <option value="ky">开曼群岛</option>
+          <option value="de">美国特拉华州</option>
+        </select></label>
+      <label class="row"><span>主要控股投资者</span>
+        <select id="holder">
+          <option value="cnent">中国境内企业或企业集团</option>
+          <option value="cnind">中国自然人</option>
+          <option value="foreign">外国投资者</option>
+        </select></label>
+      <h3>82号文四项条件（须同时满足）</h3>
+      <label class="check"><input type="checkbox" id="c1"><span>高层管理人员及高层管理部门履职场所主要位于中国境内<small>高管常驻办公地、日常审批与汇报链条</small></span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>财务决策与人事决策由境内机构或人员决定或批准<small>借款、融资、风险管理、任免与薪酬</small></span></label>
+      <label class="check"><input type="checkbox" id="c3"><span>主要财产、会计账簿、公司印章、董事会和股东会纪要位于或存放于境内<small>核算系统、公章保管地、纪要归档地</small></span></label>
+      <label class="check"><input type="checkbox" id="c4"><span>半数及以上有投票权的董事或高管经常居住于境内<small>按下方董事人数自动判断，也可手动勾选</small></span></label>
+      <label class="row"><span>有投票权董事或高管总人数</span><input type="number" id="dirTotal" min="1" step="1"></label>
+      <label class="row"><span>其中经常居住于中国境内的人数</span><input type="number" id="dirCN" min="0" step="1"></label>
+      <h3>不适用82号文时的个案判断</h3>
+      <label class="check"><input type="checkbox" id="overall"><span>境内机构对生产经营、人员、账务、财产实施实质性全面管理和控制<small>《企业所得税法实施条例》第4条，主要投资者不是中国境内企业时使用</small></span></label>
+      <h3>本年所得（万元）</h3>
+      <label class="row"><span>从欧洲子公司取得的股息</span><input type="number" id="euDiv" min="0" step="10"></label>
+      <label class="row"><span>该股息已在境外缴纳的税款</span><input type="number" id="euTax" min="0" step="1"></label>
+      <label class="row"><span>从中国境内子公司取得的股息</span><input type="number" id="cnDiv" min="0" step="10"></label>
+      <label class="row"><span>向境外非居民股东分配的股息</span><input type="number" id="outDiv" min="0" step="10"></label>
+      <button class="btn" data-reset="t1" style="margin-top:10px">恢复本页默认算例</button>
+    </div>
+    <div class="card">
+      <h2>判定结果</h2>
+      <div id="r1verdict"></div>
+      <ul class="steps" id="r1steps"></ul>
+      <h3>本年中国税务后果（万元）</h3>
+      <table id="r1table"></table>
+      <div id="r1us"></div>
+      <p class="note">税率按教学口径设定。居民企业一般税率25%，非居民企业股息预提所得税10%，协定或安排可能降低实际税率。境外税款抵免按单项所得简化计算，以25%乘以境外所得为限额。是否认定居民企业最终由主管税务机关依全部事实判断。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 工作台二 -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div class="card">
+      <h2>交易事实</h2>
+      <div class="presets">
+        <button class="btn" data-p2="t64">表6-4 1,000股算例</button>
+        <button class="btn" data-p2="sba25">实质经营25%边界</button>
+        <button class="btn" data-p2="ex1">自测题三 情形一</button>
+        <button class="btn" data-p2="ex3">自测题三 情形三</button>
+        <button class="btn" data-p2="bk">汉堡王—蒂姆霍顿斯（2014）</button>
+        <button class="btn" data-p2="tyco">泰科—ADT（1997）</button>
+      </div>
+      <label class="row"><span>交易完成年份</span><input type="number" id="year" min="1980" max="2030" step="1"></label>
+      <label class="check"><input type="checkbox" id="acq"><span>外国公司按计划直接或间接取得美国公司实质上全部财产<small>第一步 收购条件</small></span></label>
+      <label class="check"><input type="checkbox" id="taxres"><span>新外国母公司是其设立国的税收居民<small>实质经营活动例外的前提</small></span></label>
+      <h3>第二步 扩大关联集团在新母公司设立国的占比（%）</h3>
+      <label class="row"><span>雇员人数</span><input type="number" id="s1" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>雇员薪酬总额</span><input type="number" id="s2" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>有形资产价值</span><input type="number" id="s3" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>营业收入</span><input type="number" id="s4" min="0" max="100" step="0.1"></label>
+      <h3>第三步 延续持股比例</h3>
+      <label class="row"><span>调整后新母公司总股份（股）</span><input type="number" id="totSh" min="1" step="1"></label>
+      <label class="row"><span>原美国股东因原持股取得的股份（按表决权）</span><input type="number" id="vSh" min="0" step="1"></label>
+      <label class="row"><span>原美国股东因原持股取得的股份（按价值）</span><input type="number" id="valSh" min="0" step="1"></label>
+      <input type="range" id="slider" min="0" max="100" step="0.1" aria-label="快速调整延续持股比例">
+      <p class="note">拖动滑块会把表决权与价值两项同时设为相同比例。</p>
+      <button class="btn" data-reset="t2" style="margin-top:6px">恢复本页默认算例</button>
+    </div>
+    <div class="card">
+      <h2>判定结果</h2>
+      <div id="r2verdict"></div>
+      <div class="meter" id="meter">
+        <div class="zone" style="left:0;width:60%;background:var(--ok-soft)"></div>
+        <div class="zone" style="left:60%;width:20%;background:var(--warn-soft)"></div>
+        <div class="zone" style="left:80%;width:20%;background:var(--bad-soft)"></div>
+        <span class="lbl" style="left:4px">未触发</span>
+        <span class="lbl" style="left:61%">受限倒置</span>
+        <span class="lbl" style="left:81%">视同国内公司</span>
+        <div class="mark" id="mark"></div>
+      </div>
+      <p class="note" style="margin-top:0">刻度为0%至100%，分界点为60%和80%，按表决权与价值两项中的较高者标示。</p>
+      <ul class="steps" id="r2steps"></ul>
+      <h3>四项25%测试</h3>
+      <div class="bars" id="bars"></div>
+      <div id="r2extra"></div>
+      <p class="note">本工作台只演示第7874条的判断骨架。现实交易还要依财政部规章剔除特定股份、确定测量期间，并另行核查第367条、利息扣除限制和转让定价等规则。汉堡王预设中的比例为示意值，公开文件只确认预计低于80%并预计满足四项25%测试。泰科预设中的约64%来自2004年委托书。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 工作台三 -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div class="card">
+      <h2>方案参数</h2>
+      <div class="presets">
+        <button class="btn" data-p3="base">教材默认算例</button>
+        <button class="btn" data-p3="k3600">非税成本升至3,600万元</button>
+        <button class="btn" data-p3="zero">迁往零税率法域</button>
+        <button class="btn" data-p3="old35">35%税率时代</button>
+      </div>
+      <h3>所有税负</h3>
+      <label class="row"><span>集团年应税利润（万元）</span><input type="number" id="P" min="0" step="1000"></label>
+      <label class="row"><span>留在母国的税率（%）</span><input type="number" id="tHome" min="0" max="60" step="0.5"></label>
+      <label class="row"><span>迁移后的有效税率（%）</span><input type="number" id="tNew" min="0" max="60" step="0.5"></label>
+      <label class="check"><input type="checkbox" id="floor"><span>适用15%全球最低税<small>迁移后税率低于15%时按15%计算，第21章展开</small></span></label>
+      <label class="row"><span>节税年限（年）</span><input type="number" id="n" min="1" max="40" step="1"></label>
+      <label class="row"><span>折现率（%）</span><input type="number" id="r" min="0" max="30" step="0.5"></label>
+      <h3>所有交易方 一次性成本（万元）</h3>
+      <label class="row"><span>应税股东提前缴纳的资本利得税</span><input type="number" id="c1x" min="0" step="500"></label>
+      <label class="row"><span>交易溢价、退出税与中介费用</span><input type="number" id="c2x" min="0" step="500"></label>
+      <h3>所有成本 每年非税成本（万元）</h3>
+      <label class="row"><span>声誉与政治风险</span><input type="number" id="k1" min="0" step="100"></label>
+      <label class="row"><span>公司治理与资本市场成本</span><input type="number" id="k2" min="0" step="100"></label>
+      <label class="row"><span>人员与管理实质成本</span><input type="number" id="k3" min="0" step="100"></label>
+      <button class="btn" data-reset="t3" style="margin-top:10px">恢复本页默认算例</button>
+    </div>
+    <div class="card">
+      <h2>净现值比较</h2>
+      <div id="r3verdict"></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">每年显性节税 S</div><div class="v" id="kS"></div></div>
+        <div class="kpi"><div class="k">年金现值系数</div><div class="v" id="kA"></div></div>
+        <div class="kpi"><div class="k">净收益现值</div><div class="v" id="kN"></div></div>
+      </div>
+      <table id="r3table"></table>
+      <h3>每年非税成本变动时的净收益现值</h3>
+      <svg id="chart" viewBox="0 0 520 220" width="100%" role="img" aria-label="净收益现值随每年非税成本变化的折线"></svg>
+      <p class="note">算式为 净收益现值 = (S − K) × 年金现值系数 − C。S为每年显性节税，K为每年非税成本合计，C为一次性成本合计。留在母国的方案作为基准，净收益现值为零。</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>单文件离线运行，不依赖任何外部资源。数字仅用于教学演示，不构成对任何企业的税务意见。</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(x, d){ d = (d === undefined) ? 1 : d; if(!isFinite(x)) return '—'; return x.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+
+  /* 主题与标签页 */
+  $('themeBtn').addEventListener('click', function(){
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+  var tabs = document.querySelectorAll('nav.tabs button');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('active', s.id === b.dataset.tab); });
+    try{ localStorage.setItem('ch6opus_tab', b.dataset.tab); }catch(e){}
+  }); });
+  try{ var saved = localStorage.getItem('ch6opus_tab'); if(saved){ var tb = document.querySelector('nav.tabs button[data-tab="'+saved+'"]'); if(tb) tb.click(); } }catch(e){}
+
+  function apply(obj){
+    Object.keys(obj).forEach(function(k){ var el = $(k); if(!el) return; if(el.type === 'checkbox') el.checked = !!obj[k]; else el.value = obj[k]; });
+  }
+
+  /* ---------- 工作台一 ---------- */
+  var P1 = {
+    kangda:    {inc:'hk', holder:'cnent', c1:1,c2:1,c3:1,c4:1, dirTotal:3, dirCN:3, overall:1, euDiv:1000, euTax:50, cnDiv:0, outDiv:0},
+    kangdaSub: {inc:'hk', holder:'cnent', c1:0,c2:0,c3:0,c4:0, dirTotal:5, dirCN:2, overall:0, euDiv:1000, euTax:50, cnDiv:0, outDiv:0},
+    xinghai:   {inc:'de', holder:'cnind', c1:1,c2:1,c3:1,c4:1, dirTotal:5, dirCN:4, overall:1, euDiv:0, euTax:0, cnDiv:500, outDiv:300},
+    xinghaiKY: {inc:'ky', holder:'cnind', c1:1,c2:1,c3:1,c4:1, dirTotal:5, dirCN:4, overall:1, euDiv:0, euTax:0, cnDiv:500, outDiv:300},
+    cmcc:      {inc:'hk', holder:'cnent', c1:1,c2:1,c3:1,c4:1, dirTotal:9, dirCN:6, overall:1, euDiv:0, euTax:0, cnDiv:10000, outDiv:4000}
+  };
+  var incName = {cn:'中国境内（大陆）', hk:'中国香港特别行政区', sg:'新加坡', ky:'开曼群岛', de:'美国特拉华州'};
+
+  function syncC4(){
+    var t = num('dirTotal'), c = num('dirCN');
+    if(t > 0) $('c4').checked = (c * 2 >= t);
+  }
+  ['dirTotal','dirCN'].forEach(function(id){ $(id).addEventListener('input', function(){ syncC4(); calc1(); }); });
+
+  function calc1(){
+    var inc = $('inc').value, holder = $('holder').value;
+    var cs = [$('c1').checked,$('c2').checked,$('c3').checked,$('c4').checked];
+    var all4 = cs.every(Boolean), met = cs.filter(Boolean).length;
+    var steps = [], resident = false, basis = '';
+    if(inc === 'cn'){
+      resident = true; basis = '依法在中国境内成立';
+      steps.push(['pass','第一条路径 设立地','依法在中国境内成立，直接认定为居民企业，无需再看管理地点。']);
+    } else {
+      steps.push(['fail','第一条路径 设立地','依'+incName[inc]+'法律成立，不满足境内成立条件，转入实际管理机构路径。']);
+      if(holder === 'cnent'){
+        steps.push(['pass','适用对象','主要控股投资者为中国境内企业或企业集团，属于境外注册中资控股企业，适用82号文四项条件。']);
+        if(all4){ resident = true; basis = '82号文四项条件同时满足';
+          steps.push(['pass','82号文四项条件','四项全部满足，判定实际管理机构在中国境内。']);
+        } else {
+          steps.push(['fail','82号文四项条件','满足'+met+'项，未达到四项同时满足的要求，不按82号文判定为居民企业。']);
+          if($('overall').checked){
+            steps.push(['pass','补充判断','虽未同时满足四项，但已勾选境内实施实质性全面管理，税务机关仍可能依实施条例第4条个案认定，须保留证据。']);
+          }
+        }
+      } else {
+        steps.push(['skip','适用对象','主要控股投资者不是中国境内企业，82号文不直接适用，改按实施条例第4条个案判断。']);
+        if($('overall').checked){ resident = true; basis = '实施条例第4条实质性全面管理在境内';
+          steps.push(['pass','个案判断','境内机构实施实质性全面管理和控制，认定实际管理机构在中国境内。']);
+        } else {
+          steps.push(['fail','个案判断','未显示境内实施实质性全面管理，不认定为中国居民企业。']);
+        }
+      }
+    }
+    var risk = (!resident && inc !== 'cn' && holder === 'cnent' && $('overall').checked);
+    var v = $('r1verdict');
+    if(resident){ v.className = 'verdict v-bad'; v.innerHTML = '判定为中国居民企业<small>依据 '+basis+'。就境内外全部所得在中国纳税。</small>'; }
+    else if(risk){ v.className = 'verdict v-warn'; v.innerHTML = '暂不按82号文认定，但存在个案认定风险<small>四项条件未同时满足，境内实质管理的事实仍可能被税务机关关注。</small>'; }
+    else { v.className = 'verdict v-ok'; v.innerHTML = '不构成中国居民企业<small>按非居民企业处理，仅就中国来源所得纳税。</small>'; }
+    $('r1steps').innerHTML = steps.map(function(s){ return '<li class="'+s[0]+'"><b>'+s[1]+'</b><br>'+s[2]+'</li>'; }).join('');
+
+    var eu = num('euDiv'), euT = num('euTax'), cn = num('cnDiv'), out = num('outDiv');
+    var rows = [];
+    if(resident){
+      var lim = eu*0.25, credit = Math.min(euT, lim), euCN = Math.max(0, lim - credit);
+      rows.push(['欧洲子公司股息并入中国税基，应纳税额 25% × '+fmt(eu,0), fmt(lim)]);
+      rows.push(['减 境外已缴税款抵免（以限额为上限）', '−'+fmt(credit)]);
+      rows.push(['欧洲股息本年在中国补缴', fmt(euCN)]);
+      rows.push(['境内子公司股息 居民企业之间免税', fmt(0)]);
+      rows.push(['向境外非居民股东分配股息 中国来源 10%扣缴', fmt(out*0.10)]);
+      rows.push(['<b>本年中国税款合计</b>', '<b>'+fmt(euCN + out*0.10)+'</b>']);
+    } else {
+      rows.push(['欧洲子公司股息 境外公司所得，本年不进入中国税基', fmt(0)]);
+      rows.push(['境内子公司向其分红 非居民企业 10%预提所得税', fmt(cn*0.10)]);
+      rows.push(['向境外股东分配股息 不属于中国来源所得', fmt(0)]);
+      rows.push(['<b>本年中国税款合计</b>', '<b>'+fmt(cn*0.10)+'</b>']);
+    }
+    $('r1table').innerHTML = '<tr><th>项目</th><th style="text-align:right">金额</th></tr>' + rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>'; }).join('');
+
+    var us = $('r1us'), html = '';
+    if(inc === 'de'){
+      html = resident
+        ? '<div class="verdict v-warn" style="margin-top:12px">中美双重居民公司<small>美国按设立地认定为美国国内公司，中国认定为居民企业。适用《中美税收协定》须由两国主管当局依第4条第3款协商，协商不成则不享受协定优惠。</small></div>'
+        : '<div class="verdict v-info" style="margin-top:12px">美国国内公司<small>美国按设立地认定为国内公司，与管理地点无关。</small></div>';
+    } else if(inc === 'hk' || inc === 'sg'){
+      html = '<div class="verdict v-info" style="margin-top:12px">'+(resident?'可能与'+incName[inc]+'形成双重居民争议':'当地居民身份另行判断')+'<small>美国视其为外国公司。'+(inc==='sg'?'新加坡看控制和管理是否在当地行使。':'申请香港居民身份证明书时，境外设立公司须证明通常在香港管理或控制，香港设立公司亦可能受协定加比规则影响。')+'</small></div>';
+    } else if(inc === 'ky'){
+      html = '<div class="verdict v-info" style="margin-top:12px">美国视其为外国公司<small>把设立地改为开曼后，美国判定随之改变，中国判定不受影响。</small></div>';
+    }
+    us.innerHTML = html;
+  }
+
+  /* ---------- 工作台二 ---------- */
+  var P2 = {
+    t64:  {year:2026, acq:1, taxres:1, s1:10, s2:10, s3:10, s4:10, totSh:1000, vSh:799, valSh:799},
+    sba25:{year:2026, acq:1, taxres:1, s1:28, s2:26, s3:27, s4:24.9, totSh:1000, vSh:800, valSh:800},
+    ex1:  {year:2026, acq:1, taxres:1, s1:30, s2:28, s3:26, s4:24, totSh:20000000, vSh:16200000, valSh:16200000},
+    ex3:  {year:2026, acq:1, taxres:1, s1:30, s2:28, s3:26, s4:24, totSh:20000000, vSh:13000000, valSh:13000000},
+    bk:   {year:2014, acq:1, taxres:1, s1:30, s2:30, s3:30, s4:30, totSh:1000, vSh:700, valSh:700},
+    tyco: {year:1997, acq:1, taxres:0, s1:5, s2:5, s3:5, s4:5, totSh:1000, vSh:640, valSh:640}
+  };
+  $('slider').addEventListener('input', function(){
+    var t = num('totSh'); var s = Math.round(t * parseFloat(this.value) / 100);
+    $('vSh').value = s; $('valSh').value = s; calc2();
+  });
+
+  function calc2(){
+    var yr = num('year'), acq = $('acq').checked, res = $('taxres').checked;
+    var s = [num('s1'),num('s2'),num('s3'),num('s4')];
+    var names = ['雇员人数','雇员薪酬','有形资产','营业收入'];
+    var tot = num('totSh');
+    var fv = tot > 0 ? num('vSh')/tot*100 : 0, fval = tot > 0 ? num('valSh')/tot*100 : 0;
+    var f = Math.max(fv, fval);
+    var fr = Math.round(f*1e6)/1e6;
+    var sbaAll = s.every(function(x){ return x >= 25; });
+    var sba = res && sbaAll;
+    var pre = yr < 2003;
+    var steps = [], cls, title, sub;
+
+    steps.push([acq?'pass':'fail','第一步 收购条件', acq ? '外国公司取得了美国公司实质上全部财产，继续第二步。' : '不满足收购条件，第7874条不适用。']);
+    if(!acq){
+      cls='v-ok'; title='第7874条不适用'; sub='没有取得美国公司实质上全部财产。';
+      steps.push(['skip','第二步 实质经营活动例外','无需判断。']);
+      steps.push(['skip','第三步 延续持股比例','无需判断。']);
+    } else {
+      var miss = s.map(function(x,i){ return x < 25 ? names[i]+' '+fmt(x)+'%' : null; }).filter(Boolean);
+      var msg = sba ? '新母公司为设立国税收居民，四项指标均达到25%，例外成立。'
+                    : (!res ? '新母公司不是设立国税收居民，例外不成立。' : '未达25%的指标 '+miss.join('，')+'，例外不成立。');
+      steps.push([sba?'pass':'fail','第二步 实质经营活动例外', msg]);
+      if(sba){
+        cls='v-ok'; title='实质经营活动例外成立，第7874条不适用'; sub='新母公司保持外国公司身份，不论延续持股比例高低。';
+        steps.push(['skip','第三步 延续持股比例','例外成立，无需计算。延续持股比例为 '+fmt(fr,2)+'%，仅供参考。']);
+      } else {
+        var txt = '按表决权 '+fmt(fv,2)+'%，按价值 '+fmt(fval,2)+'%，取较高者 '+fmt(fr,2)+'%。';
+        if(fr >= 80){ cls='v-bad'; title='延续持股比例达到80%，新母公司视同美国国内公司'; sub='换壳失去税收意义，集团顶层仍按美国国内公司就全球所得纳税。'; steps.push(['fail','第三步 延续持股比例', txt+' 达到80%。']); }
+        else if(fr >= 60){ cls='v-warn'; title='延续持股比例在60%至80%之间，受限倒置'; sub='新母公司保留外国公司身份，原美国公司成为倒置实体，10年适用期内倒置收益不得用净经营亏损或外国税收抵免冲减。'; steps.push(['fail','第三步 延续持股比例', txt+' 落入60%至80%区间。']); }
+        else { cls='v-ok'; title='延续持股比例低于60%，第7874条未触发'; sub='新母公司保持外国公司身份，仍须核查第367条等其他规则。'; steps.push(['pass','第三步 延续持股比例', txt+' 低于60%。']); }
+      }
+    }
+    if(pre && acq){
+      cls='v-info';
+      sub = '第7874条适用于2003年3月4日之后完成的收购，本交易当时不受该条约束。下方各步骤为按现行规则所作的回溯测算，结果为 '+title+'。';
+      title='历史交易 第7874条尚未制定';
+    }
+    $('r2verdict').className = 'verdict '+cls;
+    $('r2verdict').innerHTML = title+'<small>'+sub+'</small>';
+    $('r2steps').innerHTML = steps.map(function(x){ return '<li class="'+x[0]+'"><b>'+x[1]+'</b><br>'+x[2]+'</li>'; }).join('');
+    $('mark').style.left = 'calc('+Math.min(100,Math.max(0,fr))+'% - 1px)';
+    $('slider').value = Math.min(100, Math.max(0, fr));
+    $('bars').innerHTML = s.map(function(x,i){
+      var w = Math.min(100, Math.max(0, x));
+      return '<div class="bar"><span>'+names[i]+'</span><div class="track"><div class="fill'+(x<25?' lo':'')+'" style="width:'+w+'%"></div><div class="gate"></div></div><span class="num" style="text-align:right">'+fmt(x)+'%</span></div>';
+    }).join('');
+    var extra = '';
+    if(acq && !sba && fr >= 60 && fr < 80 && yr >= 2018){
+      extra = '<div class="verdict v-warn" style="margin-top:12px">2017年税改后的额外代价<small>2017年12月22日之后首次成为代理外国公司的新母公司，其股息不属于合格股息。原美国公司在法律颁布后10年内成为倒置实体的，按一次性汇回税扣除额的35%补税，且不得用抵免冲减。</small></div>';
+    }
+    $('r2extra').innerHTML = extra;
+  }
+
+  /* ---------- 工作台三 ---------- */
+  var P3 = {
+    base:  {P:80000, tHome:25, tNew:15, floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000},
+    k3600: {P:80000, tHome:25, tNew:15, floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1500, k2:1000, k3:1100},
+    zero:  {P:80000, tHome:25, tNew:0,  floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000},
+    old35: {P:80000, tHome:35, tNew:15, floor:0, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000}
+  };
+  function annuity(r, n){ return r === 0 ? n : (1 - Math.pow(1 + r, -n)) / r; }
+
+  function calc3(){
+    var P = num('P'), th = num('tHome')/100, tn = num('tNew')/100, floorOn = $('floor').checked;
+    var tEff = floorOn ? Math.max(tn, 0.15) : tn;
+    var S = P * (th - tEff);
+    var n = Math.max(1, Math.round(num('n'))), r = num('r')/100;
+    var A = annuity(r, n);
+    var C = num('c1x') + num('c2x');
+    var K = num('k1') + num('k2') + num('k3');
+    var NPV = (S - K) * A - C;
+    var Sstar = K + C / A;
+    var Kstar = S - C / A;
+    $('kS').textContent = fmt(S) + ' 万元';
+    $('kA').textContent = fmt(A, 4);
+    $('kN').textContent = fmt(NPV) + ' 万元';
+    var v = $('r3verdict');
+    if(S <= 0){ v.className='verdict v-bad'; v.innerHTML='迁移没有显性节税<small>迁移后的有效税率不低于母国税率，留在母国更优。</small>'; }
+    else if(NPV > 0){ v.className='verdict v-ok'; v.innerHTML='净收益现值为正，方案在财务上可以进一步论证<small>还须核查第7874条、82号文和受控外国企业规则等税法限制是否会改变S。</small>'; }
+    else { v.className='verdict v-bad'; v.innerHTML='净收益现值不为正，留在母国更优<small>非税成本或一次性成本已经吃掉了节税收益。</small>'; }
+    var rows = [
+      ['迁移后计税税率'+(floorOn && tn < 0.15 ? '（受15%全球最低税约束）' : ''), fmt(tEff*100)+'%'],
+      ['每年显性节税 S = 利润 × 税率差', fmt(S)+' 万元'],
+      ['每年非税成本合计 K', fmt(K)+' 万元'],
+      ['一次性成本合计 C', fmt(C)+' 万元'],
+      ['(S − K) × 年金现值系数', fmt((S-K)*A)+' 万元'],
+      ['<b>净收益现值</b>', '<b>'+fmt(NPV)+' 万元</b>'],
+      ['盈亏平衡年节税 S* = K + C ÷ 系数', fmt(Sstar)+' 万元'],
+      ['可承受的最高年非税成本 K* = S − C ÷ 系数', fmt(Kstar)+' 万元']
+    ];
+    $('r3table').innerHTML = rows.map(function(x){ return '<tr><td>'+x[0]+'</td><td class="num">'+x[1]+'</td></tr>'; }).join('');
+    drawChart(S, A, C, K, Kstar);
+  }
+
+  function drawChart(S, A, C, K, Kstar){
+    var svg = $('chart'), W=520, H=220, L=60, R=12, T=12, B=34;
+    var kMax = Math.max(1000, Math.ceil(Math.max(S, K*1.5, Kstar>0?Kstar*1.3:0)/1000)*1000);
+    var f = function(k){ return (S - k) * A - C; };
+    var y0 = f(0), y1 = f(kMax);
+    var yMax = Math.max(y0, y1, 0), yMin = Math.min(y0, y1, 0);
+    if(yMax === yMin){ yMax += 1; yMin -= 1; }
+    var px = function(k){ return L + (k/kMax)*(W-L-R); };
+    var py = function(y){ return T + (yMax - y)/(yMax - yMin)*(H-T-B); };
+    var g = '';
+    g += '<line x1="'+L+'" y1="'+py(0)+'" x2="'+(W-R)+'" y2="'+py(0)+'" stroke="currentColor" stroke-opacity=".35"/>';
+    g += '<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".35"/>';
+    for(var i=0;i<=4;i++){ var kk = kMax*i/4; g += '<text x="'+px(kk)+'" y="'+(H-B+16)+'" text-anchor="'+(i===4?'end':'middle')+'">'+fmt(kk,0)+'</text>'; }
+    [yMax, 0, yMin].forEach(function(y){ g += '<text x="'+(L-6)+'" y="'+(py(y)+4)+'" text-anchor="end">'+fmt(y,0)+'</text>'; });
+    g += '<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">每年非税成本 K（万元）</text>';
+    g += '<line x1="'+px(0)+'" y1="'+py(y0)+'" x2="'+px(kMax)+'" y2="'+py(y1)+'" style="stroke:var(--accent);stroke-width:2.5"/>';
+    if(Kstar > 0 && Kstar < kMax){ g += '<line x1="'+px(Kstar)+'" y1="'+T+'" x2="'+px(Kstar)+'" y2="'+(H-B)+'" style="stroke:var(--warn)" stroke-dasharray="4 3"/>';
+      g += '<text x="'+(px(Kstar)+4)+'" y="'+(T+10)+'">K* '+fmt(Kstar,0)+'</text>'; }
+    if(K <= kMax){ g += '<circle cx="'+px(K)+'" cy="'+py(f(K))+'" r="5" style="fill:'+(f(K)>0?'var(--ok)':'var(--bad)')+'"/>'; }
+    svg.style.color = 'var(--ink)';
+    svg.innerHTML = g;
+  }
+
+  /* ---------- 绑定与复位 ---------- */
+  var groups = {
+    t1:{presets:P1, def:'kangda', calc:calc1, attr:'data-p1'},
+    t2:{presets:P2, def:'t64', calc:calc2, attr:'data-p2'},
+    t3:{presets:P3, def:'base', calc:calc3, attr:'data-p3'}
+  };
+  Object.keys(groups).forEach(function(key){
+    var g = groups[key];
+    document.querySelectorAll('['+g.attr+']').forEach(function(b){
+      b.addEventListener('click', function(){ apply(g.presets[b.getAttribute(g.attr)]); g.calc(); });
+    });
+    document.querySelectorAll('#'+key+' input, #'+key+' select').forEach(function(el){
+      if(el.id === 'slider' || el.id === 'dirTotal' || el.id === 'dirCN') return;
+      el.addEventListener('input', g.calc); el.addEventListener('change', g.calc);
+    });
+  });
+  document.querySelectorAll('[data-reset]').forEach(function(b){
+    b.addEventListener('click', function(){ var g = groups[b.dataset.reset]; apply(g.presets[g.def]); g.calc(); });
+  });
+  function resetAll(){ Object.keys(groups).forEach(function(k){ var g = groups[k]; apply(g.presets[g.def]); g.calc(); }); }
+  $('resetAll').addEventListener('click', resetAll);
+  resetAll();
+})();
+</script>
+</body>
 </html>

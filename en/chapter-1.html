@@ -1,287 +1,600 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="Compare Jordan’s consulting fee under no relief, deduction, and credit, with an adjustable foreign-source share."
-    />
-    <title>Consulting Fee Tax Comparison | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-1.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-investment.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-investment.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="./chapter-1.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning chapter-1 simulator-page" data-tool-id="jordan">
-    <header class="site-header">
-      <a class="brand" href="./index.html"
-        >International Taxation <span>WebSource</span></a
-      >
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="./index.html">Home</a
-        ><a href="./index.html#chapters">Simulator catalog</a
-        ><a
-          class="language-switch"
-          href="../cn/chapter-1.html"
-          lang="zh-CN"
-          hreflang="zh-CN"
-          aria-label="Switch to Chinese"
-          >中文</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">CORE CALCULATIONS / TEXTBOOK CHAPTER 1</p>
-          <h1>Consulting fee tax comparison</h1>
-        </div>
-        <div>
-          <div class="pixel-scene" data-pixel-scene="consulting" data-label-person="Jordan" data-label-company="Angolan client" data-label-place-a="New York" data-label-place-b="Angola" data-label-left="Services" data-label-right="Consulting fee" data-label-amount="Fee" role="img" aria-label="Jordan works in New York for a client paying a consulting fee from Angola"></div>
-        </div>
-      </section>
-      <nav class="tool-links" aria-label="Tools in this chapter">
-        <a href="chapter-1.html" aria-current="page">Consulting fee</a>
-        <a href="chapter-1-profit.html">Profit shifting</a>
-        <a href="chapter-1-cases.html">Treaty cases</a>
-      </nav>
-      <p class="chapter-context"><a href="chapter-3.html#neutrality">Exemption and capital neutrality →</a></p>
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="parameter-controls"
-      >
-        Adjust inputs <span aria-hidden="true">＋</span>
-      </button>
-      <div class="workspace">
-        <section
-          class="panel parameter-panel"
-          id="parameter-controls"
-          aria-labelledby="inputs-heading"
-        >
-          <p class="eyebrow">01 / Inputs</p>
-          <h2 id="inputs-heading">Set up the case</h2>
-          <div class="field">
-            <label for="fee">Consulting fee (USD)</label>
-            <div class="money-input">
-              <span aria-hidden="true">$</span
-              ><input
-                id="fee"
-                type="number"
-                min="0"
-                step="any"
-                value="5000"
-                inputmode="decimal"
-                aria-describedby="fee-error"
-              />
-            </div>
-            <p class="error" id="fee-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label class="range-label" for="us-rate"
-              ><span>US tax rate</span
-              ><output id="us-output" for="us-rate">50%</output></label
-            ><input
-              id="us-rate"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              step="1"
-            />
-          </div>
-          <div class="field">
-            <label class="range-label" for="ao-rate"
-              ><span>Angolan tax rate</span
-              ><output id="ao-output" for="ao-rate">50%</output></label
-            ><input
-              id="ao-rate"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              step="1"
-            />
-          </div>
-          <div class="rate-presets" role="group" aria-label="Set the Angolan tax rate quickly">
-            <span>Try</span>
-            <button type="button" data-rate="20" aria-pressed="false">20%</button>
-            <button type="button" data-rate="30" aria-pressed="false">30%</button>
-            <button type="button" data-rate="50" aria-pressed="true">50%</button>
-            <button type="button" data-rate="70" aria-pressed="false">70%</button>
-          </div>
-          <div class="field">
-            <label class="range-label" for="foreign-share"
-              ><span>Foreign-source share</span
-              ><output id="foreign-share-output" for="foreign-share">100%</output></label
-            ><input
-              id="foreign-share"
-              type="range"
-              min="0"
-              max="100"
-              value="100"
-              step="1"
-            />
-          </div>
-          <fieldset class="field">
-            <legend>Foreign-source share presets</legend>
-            <div class="scenario-grid">
-              <label class="scenario"
-                ><input
-                  type="radio"
-                  name="mode"
-                  value="comparison"
-                  checked
-                /><span
-                  ><strong>Teaching comparison</strong
-                  ><small>Preset: 100% foreign-source share</small></span
-                ></label
-              ><label class="scenario"
-                ><input type="radio" name="mode" value="jordan" /><span
-                  ><strong>Jordan’s case</strong
-                  ><small>US-source preset · Set to 0%</small></span
-                ></label
-              >
-            </div>
-          </fieldset>
-          <button class="button" type="button" id="reset">Reset inputs ↺</button>
-        </section>
-        <section class="panel results" aria-labelledby="results-heading">
-          <header class="results-heading">
-            <div>
-              <p class="eyebrow">02 / Visual calculation</p>
-              <h2 id="results-heading">Income is divided into taxes and after-tax earnings</h2>
-            </div>
-            <p id="mode-note" class="mode-badge"></p>
-          </header>
-          <aside id="assumption-panel" class="assumption-panel" aria-label="Key assumptions for the current mode"></aside>
-          <section class="comparison" aria-labelledby="comparison-heading">
-            <div class="comparison-heading">
-              <h3 id="comparison-heading">Compare three methods</h3>
-              <p id="comparison-insight" class="comparison-insight" aria-live="polite"></p>
-            </div>
-            <div class="bar-legend" aria-label="Stacked bar legend">
-              <span><i style="--c: var(--flow-after)"></i>After-tax income</span>
-              <span><i style="--c: var(--flow-ao)"></i>Angolan tax</span>
-              <span><i style="--c: var(--flow-us)"></i>US tax</span>
-              <span><i class="legend-reference"></i>Original fee</span>
-            </div>
-            <div id="income-bars"></div>
-          </section>
-          <section class="worked-example" aria-labelledby="worked-heading">
-            <div class="process-heading">
-              <div>
-                <h3 id="worked-heading">Follow the money, step by step</h3>
-              </div>
-              <div class="method-tabs" role="group" aria-label="Choose a calculation method">
-                <button type="button" data-method="0" aria-pressed="false">
-                  <span>No relief</span><small>Same tax base</small></button
-                ><button type="button" data-method="1" aria-pressed="false">
-                  <span>Tax deduction</span><small>Reduce the base</small></button
-                ><button type="button" data-method="2" aria-pressed="true">
-                  <span>Foreign tax credit</span><small>Reduce the tax</small>
-                </button>
-              </div>
-            </div>
-            <div class="money-flow" id="money-flow">
-              <div class="flow-source">
-                <span>Consulting fee</span><strong id="flow-amount">$5,000</strong>
-              </div>
-              <svg
-                class="flow-connectors"
-                viewBox="0 0 120 230"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path id="flow-path-ao" d="M0 115 C55 115 55 38 120 38" />
-                <path id="flow-path-us" d="M0 115 L120 115" />
-                <path id="flow-path-after" d="M0 115 C55 115 55 192 120 192" />
-              </svg>
-              <div class="flow-destinations">
-                <div class="flow-node flow-ao" id="flow-node-ao">
-                  <span class="flow-label"><i>AO</i>Angolan tax</span>
-                  <strong id="flow-ao-tax">$2,500</strong>
-                </div>
-                <div class="flow-node flow-us" id="flow-node-us">
-                  <span class="flow-label"><i>US</i>US tax</span>
-                  <strong id="flow-us-tax">$0</strong>
-                </div>
-                <div class="flow-node flow-after" id="flow-node-after">
-                  <span class="flow-label"><i>NET</i>After-tax income</span>
-                  <strong id="flow-after-tax">$2,500</strong>
-                </div>
-              </div>
-            </div>
-            <p id="flow-insight" class="flow-insight"></p>
-            <div id="calculation-steps" class="calculation-steps"></div>
-          </section>
-          <details class="explore-panel" id="explore-details">
-            <summary>
-              <span>Explore further<small>Rate curves, credit limit, and full tax table</small></span>
-            </summary>
-            <div class="explore-content">
-              <section class="trend-panel" aria-labelledby="trend-heading">
-                <div class="trend-heading">
-                  <h3 id="trend-heading">As the Angolan tax rate changes</h3>
-                  <div class="legend" aria-label="Chart legend">
-                    <span><i style="--c: var(--method-no-relief)"></i>No relief</span>
-                    <span><i style="--c: var(--method-deduction)"></i>Tax deduction</span>
-                    <span><i style="--c: var(--method-credit)"></i>Foreign tax credit</span>
-                  </div>
-                </div>
-                <div class="chart-box">
-                  <canvas
-                    id="chart"
-                    role="img"
-                    aria-label="After-tax income under three methods as the Angolan tax rate changes; a dashed line and dots mark the current rate"
-                  ></canvas>
-                </div>
-                <p class="chart-note">Horizontal: Angolan tax rate · Vertical: after-tax income · Dots: current results</p>
-              </section>
-              <h3 class="table-heading">Full data for this case</h3>
-              <div class="calc-results">
-                <div class="calc-metric">
-                  <span>Angolan tax</span><strong id="ao-tax">—</strong>
-                </div>
-                <div class="calc-metric">
-                  <span>US credit limit</span><strong id="credit-limit">—</strong>
-                </div>
-                <div class="calc-metric">
-                  <span>Credit applied</span><strong id="credit">—</strong>
-                </div>
-              </div>
-              <div class="table-wrap" id="comparison-table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">US tax treatment</th>
-                      <th scope="col">Angolan tax</th>
-                      <th scope="col">US tax</th>
-                      <th scope="col">Combined tax</th>
-                      <th scope="col">After-tax income</th>
-                    </tr>
-                  </thead>
-                  <tbody id="results-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 · International taxation and double taxation</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --ink:#1f2328; --muted:#5d6670; --line:#d9d4c7;
+  --accent:#1f5f8b; --accent-soft:#e3eef6;
+  --src:#c2643a; --res:#3a6ea5; --net:#3f8f5a; --lost:#9a9a9a;
+  --warn:#b23b3b; --warn-soft:#f7e3e1; --ok:#2f7d4f; --ok-soft:#e0f1e6; --mid:#a07a12; --mid-soft:#f6edd2;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181b; --panel:#1f2226; --ink:#e8e6e1; --muted:#a3a9b0; --line:#363a40;
+    --accent:#7db4dc; --accent-soft:#22313d;
+    --src:#e08a5f; --res:#79a7d9; --net:#6cc08a; --lost:#777;
+    --warn:#ef8a80; --warn-soft:#3a2321; --ok:#7ed39c; --ok-soft:#1f3326; --mid:#e2c06a; --mid-soft:#382f17;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181b; --panel:#1f2226; --ink:#e8e6e1; --muted:#a3a9b0; --line:#363a40;
+  --accent:#7db4dc; --accent-soft:#22313d;
+  --src:#e08a5f; --res:#79a7d9; --net:#6cc08a; --lost:#777;
+  --warn:#ef8a80; --warn-soft:#3a2321; --ok:#7ed39c; --ok-soft:#1f3326; --mid:#e2c06a; --mid-soft:#382f17;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;line-height:1.65}
+header{padding:20px 16px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:1.55rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+.topbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+button{font:inherit;cursor:pointer}
+.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 12px}
+.presets{max-width:1280px;margin:8px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets span{color:var(--muted);font-size:.92rem;margin-right:4px}
+.preset{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:.95rem}
+.preset:hover,.preset:focus-visible{background:var(--accent);color:var(--panel)}
+nav.tabs{max-width:1280px;margin:14px auto 0;padding:0 16px;display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-2px;font-size:1.02rem;font-weight:600}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+section.mod{display:none}
+section.mod.active{display:block}
+.intro{color:var(--muted);margin:0 0 14px;max-width:72em}
+.grid{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:1.08rem}
+.ctrl{margin-bottom:14px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.96rem}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{flex:1 1 auto;border:0;background:transparent;color:var(--ink);padding:7px 10px;font-size:.92rem;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel);font-weight:600}
+.seg-label{font-weight:600;font-size:.96rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.stat .k{font-size:.85rem;color:var(--muted)}
+.stat .v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.stat.src .v{color:var(--src)} .stat.res .v{color:var(--res)} .stat.net .v{color:var(--net)}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:700;font-size:1.05rem;margin:4px 0}
+.badge.dt{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.badge.nt{background:var(--mid-soft);color:var(--mid);border:1px solid var(--mid)}
+.badge.st{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.note{font-size:.93rem;color:var(--muted);margin:8px 0 0}
+.explain{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.alert{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.formula{font-family:inherit;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.95rem}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.qcard{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px;box-shadow:var(--shadow);transition:transform .12s}
+.qcard:hover{transform:translateY(-2px)}
+.qcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.qcard .n{font-size:.85rem;color:var(--accent);font-weight:700}
+.qcard .t{font-weight:700;margin:2px 0 4px}
+.qcard .d{font-size:.9rem;color:var(--muted)}
+.detail{margin-top:16px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:16px}
+.part{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.part.hl{border-color:var(--accent);background:var(--accent-soft)}
+.part h4{margin:0 0 2px;font-size:1rem}
+.part .half{font-size:.8rem;color:var(--muted)}
+.part ol{margin:6px 0 0;padding-left:0;list-style:none;font-size:.92rem}
+.part li{padding:2px 0}
+.part li b{display:inline-block;min-width:3.6em;color:var(--accent)}
+.part li.hl{font-weight:700}
+footer{max-width:1280px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:.85rem}
+@media (min-width:1500px){html{font-size:18px}}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-1.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>International taxation and double taxation</h1>
+      <p class="sub">Jordan’s $5,000 consulting fee and six questions about Kangda’s international expansion</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark themes">Toggle theme</button>
+  </div>
+</header>
+
+<div class="presets" role="group" aria-label="Classroom scenarios">
+  <span>Classroom scenarios</span>
+  <button class="preset" type="button" data-preset="base">Jordan Benchmark Case (50% / 50% double taxation)</button>
+  <button class="preset" type="button" data-preset="cut20">Source country’s tax reduction to 20% compared to the tax credit and tax exemption threshold</button>
+  <button class="preset" type="button" data-preset="ao65">Angola 2026 Practical 6.5% Withholding Case</button>
+  <button class="preset" type="button" data-preset="reverse">Luanda Advisory Reverse Double Non-Taxation Case</button>
+  <button class="preset" type="button" data-preset="split25">25% of Luanda performance of services case</button>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Modules">
+  <button class="tab" role="tab" id="t1" aria-controls="m1" data-tab="m1">Cross-border invoices and withholding</button>
+  <button class="tab" role="tab" id="t2" aria-controls="m2" data-tab="m2">Four methods of tax relief</button>
+  <button class="tab" role="tab" id="t3" aria-controls="m3" data-tab="m3">Foreign tax credit limit</button>
+  <button class="tab" role="tab" id="t4" aria-controls="m4" data-tab="m4">Kangda’s six questions</button>
+</nav>
+
+<main>
+<!-- 模块一 -->
+<section class="mod" id="m1" role="tabpanel" aria-labelledby="t1">
+  <p class="intro">Adjust the amount of the bill, the tax rates of both countries, and the tax collection methods. Observe how the same bill is distributed between the two countries. The country of residence will be subject to the ordinary foreign tax credit method, and the foreign tax credit limit will be calculated according to the country of residence&#x27;s own rules. The model assumes that in the United States, the source of income is determined based on the actual place of performance of services, while in Angola, the source of income is determined based on the location of the paying enterprise.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Transaction facts</h3>
+      <div class="ctrl"><label for="m1fee">Total consulting fees<output id="m1feeO"></output></label><input type="range" id="m1fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m1r">Residence-country tax rate<output id="m1rO"></output></label><input type="range" id="m1r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m1s">Source-country tax rate<output id="m1sO"></output></label><input type="range" id="m1s" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><span class="seg-label">Service Direction</span>
+        <div class="seg" data-seg="m1dir">
+          <button type="button" data-v="A" aria-pressed="true">New York consultants serve the clients in Luanda</button>
+          <button type="button" data-v="B" aria-pressed="false">Luanda Consultants serve clients in New York</button>
+        </div></div>
+      <div class="ctrl"><span class="seg-label">Taxation methods in the source country</span>
+        <div class="seg" data-seg="m1mode">
+          <button type="button" data-v="late" aria-pressed="false">post-event demand</button>
+          <button type="button" data-v="wh" aria-pressed="true">withholding at source during payment</button>
+        </div></div>
+      <div class="ctrl"><span class="seg-label">Scope of taxation in the country of residence</span>
+        <div class="seg" data-seg="m1sys">
+          <button type="button" data-v="world" aria-pressed="true">Global Taxation</button>
+          <button type="button" data-v="terr" aria-pressed="false">territorial taxation</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h3>Results of taxation in two countries</h3>
+      <div id="m1badge"></div>
+      <div id="m1flow"></div>
+      <div class="stats">
+        <div class="stat src"><div class="k" id="m1kS">Source country&#x27;s actual tax payments</div><div class="v" id="m1vS"></div></div>
+        <div class="stat res"><div class="k" id="m1kR">Taxes actually paid by the country of residence</div><div class="v" id="m1vR"></div></div>
+        <div class="stat net"><div class="k">The net amount received by the payee after tax</div><div class="v" id="m1vN"></div></div>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+      <div class="explain" id="m1exp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块二 -->
+<section class="mod" id="m2" role="tabpanel" aria-labelledby="t2">
+  <p class="intro">Assume the residence country treats the income as foreign-source, the foreign tax qualifies for relief, and the recipient has no other income or expenses. Change the two rates to see how the fee is divided between the recipient and the two treasuries.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Tax rate setting</h3>
+      <div class="ctrl"><label for="m2fee">Total consulting fees<output id="m2feeO"></output></label><input type="range" id="m2fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m2s">Source-country tax rate<output id="m2sO"></output></label><input type="range" id="m2s" min="0" max="80" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m2r">Residence-country tax rate<output id="m2rO"></output></label><input type="range" id="m2r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="explain" id="m2exp"></div>
+    </div>
+    <div class="card">
+      <h3>How the fee is divided</h3>
+      <div id="m2bars"></div>
+      <div class="legend"><span><i style="background:var(--src)"></i>Source-country treasury</span><span><i style="background:var(--res)"></i>Residence-country treasury</span><span><i style="background:var(--net)"></i>Payee&#x27;s net income</span></div>
+      <table id="m2table" style="margin-top:12px"></table>
+      <h3 style="margin-top:18px">The net income of the payee when the tax rate in the source country changes</h3>
+      <div id="m2line"></div>
+      <div class="legend"><span><i style="background:var(--lost)"></i>No relief</span><span><i style="background:var(--src)"></i>Deduction</span><span><i style="background:var(--res)"></i>Ordinary credit</span><span><i style="background:var(--net)"></i>Full exemption</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块三 -->
+<section class="mod" id="m3" role="tabpanel" aria-labelledby="t3">
+  <p class="intro">The country of residence only recognizes the portion of work that was actually completed outside the country as income from foreign sources, and divides it according to the proportion of working time. Adjust the proportion of work carried out abroad to see how much of the taxes already deducted abroad can actually be offset.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Diagnostic criteria</h3>
+      <div class="ctrl"><label for="m3p">Proportion of overseas field work<output id="m3pO"></output></label><input type="range" id="m3p" min="0" max="100" step="5" value="0"></div>
+      <div class="ctrl"><label for="m3fee">Total consulting fees<output id="m3feeO"></output></label><input type="range" id="m3fee" min="1000" max="20000" step="500" value="5000"></div>
+      <div class="ctrl"><label for="m3r">Residence-country tax rate<output id="m3rO"></output></label><input type="range" id="m3r" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><label for="m3s">Source country withholding rate<output id="m3sO"></output></label><input type="range" id="m3s" min="0" max="60" step="0.5" value="50"></div>
+      <div class="ctrl"><span class="seg-label">Two Countries of Origin Rule</span>
+        <div class="seg" data-seg="m3conf">
+          <button type="button" data-v="yes" aria-pressed="true">In case of conflict, the source country will impose a full deduction of taxes</button>
+          <button type="button" data-v="no" aria-pressed="false">No conflicts, only taxes are deducted from the overseas portion.</button>
+        </div></div>
+    </div>
+    <div class="card">
+      <h3>Calculation of foreign tax credit limit</h3>
+      <div class="formula" id="m3formula"></div>
+      <div id="m3bars"></div>
+      <div class="stats">
+        <div class="stat src"><div class="k">Foreign tax withheld</div><div class="v" id="m3vW"></div></div>
+        <div class="stat"><div class="k">Available foreign tax credit limit</div><div class="v" id="m3vL"></div></div>
+        <div class="stat res"><div class="k">Allowable foreign tax credit</div><div class="v" id="m3vC"></div></div>
+        <div class="stat res"><div class="k">Additional residence-country tax</div><div class="v" id="m3vA"></div></div>
+        <div class="stat"><div class="k">Taxes owed by foreign countries that cannot be credited</div><div class="v" id="m3vU"></div></div>
+        <div class="stat net"><div class="k">The net amount received by the payee after tax</div><div class="v" id="m3vN"></div></div>
+      </div>
+      <div id="m3alert"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块四 -->
+<section class="mod" id="m4" role="tabpanel" aria-labelledby="t4">
+  <p class="intro">Click on any issue encountered during Kangda Group&#x27;s international expansion, to view the corresponding articles, chapters, key tax laws, and financial decision-making points. The entire book is divided into two parts, with a total of seven articles and twenty-four chapters.</p>
+  <div class="qgrid" id="qgrid"></div>
+  <div class="card detail" id="qdetail"></div>
+  <div class="parts" id="parts"></div>
+</section>
+</main>
+
+<footer>The tax rates used in this simulator are all educational settings. The 6.5% withholding rate in Angola corresponds to the general scenario where a business with a tax return file in 2026 pays consulting fees to independent advisors. The specific applicable regulations shall be in accordance with current laws. This is an offline single-file simulation, requiring no internet connection.</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v, d){ var x = parseFloat(v); return isFinite(x) ? x : d; }
+  function money(v){ var x = isFinite(v) ? Math.round(v) : 0; if (Object.is(x, -0)) x = 0; return `${x.toLocaleString("en-US")} USD`; }
+  function moneyShort(v){ var x = isFinite(v) ? Math.round(v) : 0; return x.toLocaleString("en-US"); }
+  function pct(v){ var x = isFinite(v) ? v : 0; return (Math.round(x * 10) / 10) + "%"; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+  /* 分段按钮 */
+  var segState = { m1dir:"A", m1mode:"wh", m1sys:"world", m3conf:"yes" };
+  function setSeg(name, v){
+    segState[name] = v;
+    var box = document.querySelector('[data-seg="' + name + '"]');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-seg]"), function(box){
+    var name = box.getAttribute("data-seg");
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if (!b) return;
+      setSeg(name, b.getAttribute("data-v")); renderAll();
+    });
+  });
+
+  /* 标签页 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(id, push){
+    if (!$(id)) id = "m1";
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("data-tab")).classList.toggle("active", on);
+    });
+    if (push) { try { history.replaceState(null, "", "#" + id); } catch(e) {} }
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab"), true); });
+    t.addEventListener("keydown", function(e){
+      var k = e.key, j = -1;
+      if (k === "ArrowRight") j = (i + 1) % tabs.length;
+      if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (j >= 0) { e.preventDefault(); tabs[j].focus(); showTab(tabs[j].getAttribute("data-tab"), true); }
+    });
+  });
+  window.addEventListener("hashchange", function(){ showTab(location.hash.slice(1), false); });
+
+  /* 主题 */
+  $("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  /* ========== 模块一 ========== */
+  function renderM1(){
+    var F = num($("m1fee").value, 5000), r = num($("m1r").value, 50) / 100, s = num($("m1s").value, 50) / 100;
+    var dir = segState.m1dir, mode = segState.m1mode, sys = segState.m1sys;
+    $("m1feeO").textContent = money(F); $("m1rO").textContent = pct(r * 100); $("m1sO").textContent = pct(s * 100);
+    var resName, srcName, srcClaim = 0, srcCollected = 0, resTax = 0, badge, cls, exp = "";
+    if (dir === "A") {
+      resName = "United States"; srcName = "Angola";
+      $("m1r").previousElementSibling.firstChild.nodeValue = "Tax rate of the country of residence (United States)";
+      $("m1s").previousElementSibling.firstChild.nodeValue = "Source country tax rate (Angola)";
+      srcClaim = s * F;
+      srcCollected = mode === "wh" ? srcClaim : 0;
+      /* 纽约完成全部工作，美国认定为美国来源，抵免限额为零 */
+      var limit = 0;
+      var credit = Math.min(srcCollected, limit);
+      resTax = Math.max(0, r * F - credit);
+      if (srcClaim > 0 && r > 0) { badge = "International juridical double taxation"; cls = "dt"; }
+      else if (srcClaim > 0 || r > 0) { badge = "Taxed in one country"; cls = "st"; }
+      else { badge = "Double non-taxation"; cls = "nt"; }
+      exp = `Jordan lives in New York and performs all the work there. The United States taxes the fee as both the country of residence and the place of performance. ${(sys === "terr" ? "Domestic-source income remains taxable under territorial taxation." : "")} Angola sources the fee to the payer’s location and claims ${money(srcClaim)}.`;
+      if (mode === "wh") {
+        exp += ` Withholding transfers the tax to Angola on the payment date. Jordan receives ${money(F - srcCollected)}. Under U.S. source rules, none of the income is foreign-source, so the credit limit is zero. None of the withholding can be credited.`;
+      } else {
+        exp += ` Jordan receives the full ${money(F)} up front and still owes Angola ${money(srcClaim)}. The model records no cash collection because enforcement abroad is difficult. Both countries retain their tax claims.`;
+      }
+    } else {
+      resName = "Angola"; srcName = "United States";
+      $("m1r").previousElementSibling.firstChild.nodeValue = "Country of residence tax rate (Angola)";
+      $("m1s").previousElementSibling.firstChild.nodeValue = "Tax rate of the payer's country (United States)";
+      srcClaim = 0; srcCollected = 0;
+      resTax = sys === "world" ? r * F : 0;
+      if (resTax > 0) { badge = "Taxed in one country"; cls = "st"; }
+      else { badge = "Double non-taxation"; cls = "nt"; }
+      exp = "The consultant is only a resident of Angola, and all work is completed in Luanda. The paying client is located in New York. In the United States, it is determined based on the place where the services are performed. This is considered income from a source outside the United States, and therefore is not taxed for non-residents. There is also no requirement for withholding when making payments. In Angola, it is determined based on the location of the paying company, and it is also considered income from a source outside the country.";
+      exp += sys === "world"
+        ? `Angola taxes its residents on worldwide income, so it collects ${money(resTax)} on the fee. Only Angola taxes it.`
+        : "Angola imposes taxes only on income originating from its own territory. Such income is not taxed in either country, resulting in a situation of double non-taxation.";
+      if (mode === "wh") exp += "In this case, the United States does not consider this income as originating from its territory. Changing the tax treatment method does not alter this result.";
+    }
+    var net = F - srcCollected - resTax;
+    $("m1kS").textContent = `${(dir === "A" ? `Source country (${srcName})` : `Payer’s country (${srcName})`)}: tax collected`;
+    $("m1kR").textContent = `Country of residence (${resName}): tax collected`;
+    $("m1vS").textContent = money(srcCollected);
+    $("m1vR").textContent = money(resTax);
+    $("m1vN").textContent = money(net);
+    var extra = (dir === "A" && mode === "late" && srcClaim > 0) ? '<p class="note">Both countries claim tax on the fee. So far, only the United States has collected payment.</p>' : "";
+    $("m1badge").innerHTML = '<span class="badge ' + cls + '">' + badge + "</span>" + extra;
+    $("m1exp").textContent = exp;
+    $("m1flow").innerHTML = flowSVG(F, srcCollected, resTax, net, dir === "A" ? "Luanda client" : "New York client",
+      (dir === "A" ? "Angolan treasury" : "U.S. Treasury"), (dir === "A" ? "U.S. Treasury" : "Angolan treasury"),
+      dir === "A" ? "Jordan (New York)" : "Consultant (Luanda)", (dir === "A" && mode === "late") ? srcClaim : 0);
+  }
+
+  function flowSVG(F, a, b, n, payer, srcT, resT, person, owed){
+    var W = 640, H = 230, maxW = 70;
+    function w(v){ return F > 0 ? Math.max(v > 0 ? 3 : 0, maxW * v / F) : 0; }
+    var recv = F - a;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Distribution of the consulting fee">';
+    s += box(10, 85, 140, 60, payer, money(F), "var(--accent)");
+    s += box(250, 10, 150, 56, srcT, money(a), "var(--src)");
+    s += box(250, 150, 150, 60, person, money(recv), "var(--muted)");
+    s += box(480, 80, 150, 56, resT, money(b), "var(--res)");
+    s += box(480, 160, 150, 60, "Net proceeds", money(n), "var(--net)");
+    if (a > 0) s += curve(150, 105, 250, 38, w(a), "var(--src)");
+    if (recv > 0) s += curve(150, 125, 250, 180, w(recv), "var(--muted)");
+    if (b > 0) s += curve(400, 172, 480, 108, w(b), "var(--res)");
+    if (n > 0) s += curve(400, 188, 480, 190, w(n), "var(--net)");
+    if (owed > 0) s += '<text x="325" y="84" text-anchor="middle" font-size="12" fill="var(--warn)" style="fill:var(--warn)">Legally owed to Angola: ' + moneyShort(owed) + ' USD</text>';
+    return s + "</svg>";
+  }
+  function box(x, y, w, h, t1, t2, c){
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="var(--panel)" stroke="' + c + '" stroke-width="2" style="fill:var(--panel)"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + 23) + '" text-anchor="middle" font-size="13">' + esc(t1) + '</text>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + 45) + '" text-anchor="middle" font-size="15" font-weight="700" style="fill:' + c + '">' + esc(t2) + '</text>';
+  }
+  function curve(x1, y1, x2, y2, sw, c){
+    var mx = (x1 + x2) / 2;
+    return '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + c + '" stroke-opacity=".45" stroke-width="' + sw.toFixed(1) + '" style="stroke:' + c + '"/>';
+  }
+
+  /* ========== 模块二 ========== */
+  function methods(F, s, r){
+    var src = s * F;
+    var none = r * F;
+    var ded = r * Math.max(0, F - src);
+    var cred = Math.max(0, r * F - Math.min(src, r * F));
+    var exm = 0;
+    return [
+      { name:"No relief", src:src, res:none },
+      { name:"Deduction", src:src, res:ded },
+      { name:"Ordinary credit", src:src, res:cred },
+      { name:"Full exemption", src:src, res:exm }
+    ].map(function(m){ m.net = F - m.src - m.res; return m; });
+  }
+  function renderM2(){
+    var F = num($("m2fee").value, 5000), s = num($("m2s").value, 50) / 100, r = num($("m2r").value, 50) / 100;
+    $("m2feeO").textContent = money(F); $("m2sO").textContent = pct(s * 100); $("m2rO").textContent = pct(r * 100);
+    var ms = methods(F, s, r);
+    /* 堆叠条 */
+    var W = 640, rowH = 46, H = ms.length * rowH + 30, L = 128, R = 16, bw = W - L - R;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Allocation of proceeds under four relief methods">';
+    ms.forEach(function(m, i){
+      var y = 8 + i * rowH, x = L;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + 22) + '" text-anchor="end" font-size="14">' + m.name + '</text>';
+      var parts = [[m.src, "var(--src)"], [m.res, "var(--res)"], [Math.max(0, m.net), "var(--net)"]];
+      parts.forEach(function(p){
+        var pw = F > 0 ? bw * p[0] / F : 0;
+        if (pw > 0.5) {
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + pw.toFixed(1) + '" height="30" style="fill:' + p[1] + '"/>';
+          if (pw > 58) svg += '<text x="' + (x + pw / 2).toFixed(1) + '" y="' + (y + 20) + '" text-anchor="middle" font-size="12" style="fill:#fff">' + moneyShort(p[0]) + '</text>';
+        }
+        x += pw;
+      });
+    });
+    svg += '<text x="' + L + '" y="' + (H - 4) + '" font-size="11" style="fill:var(--muted)">0</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + moneyShort(F) + ' USD</text>';
+    $("m2bars").innerHTML = svg + "</svg>";
+    var tb = "<tr><th>Treatment of the country of residence</th><th>Source-country treasury</th><th>Residence-country treasury</th><th>The combined total of the two countries</th><th>Payee&#x27;s net income</th></tr>";
+    ms.forEach(function(m){ tb += "<tr><td>" + m.name + "</td><td>" + moneyShort(m.src) + "</td><td>" + moneyShort(m.res) + "</td><td>" + moneyShort(m.src + m.res) + "</td><td>" + moneyShort(m.net) + "</td></tr>"; });
+    $("m2table").innerHTML = tb;
+    $("m2line").innerHTML = lineSVG(F, s, r);
+    /* 红利归属解读 */
+    var e;
+    if (s < r) {
+      var gain = (r - s) * F;
+      e = `At a source rate of ${pct(r * 100)}, the two countries have the same rate. Cutting the source rate to ${pct(s * 100)} reduces source-country revenue by ${money(gain)}. With an ordinary credit, the residence country collects that ${money(gain)} and the recipient still keeps ${money(ms[2].net)}. Under full exemption the recipient keeps the saving and takes home ${money(ms[3].net)}.`;
+    } else if (s > r) {
+      var unused = (s - r) * F;
+      e = `The source rate exceeds the residence rate. Under the ordinary credit, no additional residence tax is due, but ${money(unused)} of foreign tax exceeds the credit limit. The recipient bears the source-country rate, as under full exemption.`;
+    } else {
+      e = `At equal rates, both ordinary credit and full exemption leave the recipient with ${money(ms[2].net)}. Lower the source-country rate to see when the outcomes diverge.`;
+    }
+    $("m2exp").textContent = e;
+  }
+  function lineSVG(F, sNow, r){
+    var W = 640, H = 260, L = 64, R = 16, T = 14, B = 40, pw = W - L - R, ph = H - T - B, sMax = 0.8;
+    function X(s){ return L + pw * s / sMax; }
+    function Y(v){ return T + ph * (1 - (F > 0 ? v / F : 0)); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Net income by source-country tax rate">';
+    for (var g = 0; g <= 4; g++) {
+      var v = F * g / 4, y = Y(v);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" style="stroke:var(--line)"/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" style="fill:var(--muted)">' + moneyShort(v) + '</text>';
+    }
+    for (var k = 0; k <= 8; k++) {
+      var sx = k / 10;
+      svg += '<text x="' + X(sx) + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11" style="fill:var(--muted)">' + (k * 10) + '%</text>';
+    }
+    svg += '<text x="' + (L + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="12" style="fill:var(--muted)">Source-country tax rate</text>';
+    var cols = ["var(--lost)", "var(--src)", "var(--res)", "var(--net)"];
+    var dash = ["5 4", "", "", ""];
+    for (var mi = 0; mi < 4; mi++) {
+      var d = "";
+      for (var i = 0; i <= 80; i++) {
+        var s = i / 100, m = methods(F, s, r)[mi];
+        d += (i ? "L" : "M") + X(s).toFixed(1) + " " + Y(Math.max(0, m.net)).toFixed(1) + " ";
+      }
+      svg += '<path d="' + d + '" fill="none" stroke-width="' + (mi === 2 || mi === 3 ? 3.2 : 2) + '" ' + (dash[mi] ? 'stroke-dasharray="' + dash[mi] + '" ' : "") + 'style="stroke:' + cols[mi] + '"/>';
+    }
+    var xr = X(Math.min(r, sMax));
+    svg += '<line x1="' + xr + '" x2="' + xr + '" y1="' + T + '" y2="' + (H - B) + '" stroke-dasharray="3 3" style="stroke:var(--muted)"/>';
+    svg += '<text x="' + (xr + 4) + '" y="' + (T + 12) + '" font-size="11" style="fill:var(--muted)">Residence-country tax rate</text>';
+    var xn = X(Math.min(sNow, sMax));
+    svg += '<line x1="' + xn + '" x2="' + xn + '" y1="' + T + '" y2="' + (H - B) + '" stroke-width="2" style="stroke:var(--accent)"/>';
+    svg += '<text x="' + (xn + 4) + '" y="' + (H - B - 6) + '" font-size="11" style="fill:var(--accent)">Current</text>';
+    return svg + "</svg>";
+  }
+
+  /* ========== 模块三 ========== */
+  function renderM3(){
+    var p = num($("m3p").value, 0) / 100, F = num($("m3fee").value, 5000), r = num($("m3r").value, 50) / 100, s = num($("m3s").value, 50) / 100;
+    var conf = segState.m3conf === "yes";
+    $("m3pO").textContent = pct(p * 100); $("m3feeO").textContent = money(F); $("m3rO").textContent = pct(r * 100); $("m3sO").textContent = pct(s * 100);
+    var foreign = F * p;
+    var withheld = conf ? s * F : s * foreign;
+    var gross = r * F;
+    var limit = F > 0 ? gross * foreign / F : 0;
+    var credit = Math.min(withheld, limit);
+    var add = Math.max(0, gross - credit);
+    var unused = Math.max(0, withheld - credit);
+    var net = F - withheld - add;
+    $("m3formula").innerHTML = "Foreign tax credit limit = Total taxable amount of the country of residence calculated based on global income × Income from foreign sources ÷ Global income<br>= " +
+      moneyShort(gross) + " ×(" + moneyShort(foreign) + " ÷ " + moneyShort(F) + ")= <b>" + money(limit) + "</b><br>The actual tax credit amount is the smaller of the already deducted taxes from abroad and the foreign tax credit limit. <b>" + money(credit) + "</b>";
+    $("m3vW").textContent = money(withheld); $("m3vL").textContent = money(limit); $("m3vC").textContent = money(credit);
+    $("m3vA").textContent = money(add); $("m3vU").textContent = money(unused); $("m3vN").textContent = money(net);
+    var items = [["Foreign withholding", withheld, "var(--src)"], ["Credit limit", limit, "var(--muted)"], ["Credit allowed", credit, "var(--res)"], ["Residence tax due", add, "var(--res)"]];
+    var W = 640, rowH = 40, H = items.length * rowH + 8, L = 155, R = 110, bw = W - L - R, maxV = Math.max(F * 0.6, withheld, gross, 1);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Foreign tax credit breakdown">';
+    items.forEach(function(it, i){
+      var y = 6 + i * rowH, w = bw * it[1] / maxV;
+      svg += '<text x="' + (L - 8) + '" y="' + (y + 19) + '" text-anchor="end" font-size="13">' + it[0] + '</text>';
+      svg += '<rect x="' + L + '" y="' + y + '" width="' + bw + '" height="26" rx="4" style="fill:var(--bg)"/>';
+      if (w > 0.5) svg += '<rect x="' + L + '" y="' + y + '" width="' + w.toFixed(1) + '" height="26" rx="4" style="fill:' + it[2] + (i === 3 ? ';fill-opacity:.55' : '') + '"/>';
+      svg += '<text x="' + (L + Math.max(w, 0) + 6).toFixed(1) + '" y="' + (y + 18) + '" font-size="12" font-weight="700">' + moneyShort(it[1]) + '</text>';
+    });
+    $("m3bars").innerHTML = svg + "</svg>";
+    var msg = "";
+    if (withheld > 0 && limit === 0) {
+      msg = `The withholding receipt shows ${money(withheld)}, but the credit limit is zero. All work took place in the residence country, which treats the entire fee as domestic-source income. The recipient bears both taxes.`;
+    } else if (unused > 0) {
+      msg = `Foreign withholding of ${money(withheld)} exceeds the credit limit of ${money(limit)}. The uncreditable amount is ${money(unused)}. ${(conf ? `The source country withholds on the full payment, while the residence country treats only ${pct(p * 100)} as foreign-source. Contract terms or treaty procedures may help resolve the remaining double taxation.` : "The tax rate in the source country is higher than that in the country of residence, and the excess amount cannot be offset.")}`;
+    } else if (withheld > 0) {
+      msg = `The entire withholding is within the credit limit. The residence country collects only the difference of ${money(add)}, bringing the combined effective rate to its own tax rate.`;
+    }
+    $("m3alert").innerHTML = msg ? '<div class="' + (unused > 0 ? "alert" : "explain") + '">' + esc(msg) + "</div>" : "";
+  }
+
+  /* ========== 模块四 ========== */
+  var parts = [
+    { n:"Part 1", t:"Basic Issues in International Taxation and Decision-Making Tools", half:"Part 1: Basic Rules of International Taxation and Tools for Business Decision-Making", ch:[[1,"The Concept and Basic Issues of International Taxation"],[2,"International Tax Jurisdiction and Tax Base"],[3,"International Tax Neutrality Principle"],[4,"Post-tax cross-border cash flows, marginal tax rate, and the framework of corporate decision-making"]] },
+    { n:"Part 2", t:"Personal jurisdiction and determination of tax residency", half:"Part 1: Basic Rules of International Taxation and Tools for Business Decision-Making", ch:[[5,"Determination of Individual Tax Resident Status"],[6,"Corporate residence and inversions"],[7,"Forms of organization and investment structures for cross-border operations"]] },
+    { n:"Part 3", t:"Territorial jurisdiction and the rule of source of income", half:"Part 1: Basic Rules of International Taxation and Tools for Business Decision-Making", ch:[[8,"Rules regarding the source of income"],[9,"Determination of the Source of Interest and Dividend Income"],[10,"Determination of the nature and source of income from intangible asset transactions"],[11,"Goods sales, property transfers, and cost allocation"]] },
+    { n:"Part 4", t:"Coordination of taxing rights and determination of tax payable", half:"Part 1: Basic Rules of International Taxation and Tools for Business Decision-Making", ch:[[12,"Application of Tax Treaties and Determination of Treatment Standards"],[13,"Determination of permanent establishments and attribution of business profits"],[14,"Aggregation of domestic and foreign income and tax before credits"],[15,"Foreign tax credit and taxable amount"]] },
+    { n:"Part 5", t:"Cross-border value chain and transfer pricing", half:"Second half: Financial decisions and tax risks of multinational corporations", ch:[[16,"Transfer pricing and the arm’s length principle"],[17,"Cross-border value chain division of labor and choice of transfer pricing methods"],[18,"Intangible asset investment, risk control, and the attribution of group profits"]] },
+    { n:"Part 6", t:"Multinational corporate finance and anti-avoidance rules", half:"Second half: Financial decisions and tax risks of multinational corporations", ch:[[19,"Cross-border profit distribution policies and rules for controlled foreign enterprises"],[20,"Cross-border financing structure, tax shield value, and thin capitalization"],[21,"Global Minimum Tax and Cross-Border Capital Budgets"]] },
+    { n:"Part 7", t:"Cross-border Tax Governance and Comprehensive Decision-Making", half:"Second half: Financial decisions and tax risks of multinational corporations", ch:[[22,"Tax Compliance and Information Exchange in Cross-border Transactions"],[23,"International Tax Dispute Resolution and Advance Pricing Arrangements"],[24,"Comprehensive Decision-Making Framework for Cross-Border Investments"]] }
+  ];
+  var qs = [
+    { t:"Foreign tax deduction for overseas service income and tax payment upon returning to the home country", d:"Does the country where the customer is located deduct a certain amount of tax first, and does the customer still need to pay additional taxes when returning to their home country? Is it definitely more cost-effective to choose a country with lower taxes?", block:"Rules, starting points, and decision-making tools", parts:[0], chs:[1,2,3,4],
+      rule:"The basis for taxation in the country of residence and the source country, the deduction method, the ordinary foreign tax credit, and the exemption method. The principle of tax neutrality, the average tax rate and the marginal tax rate.",
+      fin:"Use after-tax cash flow rather than tax amount as the evaluation criterion, and compare the location by cross-border marginal tax rates to identify implicit tax and non-tax costs.", sim:"m2" },
+    { t:"Ways of entering the overseas market and expatriate personnel", d:"Hire engineers on a permanent basis, or establish branches or subsidiaries", block:"Personal jurisdiction and residency status", parts:[1], chs:[5,6,7],
+      rule:"Individual resident status and rules for non-domiciled individuals in China for six years, corporate resident status and place of effective management, corporate inversion and reverse inversion rules, tax treatment for branches and subsidiaries.",
+      fin:"Methods of entry and choice of shareholding paths, limited liability and risk isolation, financing channels, approval for overseas investments, foreign exchange management, and exit arrangements." },
+    { t:"Classification of sources of contract income and tax credit for overseas taxes", d:"Which country should be considered for calculating payments, licensing fees, and interest? How much of the taxes paid abroad can be deducted from the domestic income?", block:"Territorial jurisdiction, coordination of taxing rights and taxable amounts", parts:[2,3], chs:[8,9,10,11,12,13,14,15],
+      rule:"Rules regarding the source of various types of income, tax treaties and beneficial owners, the attribution of profits of permanent establishments, the aggregation of domestic and foreign income, and the foreign tax credit limit.",
+      fin:"Contract splitting and pricing terms, risk control of permanent establishments for employee activities, calculation of annual tax payable and the total tax burden of two countries.", sim:"m3" },
+    { t:"Research dissemination and internal transaction pricing within the group", d:"Where should the R&D center be located, and how should the internal transaction prices of the group be determined?", block:"Value Chain and Transfer Pricing", parts:[4], chs:[16,17,18],
+      rule:"Principle of independent transaction, analysis of functions, assets, and risks, five methods of transfer pricing, return on intangible assets, and adjustment of transfer pricing.",
+      fin:"The selection of locations for R&D and production functions, the impact of internal pricing on the tax base and group profits in different countries, and the balancing of non-tax costs such as R&D clusters." },
+    { t:"Distribution, financing of overseas profits and minimum tax burden", d:"Should dividends be repatriated, or should they be retained for expansion? Should loans be used, or should capital be increased? How much of the benefits are still available?", block:"Cross-border financial decisions and anti-tax avoidance constraints", parts:[5], chs:[19,20,21],
+      rule:"Chapter 19: Rules for Controlled Foreign Corporations; Chapter 20: Ratio of Related Debt and Restrictions on Interest Deductions; Chapter 21: Global Minimum Tax and Complementary Taxes.",
+      fin:"The transnational versions of the three core decisions in corporate finance, namely the profit distribution policy and the repatriation of retained earnings, capital structure and the tax shield effect of debt, as well as the true value of transnational capital budgeting and host country incentives." },
+    { t:"Tax Audits, Dispute Resolution, and Board of Directors' Plan Document", d:"What should I do if the tax authorities come to check? How should the proposal document be written?", block:"Cross-border Tax Governance and Comprehensive Decision-Making", parts:[6], chs:[22,23,24],
+      rule:"Non-resident withholding and foreign payment registration, automatic exchange of financial account information and country-specific reports, mutual negotiation procedures and advance pricing arrangements.",
+      fin:"Management of the evidence chain and declaration nodes, balance between dispute costs and certainty of value, summary of recommended solutions, alternative solutions, and scenario analysis into the board proposal document." }
+  ];
+  var qSel = 0;
+  function renderM4(){
+    var g = "";
+    qs.forEach(function(q, i){
+      g += '<button type="button" class="qcard" data-q="' + i + '" aria-pressed="' + (i === qSel ? "true" : "false") + '"><div class="n">Question ' + (i + 1) + '</div><div class="t">' + esc(q.t) + '</div><div class="d">' + esc(q.d) + '</div></button>';
+    });
+    $("qgrid").innerHTML = g;
+    var q = qs[qSel];
+    var pn = q.parts.map(function(k){ return parts[k].n + " " + parts[k].t; }).join(", ");
+    var cn = `Chapters ${q.chs[0]}–${q.chs[q.chs.length - 1]}`;
+    var html = "<h3>Question " + (qSel + 1) + " · " + esc(q.t) + "</h3>" +
+      '<table><tr><th>Roadmap section</th><td style="text-align:left">' + esc(q.block) + '</td></tr>' +
+      '<tr><th>Parts of the textbook</th><td style="text-align:left">' + esc(pn) + '</td></tr>' +
+      '<tr><th>Chapters</th><td style="text-align:left">' + cn + '</td></tr>' +
+      '<tr><th>Key Tax Law Rules</th><td style="text-align:left">' + esc(q.rule) + '</td></tr>' +
+      '<tr><th>Financial decision</th><td style="text-align:left">' + esc(q.fin) + '</td></tr></table>';
+    if (q.sim) html += '<p class="note">In this chapter simulator, you can try out the calculations first. <a href="#' + q.sim + '">' + (q.sim === "m2" ? "Compare four methods of relief" : "Foreign tax credit limit diagnostic tool") + "</a>. </p>";
+    $("qdetail").innerHTML = html;
+    var ph = "";
+    parts.forEach(function(p, k){
+      var hl = q.parts.indexOf(k) >= 0;
+      ph += '<div class="part' + (hl ? " hl" : "") + '"><div class="half">' + esc(p.half) + '</div><h4>' + p.n + " " + esc(p.t) + "</h4><ol>";
+      p.ch.forEach(function(c){ ph += '<li' + (hl ? ' class="hl"' : "") + '><b>Chapter ' + c[0] + "</b> · " + esc(c[1]) + "</li>"; });
+      ph += "</ol></div>";
+    });
+    $("parts").innerHTML = ph;
+  }
+  $("qgrid").addEventListener("click", function(e){
+    var b = e.target.closest(".qcard"); if (!b) return;
+    qSel = num(b.getAttribute("data-q"), 0); renderM4();
+  });
+
+  /* ========== 预设 ========== */
+  function setVal(id, v){ $(id).value = v; }
+  var presets = {
+    base: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",50); setSeg("m1dir","A"); setSeg("m1mode","wh"); setSeg("m1sys","world");
+                      setVal("m2fee",5000); setVal("m2s",50); setVal("m2r",50);
+                      setVal("m3p",0); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",50); setSeg("m3conf","yes"); return "m1"; },
+    cut20: function(){ setVal("m2fee",5000); setVal("m2s",20); setVal("m2r",50);
+                       setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",20); return "m2"; },
+    ao65: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",6.5); setSeg("m1dir","A"); setSeg("m1mode","wh"); setSeg("m1sys","world");
+                      setVal("m3p",0); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",6.5); setSeg("m3conf","yes");
+                      setVal("m2fee",5000); setVal("m2s",6.5); setVal("m2r",50); return "m1"; },
+    reverse: function(){ setVal("m1fee",5000); setVal("m1r",50); setVal("m1s",50); setSeg("m1dir","B"); setSeg("m1mode","wh"); setSeg("m1sys","terr"); return "m1"; },
+    split25: function(){ setVal("m3p",25); setVal("m3fee",5000); setVal("m3r",50); setVal("m3s",50); setSeg("m3conf","yes"); return "m3"; }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+    b.addEventListener("click", function(){
+      var f = presets[b.getAttribute("data-preset")]; if (!f) return;
+      var target = f(); renderAll(); showTab(target, true);
+    });
+  });
+
+  ["m1fee","m1r","m1s","m2fee","m2s","m2r","m3p","m3fee","m3r","m3s"].forEach(function(id){ $(id).addEventListener("input", renderAll); });
+
+  function renderAll(){ renderM1(); renderM2(); renderM3(); renderM4(); }
+  renderAll();
+  showTab(location.hash ? location.hash.slice(1) : "m1", false);
+})();
+</script>
+</body>
 </html>

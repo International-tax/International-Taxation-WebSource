@@ -1,123 +1,525 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Explore corporate residence and section 7874 tax inversions through management maps and ownership thresholds." />
-    <title>Corporate Residence and Tax Inversions | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-5.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-jurisdiction.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-jurisdiction.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="chapter-5.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-5" data-tool-id="enterprise">
-    <header class="site-header">
-      <a class="brand" href="index.html">International Taxation <span>WebSource</span></a>
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#chapters">Simulator catalog</a>
-        <a class="language-switch" href="../cn/chapter-5.html" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">CONNECTING FACTORS / TEXTBOOK CHAPTER 5</p>
-          <h1>Corporate Residence and Tax Inversions</h1>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 · Individual tax residence</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2430; --muted:#5b6575; --line:#d9dee6;
+  --accent:#1f4e79; --accent-soft:#e6eef7; --ok:#1e7a4a; --ok-soft:#e5f4ec;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --bad:#a3302a; --bad-soft:#fbe7e5; --bar:#c9d3df;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171d; --panel:#1b2028; --ink:#e6e9ee; --muted:#9aa4b2; --line:#2e3642;
+    --accent:#7fb0e0; --accent-soft:#1e2c3c; --ok:#6fcf9b; --ok-soft:#173226;
+    --warn:#f0b65a; --warn-soft:#3a2c14; --bad:#f08a82; --bad-soft:#3a1d1b; --bar:#3a4452;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171d; --panel:#1b2028; --ink:#e6e9ee; --muted:#9aa4b2; --line:#2e3642;
+  --accent:#7fb0e0; --accent-soft:#1e2c3c; --ok:#6fcf9b; --ok-soft:#173226;
+  --warn:#f0b65a; --warn-soft:#3a2c14; --bad:#f08a82; --bad-soft:#3a1d1b; --bar:#3a4452;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav.tabs{max-width:1120px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1120px;margin:0 auto;padding:0 16px 32px}
+section.tab{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:16px}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:10px 12px;min-width:0}
+.grid > div{min-width:0}
+legend{font-weight:600;padding:0 4px;color:var(--accent)}
+label{display:block;margin:6px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=number]{width:90px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px;max-width:100%}
+button.btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+button.btn.primary{background:var(--accent);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:center}
+th{color:var(--muted);font-weight:600}
+td.disabled{color:var(--muted)}
+td input[type=number]{width:64px}
+td[id^="q"]{font-size:13px;min-width:4.5em}
+.out{border-radius:8px;padding:10px 12px;margin:0 0 10px;border:1px solid var(--line)}
+.out h3{margin:0 0 4px;font-size:15px}
+.out p{margin:4px 0}
+.ok{background:var(--ok-soft);border-color:var(--ok)}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.bad{background:var(--bad-soft);border-color:var(--bad)}
+.info{background:var(--accent-soft);border-color:var(--accent)}
+.big{font-size:26px;font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+.meter{height:12px;background:var(--bar);border-radius:6px;position:relative;overflow:hidden;margin:6px 0}
+.meter span{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px}
+.meter i{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--bad)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps li{margin:4px 0}
+.step-off{opacity:.45}
+.tablewrap{overflow-x:auto}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+@media (max-width:520px){input[type=number]{width:72px} th,td{padding:4px 3px} body{font-size:14px} nav.tabs button{padding:7px 10px;font-size:13px}}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-5.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 5 · Individual tax residence</h1>
+  <p>Apply China’s six-year rule, the U.S. substantial presence test and its closer-connection exception, and the residence tie-breakers in tax treaties.</p>
+  <div class="toolbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="cn" type="button">Chinese tax residence and the six-year rule</button>
+  <button role="tab" aria-selected="false" data-tab="us" type="button">U.S. substantial presence test</button>
+  <button role="tab" aria-selected="false" data-tab="tb" type="button">Treaty residence tie-breakers</button>
+</nav>
+
+<main>
+<!-- 中国 -->
+<section class="tab active" id="tab-cn" role="tabpanel">
+  <div class="presets">
+    <button class="btn" data-cn="erin" type="button">Eileen, 2026 (40 days since departure in 2023)</button>
+    <button class="btn" data-cn="erin30" type="button">Eileen variant (30 days instead of 90 days for departure)</button>
+    <button class="btn" data-cn="zhou" type="button">Ms. Zhou (with a residence)</button>
+    <button class="btn" data-cn="li" type="button">Mr. Li from Shenzhen-Hong Kong commuting</button>
+  </div>
+  <div class="grid">
+    <div>
+      <fieldset>
+        <legend>Step 1: Place of domicile</legend>
+        <label><input type="radio" name="dom" value="yes"> Having a domicile within the territory of China (due to household registration, family, or economic interests, one habitually resides there)</label>
+        <label><input type="radio" name="dom" value="no" checked> non-domiciled within China</label>
+      </fieldset>
+      <fieldset>
+        <legend>Step 2: Number of days of residence in the current year</legend>
+        <div class="row">
+          <label>Determining the year <input type="number" id="cnYear" min="2020" max="2040"></label>
+          <label>Days of 24 hours or more within the territory <input type="number" id="cnDays" min="0" max="366"></label>
+          <label>Maximum number of days of single departures this year <input type="number" id="cnDep" min="0" max="366"></label>
         </div>
-        <div>
-          <div id="enterprise-scene" class="pixel-scene" data-pixel-scene="enterprise" data-label-company="Global company" data-label-place-a="United States" data-label-place-b="China" role="img" aria-label="Management links between a company in the United States and China"></div>
+        <details>
+          <summary class="muted">24-hour counting tool (regular weekly round trips)</summary>
+          <div class="row" style="margin-top:6px">
+            <label>The calendar day within the country each week <input type="number" id="wkCal" min="0" max="7" value="5"></label>
+            <label>Among them, the days of entry and exit that are less than 24 hours <input type="number" id="wkPart" min="0" max="2" value="2"></label>
+            <label>Weeks per year <input type="number" id="wkN" min="0" max="53" value="52"></label>
+          </div>
+          <p id="wkOut" class="muted"></p>
+          <button class="btn" id="wkApply" type="button">Fill in the results for the number of days in the current year.</button>
+        </details>
+      </fieldset>
+      <fieldset>
+        <legend>Step 3: Records from the previous six years</legend>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>year</th><th>Number of days of residence in China</th><th>Maximum number of days of single departures</th><th>Whether it is included continuously</th></tr></thead>
+          <tbody id="sixBody"></tbody>
+        </table>
         </div>
-      </section>
-
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-      <button class="parameter-toggle button" type="button" aria-expanded="false" aria-controls="scenario">Adjust inputs <span aria-hidden="true">＋</span></button>
-
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <section id="enterprise-controls" aria-labelledby="enterprise-controls-title">
-            <p class="eyebrow">COMPANY FACTS</p>
-            <h2 id="enterprise-controls-title">Formation and management</h2>
-            <div class="field">
-              <label for="incorp">Place of incorporation</label>
-              <select id="incorp"><option value="us">United States</option><option value="china">Mainland China</option><option value="singapore">Singapore</option><option value="other">Another country or region</option></select>
-            </div>
-            <div class="field">
-              <label for="strategy">Main strategic decision location</label>
-              <select id="strategy"><option value="us">United States</option><option value="china">Mainland China</option><option value="singapore">Singapore</option><option value="other">Another country or region</option></select>
-            </div>
-            <div class="field">
-              <label for="management">Where executives perform daily duties</label>
-              <select id="management"><option value="us">United States</option><option value="china">Mainland China</option><option value="singapore">Singapore</option><option value="other">Another country or region</option></select>
-            </div>
-            <div class="field">
-              <label for="records">Main books, seals and records</label>
-              <select id="records"><option value="us">United States</option><option value="china">Mainland China</option><option value="singapore">Singapore</option><option value="other">Another country or region</option></select>
-            </div>
-            <label class="check-line"><input id="rubber" type="checkbox" /><span>The local board mainly gives formal approval; strategic decisions are made elsewhere</span></label>
-
-            <div class="form-divider"></div>
-            <p class="eyebrow">SECTION 7874 / SIMPLIFIED DEAL</p>
-            <h2>Continuing ownership</h2>
-            <label class="check-line"><input id="acquire" type="checkbox" checked /><span>A foreign parent acquires substantially all property of the former US company or partnership</span></label>
-            <div class="field">
-              <label for="ownership">Former US owners’ continuing ownership</label>
-              <div class="range-number">
-                <input id="ownership" type="range" min="0" max="100" step="1" value="70" aria-label="Continuing ownership slider" />
-                <input id="ownershipNumber" type="number" min="0" max="100" step="1" value="70" required aria-label="Continuing ownership percentage" />
-              </div>
-            </div>
-            <label class="check-line"><input id="substantial" type="checkbox" /><span>The group meets the substantial business activities test in the new foreign parent’s country</span></label>
-          </section>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row"><button class="button" type="reset">Reset inputs ↺</button></div>
-        </form>
-
-        <div class="results-column">
-          <section class="panel result-panel" id="enterprise-panel" aria-labelledby="enterprise-title">
-            <div class="section-heading"><div><p class="eyebrow">RESIDENCE + INVERSION</p><h2 id="enterprise-title">Residence indicators and section 7874</h2></div></div>
-            <div class="sim-metrics enterprise-metrics">
-              <div class="sim-metric"><span>US domestic law</span><strong id="usMetric" class="wordy">—</strong></div>
-              <div class="sim-metric"><span>China domestic law</span><strong id="chinaMetric" class="wordy">—</strong></div>
-              <div class="sim-metric"><span>Dual residence</span><strong id="dualMetric" class="wordy">—</strong></div>
-              <div class="sim-metric"><span>Simplified 7874 result</span><strong id="inversionMetric" class="wordy">—</strong></div>
-            </div>
-            <section class="visual-section" aria-labelledby="management-title">
-              <div class="section-heading"><h3 id="management-title">Management connection map</h3><p>China links are review indicators</p></div>
-              <div id="management-map" class="management-map" role="img" aria-label="Map of incorporation, strategy, executive and records connections">
-                <div id="incorp-node" class="map-node incorporation"><small>Formation</small><strong>United States</strong></div>
-                <div class="map-company" id="company-node"><span>Company</span><strong>Residence</strong></div>
-                <div id="strategy-node" class="map-node strategy"><small>Strategy</small><strong>United States</strong></div>
-                <div id="management-node" class="map-node management"><small>Executives</small><strong>United States</strong></div>
-                <div id="records-node" class="map-node records"><small>Books and records</small><strong>United States</strong></div>
-                <div id="approval-node" class="map-node approval"><small>Board</small><strong>Substantive approval</strong></div>
-              </div>
-              <p id="residence-summary" class="visual-summary"></p>
-            </section>
-            <section class="visual-section" aria-labelledby="ownership-title">
-              <div class="section-heading"><h3 id="ownership-title">Ownership threshold ruler</h3><p id="ownership-status">—</p></div>
-              <div id="ownership-ruler" class="ownership-ruler" role="img" aria-label="Continuing ownership is 70%, in the 60% to under 80% band">
-                <div class="ownership-zones" aria-hidden="true"><span class="zone-low"></span><span class="zone-mid"></span><span class="zone-high"></span></div>
-                <i class="threshold threshold-60" aria-hidden="true"></i><i class="threshold threshold-80" aria-hidden="true"></i><span id="ownership-pointer" class="ownership-pointer" aria-hidden="true"></span>
-              </div>
-              <div class="ownership-labels"><span>&lt;60%<small>Below these consequences</small></span><span>60%–&lt;80%<small>Special limits</small></span><span>≥80%<small>Treated as US domestic</small></span></div>
-              <p id="ownership-formula" class="sim-formula"></p><p id="inversion-detail" class="visual-summary"></p>
-            </section>
-            <p class="sim-note">Effective management requires substantial, overall management of operations, personnel, accounts and property. This map is not a legal score or conclusion; stock exclusions, valuation and step transactions are outside the simplified 7874 model.</p>
-          </section>
+        <p class="muted">The years before 2019 are not counted towards the continuous period. If a single departure exceeds 30 days, or if the number of days in the current year is less than 183 days, the continuous period will be recalculated.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Step 4: The to-be-determined single transaction</legend>
+        <div class="row">
+          <label>Source of Income <select id="cnSrc"><option value="out">From outside China</option><option value="in">Originated from within China</option></select></label>
+          <label>payer <select id="cnPay"><option value="out">Payment made by foreign entities or individuals</option><option value="in">Domestic entities or individuals</option></select></label>
         </div>
-      </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+      </fieldset>
+    </div>
+    <div id="cnOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 美国 -->
+<section class="tab" id="tab-us" role="tabpanel">
+  <div class="presets">
+    <button class="btn" data-us="erin" type="button">Eileen 2026</button>
+    <button class="btn" data-us="erin117" type="button">Eileen reduced by 3 days</button>
+    <button class="btn" data-us="erin2025" type="button">Eileen 2025</button>
+    <button class="btn" data-us="eq121" type="button">Balanced round-trip: 121 days per year</button>
+    <button class="btn" data-us="eq122" type="button">Balanced round-trip: 122 days per year</button>
+    <button class="btn" data-us="d25" type="button">25 days this year</button>
+    <button class="btn" data-us="zhou" type="button">Ms. Zhou (Green Card)</button>
+    <button class="btn" data-us="david" type="button">David has 185 days this year</button>
+  </div>
+  <div class="grid">
+    <div>
+      <fieldset>
+        <legend>Step 1: Nationality and Green Card</legend>
+        <label><input type="checkbox" id="usCit"> A person with American citizenship who has not legally renounced it</label>
+        <label><input type="checkbox" id="usGc"> Be a legal permanent resident of the United States at any time during the current year</label>
+      </fieldset>
+      <fieldset>
+        <legend>Step 2: Days eligible for taxation in the US (excluding days for which exemptions or transit conditions apply)</legend>
+        <div class="row">
+          <label>This year: D0 <input type="number" id="d0" min="0" max="366"></label>
+          <label>Last year, D1 <input type="number" id="d1" min="0" max="366"></label>
+          <label>In the previous two years, D2 <input type="number" id="d2" min="0" max="366"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Step 3: Closer connection with exceptional conditions</legend>
+        <label><input type="checkbox" id="ccHome"> Maintain a tax residence in a foreign country throughout the year</label>
+        <label><input type="checkbox" id="ccClose"> The connection with that foreign country is closer than with the United States</label>
+        <label><input type="checkbox" id="ccNoApp"> No green card application or identity adjustment steps taken this year</label>
+        <label><input type="checkbox" id="cc8840"> Submit the 8840 form on schedule</label>
+      </fieldset>
+      <fieldset>
+        <legend>Boundary values for balanced round-trip</legend>
+        <label>Assume that the number of days spent in the US each year remains the same for three consecutive years. <input type="number" id="eqd" min="0" max="366" value="121"></label>
+        <p id="eqOut" class="muted"></p>
+      </fieldset>
+    </div>
+    <div id="usOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 协定 -->
+<section class="tab" id="tab-tb" role="tabpanel">
+  <div class="presets">
+    <button class="btn" data-tb="zhou" type="button">Ms. Zhou (China-US Agreement)</button>
+    <button class="btn" data-tb="zhouHotel" type="button">Ms. Zhou only stayed in a hotel in Seattle</button>
+    <button class="btn" data-tb="nomad" type="button">Third-country citizens who have no domicile in either country</button>
+    <button class="btn" data-tb="zhang" type="button">Mr. Zhang (China-Germany Agreement)</button>
+  </div>
+  <div class="grid">
+    <div>
+      <fieldset>
+        <legend>Applicable agreements</legend>
+        <select id="tbTreaty">
+          <option value="us">China-US Tax Treaty (negotiated by competent authorities, in accordance with Article 4, Paragraph 2 of the United Nations Model)</option>
+          <option value="de">China–Germany tax treaty (successive tie-breaker tests)</option>
+        </select>
+        <label style="margin-top:8px"><input type="checkbox" id="tbBoth" checked> Resident status (full tax liability) has been established according to the domestic laws of both countries.</label>
+      </fieldset>
+      <ol class="steps">
+        <li id="st1"><b>Permanent Residence</b><br><select id="ph"><option value="cn">Only in China</option><option value="b">Only in the other party’s state</option><option value="both">Both countries have them.</option><option value="none">Neither country has any</option></select></li>
+        <li id="st2"><b>Important Interest Centers (Family and Economic Relations)</b><br><select id="cvi"><option value="cn">closer to China</option><option value="b">closer to each other’s countries</option><option value="und">Unable to determine</option></select></li>
+        <li id="st3"><b>Habitual Residence</b><br><select id="ha"><option value="cn">Only in China</option><option value="b">only in the other country</option><option value="both">Both countries have them.</option><option value="none">Neither country has any</option></select></li>
+        <li id="st4"><b>Nationality</b><br><select id="nat"><option value="cn">Only has Chinese nationality</option><option value="b">Only holds the nationality of the other country</option><option value="both">Citizenship of both countries</option><option value="none">Neither country has a nationality</option></select></li>
+      </ol>
+      <fieldset>
+        <legend>Additional facts regarding the United States</legend>
+        <label><input type="checkbox" id="tbLtr"> Has held U.S. green card for 8 out of 15 years (long-term resident)</label>
+      </fieldset>
+    </div>
+    <div id="tbOut" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<footer>This simulator is only for classroom practice and follows the simplified rules described in the textbook. Actual judgments must be made in conjunction with all relevant facts, current regulations, and specific agreement texts. Additionally, evidence such as immigration records, contracts, and housing documents must be preserved.</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  function esc(s){ return String(s); }
+  function box(cls, title, body){ return '<div class="out '+cls+'"><h3>'+title+'</h3>'+body+'</div>'; }
+
+  /* ---------- 主题 ---------- */
+  $('themeBtn').addEventListener('click', function(){
+    var r = document.documentElement;
+    var cur = r.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  /* ---------- 标签页 ---------- */
+  var tabBtns = document.querySelectorAll('nav.tabs button');
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabBtns.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab); });
+    });
+  });
+
+  /* ---------- 中国工作台 ---------- */
+  var CN_PRESETS = {
+    erin:  {dom:'no', year:2026, days:195, dep:20, src:'out', pay:'out',
+            hist:{2020:[190,20],2021:[200,25],2022:[195,15],2023:[188,40],2024:[192,20],2025:[198,18]}},
+    erin30:{dom:'no', year:2026, days:195, dep:20, src:'out', pay:'out',
+            hist:{2020:[190,20],2021:[200,25],2022:[195,15],2023:[188,30],2024:[192,20],2025:[198,18]}},
+    zhou:  {dom:'yes', year:2026, days:110, dep:60, src:'out', pay:'out',
+            hist:{2020:[300,20],2021:[300,20],2022:[280,30],2023:[260,30],2024:[220,40],2025:[200,40]}},
+    li:    {dom:'no', year:2026, days:156, dep:3, src:'in', pay:'out',
+            hist:{2020:[156,3],2021:[156,3],2022:[156,3],2023:[156,3],2024:[156,3],2025:[156,3]}}
+  };
+  var cnHist = {};
+
+  function buildSix(){
+    var Y = Math.round(num('cnYear')) || 2026;
+    var html = '';
+    for (var y = Y - 6; y <= Y - 1; y++){
+      var h = cnHist[y] || [0,0];
+      var pre = y < 2019;
+      html += '<tr><td>'+y+'</td>' +
+        '<td'+(pre?' class="disabled"':'')+'><input type="number" min="0" max="366" data-y="'+y+'" data-k="0" value="'+h[0]+'"'+(pre?' disabled':'')+'></td>' +
+        '<td'+(pre?' class="disabled"':'')+'><input type="number" min="0" max="366" data-y="'+y+'" data-k="1" value="'+h[1]+'"'+(pre?' disabled':'')+'></td>' +
+        '<td id="q'+y+'"></td></tr>';
+    }
+    $('sixBody').innerHTML = html;
+    $('sixBody').querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var y = +inp.dataset.y, k = +inp.dataset.k;
+        if (!cnHist[y]) cnHist[y] = [0,0];
+        var v = parseFloat(inp.value); cnHist[y][k] = isNaN(v) ? 0 : v;
+        calcCN();
+      });
+    });
+  }
+
+  function qualifies(y){
+    if (y < 2019) return false;
+    var h = cnHist[y] || [0,0];
+    return h[0] >= 183 && h[1] <= 30;
+  }
+
+  function calcCN(){
+    var Y = Math.round(num('cnYear')) || 2026;
+    var dom = document.querySelector('input[name=dom]:checked').value === 'yes';
+    var days = num('cnDays'), dep = num('cnDep');
+    var src = $('cnSrc').value, pay = $('cnPay').value;
+    // 连续年限，自上一年向前数
+    var c = 0, broke = null;
+    for (var y = Y - 1; y >= Y - 6; y--){
+      if (qualifies(y)) c++; else { broke = y; break; }
+    }
+    for (var yy = Y - 6; yy <= Y - 1; yy++){
+      var cell = $('q'+yy); if (!cell) continue;
+      if (yy < 2019) cell.textContent = 'Not included';
+      else if (!qualifies(yy)) cell.textContent = (cnHist[yy]||[0])[0] < 183 ? 'Less than 183 days: interruption' : 'Exiting the country for more than 30 days results in interruption';
+      else cell.textContent = 'incorporated';
+    }
+    var out = '';
+    if (dom){
+      out += box('info','Resident individuals (having a domicile)','<p>Residence precedes nationality. Due to household registration, family, and economic interests, individuals habitually reside within China. They are directly recognized as resident individuals for the current year, and reside within the territory of China. '+days+' There is no need to compare with 183 days anymore.</p>');
+      out += box('warn','The six-year rule does not apply','<p>The six-year rule only applies to non-domiciled individuals. Resident individuals with a domicile are required to pay taxes on all their income, both within and outside the country. The taxes paid abroad can be used as tax credits according to the regulations.</p>');
+    } else if (days < 183){
+      out += box('info','Non-resident individuals','<p>Non-domiciled, with a cumulative number of 24 hours or more within the territory of the country in the current year '+days+' Day: Less than 183 days.</p>');
+      out += box(src==='in'?'bad':'ok','Handling of this income', src==='in'
+        ? '<p>Any income originating from within China, even if paid from abroad, is still subject to taxation in China according to the rules for non-resident individuals. The number of days of residence determines one&#x27;s status, and the source of the income determines whether this money is subject to Chinese taxation.</p>'
+        : '<p>Income originating from outside China, which is earned by non-resident individuals, is subject to taxation only on the income within China. Such income is not within the scope of Chinese taxation.</p>');
+      out += box('info','Hint:','<p>If the extension during the year results in a total of 183 days, the withholding method remains the same for the year. After the end of the year, the final settlement is handled according to the procedures for resident individuals.</p>');
+    } else {
+      out += box('info','Resident individuals (non-domiciled)','<p>Non-domiciled, with a cumulative number of 24 hours or more within the territory of the country in the current year '+days+' It has been 183 days. The six-year rule only determines the treatment of specific foreign income, and does not change this identity.</p>');
+      var full = c >= 6;
+      var meterW = Math.min(c,6)/6*100;
+      out += box(full?'bad':'ok','Six-Year Rule Judgment',
+        '<p class="big">Previously continuously '+c+' years</p>' +
+        '<div class="meter"><span style="width:'+meterW+'%"></span></div>' +
+        (full ? '<p>In the previous six years, there were continuous 183 days of residence without any single departure lasting more than 30 days. If this is the seventh year or later, taxes must be paid on all income, both within and outside the country.</p>'
+              : '<p>In the previous six years, the conditions were not met consecutively. '+(broke!==null && broke>=2019 ? `; the count restarts after the interruption in ${broke}` : '')+'. Income derived from overseas sources and paid overseas can be exempt from personal income tax if it is filed with the competent tax authority.</p>'));
+      var item;
+      if (src==='in') item = box('bad','Handling of this income','<p>Any income originating from within China, regardless of who pays the income, is subject to taxation in China. The six-year rule does not apply.</p>');
+      else if (pay==='in') item = box('bad','Handling of this income','<p>Even if the income comes from abroad, but is paid by domestic entities or individuals, and does not meet the two conditions, it is subject to taxation.</p>');
+      else if (full) item = box('bad','Handling of this income','<p>Originating overseas and paid overseas, but it has been in the seventh year, and no longer qualifies for tax exemption.</p>');
+      else item = box('ok','Handling of this income','<p>If the source and payment are overseas, and the continuous period is less than six years, it is exempt from taxation after registration.</p>');
+      out += item;
+      var thisQual = days >= 183 && dep <= 30;
+      var nextC = thisQual ? (full ? c + 1 : c + 1) : 0;
+      var tip;
+      if (!thisQual) tip = 'For the current year, if there is a single departure lasting more than 30 days, the consecutive period from the next year onwards shall be recalculated from zero.';
+      else if (nextC >= 6 && !full) tip = 'If the current year remains unchanged, the next year will enter the seventh year, and taxes will also be required for income earned overseas. If an individual leaves the country for more than 30 days within a year, the continuous period will start anew.';
+      else if (full) tip = 'It has entered its seventh year or later. Any year with less than 183 days of residence, or any period where there is a departure exceeding 30 days, will be recalculated from the beginning of the continuous period.';
+      else tip = `Including this year, the consecutive period is ${nextC} years. Another ${(6-nextC)} years would complete six.`;
+      out += box('warn','Next year\'s reminder','<p>'+tip+'</p>');
+    }
+    $('cnOut').innerHTML = out;
+  }
+
+  function wk(){
+    var cal = num('wkCal'), part = Math.min(num('wkPart'), cal), n = num('wkN');
+    var per = Math.max(cal - part, 0);
+    $('wkOut').textContent = `${per} qualifying days per week gives ${(per*n)} days for the year.`;
+    return per*n;
+  }
+  $('wkApply').addEventListener('click', function(){ $('cnDays').value = wk(); calcCN(); });
+  ['wkCal','wkPart','wkN'].forEach(function(id){ $(id).addEventListener('input', wk); });
+
+  function loadCN(k){
+    var p = CN_PRESETS[k];
+    document.querySelector('input[name=dom][value='+p.dom+']').checked = true;
+    $('cnYear').value = p.year; $('cnDays').value = p.days; $('cnDep').value = p.dep;
+    $('cnSrc').value = p.src; $('cnPay').value = p.pay;
+    cnHist = JSON.parse(JSON.stringify(p.hist));
+    if (k === 'li'){ $('wkCal').value = 5; $('wkPart').value = 2; $('wkN').value = 52; }
+    buildSix(); calcCN(); wk();
+  }
+  document.querySelectorAll('[data-cn]').forEach(function(b){ b.addEventListener('click', function(){ loadCN(b.dataset.cn); }); });
+  $('cnYear').addEventListener('input', function(){ buildSix(); calcCN(); });
+  ['cnDays','cnDep','cnSrc','cnPay'].forEach(function(id){ $(id).addEventListener('input', calcCN); $(id).addEventListener('change', calcCN); });
+  document.querySelectorAll('input[name=dom]').forEach(function(r){ r.addEventListener('change', calcCN); });
+
+  /* ---------- 美国工作台 ---------- */
+  var US_PRESETS = {
+    erin:    {cit:0,gc:0,d:[120,150,90],cc:[0,0,0,0]},
+    erin117: {cit:0,gc:0,d:[117,150,90],cc:[0,0,0,0]},
+    erin2025:{cit:0,gc:0,d:[150,90,0],cc:[0,0,0,0]},
+    eq121:   {cit:0,gc:0,d:[121,121,121],cc:[0,0,0,0]},
+    eq122:   {cit:0,gc:0,d:[122,122,122],cc:[0,0,0,0]},
+    d25:     {cit:0,gc:0,d:[25,360,360],cc:[0,0,0,0]},
+    zhou:    {cit:0,gc:1,d:[170,0,0],cc:[1,1,1,1]},
+    david:   {cit:0,gc:0,d:[185,150,120],cc:[1,1,1,1]}
+  };
+  function f2(x){ return (Math.round(x*100)/100).toFixed(2); }
+
+  function calcUS(){
+    var cit = $('usCit').checked, gc = $('usGc').checked;
+    var d0 = Math.round(num('d0')), d1 = Math.round(num('d1')), d2 = Math.round(num('d2'));
+    var sixth = 6*d0 + 2*d1 + d2;           // 以六分之一天为单位, 避免浮点误差
+    var w = sixth / 6;
+    var met31 = d0 >= 31, met183 = sixth >= 1098;
+    var cc = {home:$('ccHome').checked, close:$('ccClose').checked, noapp:$('ccNoApp').checked, f:$('cc8840').checked};
+    var out = '';
+    var pct = Math.min(w/250*100,100), mark = 183/250*100;
+    var calc = '<p class="big">'+f2(w)+' days</p>' +
+      '<div class="meter"><span style="width:'+pct+'%"></span><i style="left:'+mark+'%"></i></div>' +
+      '<p class="muted">'+d0+' + '+d1+' ÷ 3 + '+d2+' ÷ 6 = '+d0+' + '+f2(d1/3)+' + '+f2(d2/6)+' = '+f2(w)+', The red line represents 183 days. The weighted calculation does not round to the nearest integer.</p>';
+    if (cit){
+      out += box('info','American citizens','<p>Citizenship itself constitutes a link for global taxation. No matter how many days one resides in the United States, it is necessary to declare global income, without the need for a substantive residency test. According to the Cook v. Tate case, the power to levy taxes depends on the relationship between citizens and the state.</p><p>Item 2 of the Sino-US Tax Agreement Protocol reserves the right of the United States to tax its citizens. Usually, the protocol cannot eliminate this obligation.</p>');
+    } else if (gc){
+      out += box('info','Resident foreigners (green card test)','<p>Having a legal permanent resident status within the current year meets the green card criteria. The number of days spent in the United States does not affect this conclusion. A closer connection is an exception, applicable only to the substantive residency test. It cannot override the green card status.</p><p>If the card expires or the holder leaves the country for an extended period, the status must be terminated by submitting the I-407 form or through administrative and judicial procedures.</p>');
+      out += box('info','Reference: Three years\' weighted days', calc);
+    } else {
+      out += box('info','Three years weighted days', calc);
+      if (!met31){
+        out += box('ok','Not meeting the substantive residency test','<p>The number of days that can be counted this year '+d0+' Day: less than 31 days. The first threshold has not been passed. No matter how many days there were in the previous two years, it still did not meet the test requirements.</p>');
+      } else if (!met183){
+        out += box('ok','Not meeting the substantive residency test','<p>This year has exceeded 31 days, but it is a three-year weighted period. '+f2(w)+' Less than 183 days, belonging to non-resident foreigners.</p>');
+      } else {
+        var ccAll = cc.home && cc.close && cc.noapp && cc.f;
+        if (d0 >= 183){
+          out += box('bad','Resident foreigners (meeting the substantive residence test)','<p>Actual income in the United States this year '+d0+' Tie-breaker: The time limit has been reached; 183 days have passed. It is necessary to closely consider the exceptions to the rule. If the individual is a resident of both countries’ domestic laws, the next step should be to refer to the tie-breaker rules in Article 4 of the bilateral tax agreements.</p>');
+        } else if (ccAll){
+          out += box('ok','Non-resident foreigners (more closely related exceptions)','<p>The weighted days have reached 183 days, but the actual days spent in the United States this year are less than 183 days. '+d0+' Less than 183 days, maintaining a foreign tax residence throughout the year, with closer ties, not applying for a green card and submitting the 8840 form on time. The resident status does not apply.</p>');
+        } else {
+          var miss = [];
+          if (!cc.home) miss.push('Foreign Tax Residence');
+          if (!cc.close) miss.push('closer connection');
+          if (!cc.noapp) miss.push('Not applying for a green card');
+          if (!cc.f) miss.push('Submit the 8840 form on schedule');
+          out += box('warn','Resident foreigners (meeting the substantive residence test)','<p>This year, there are less than 183 days in the United States. It is still possible to advocate for closer ties to exceptions, but there is still a lack of… '+miss.join('、')+' etc. conditions.</p>');
+        }
+      }
+    }
+    if (!cit && !gc){
+      out += box('info','Hint:','<p>For those who become residents solely based on the substantive residence test for the first time, the period of residence is usually calculated from the first day of presence in the United States. The arrival and departure within the year will result in a dual-status annual period.</p>');
+    }
+    $('usOut').innerHTML = out;
+  }
+  function eq(){
+    var d = Math.round(num('eqd'));
+    var s = 6*d + 2*d + d; // 9d 个六分之一天
+    $('eqOut').textContent = `The weighted count is ${d} × 1.5 = ${f2(s/6)} days. ${(s >= 1098 ? 'Meeting the 183-day threshold.' : 'Less than 183 days.')} With equal annual stays, 121 days per year stays below the threshold and 122 reaches it.`;
+  }
+  function loadUS(k){
+    var p = US_PRESETS[k];
+    $('usCit').checked = !!p.cit; $('usGc').checked = !!p.gc;
+    $('d0').value = p.d[0]; $('d1').value = p.d[1]; $('d2').value = p.d[2];
+    $('ccHome').checked = !!p.cc[0]; $('ccClose').checked = !!p.cc[1]; $('ccNoApp').checked = !!p.cc[2]; $('cc8840').checked = !!p.cc[3];
+    if (k === 'eq121' || k === 'eq122') $('eqd').value = p.d[0];
+    calcUS(); eq();
+  }
+  document.querySelectorAll('[data-us]').forEach(function(b){ b.addEventListener('click', function(){ loadUS(b.dataset.us); }); });
+  ['usCit','usGc','d0','d1','d2','ccHome','ccClose','ccNoApp','cc8840'].forEach(function(id){ $(id).addEventListener('input', calcUS); $(id).addEventListener('change', calcUS); });
+  $('eqd').addEventListener('input', eq);
+
+  /* ---------- 协定工作台 ---------- */
+  var TB_PRESETS = {
+    zhou:      {treaty:'us', both:1, ph:'both', cvi:'cn', ha:'cn', nat:'cn', ltr:0},
+    zhouHotel: {treaty:'us', both:1, ph:'cn',   cvi:'cn', ha:'cn', nat:'cn', ltr:0},
+    nomad:     {treaty:'de', both:1, ph:'none', cvi:'und', ha:'both', nat:'none', ltr:0},
+    zhang:     {treaty:'de', both:1, ph:'both', cvi:'cn', ha:'cn', nat:'cn', ltr:0}
+  };
+  function calcTB(){
+    var t = $('tbTreaty').value;
+    var B = t === 'us' ? 'United States' : 'Germany';
+    var both = $('tbBoth').checked;
+    var ph = $('ph').value, cvi = $('cvi').value, ha = $('ha').value, nat = $('nat').value;
+    var used = [1], winner = null, decidedAt = '', path = [];
+    var name = function(x){ return x === 'cn' ? 'China' : B; };
+    if (ph === 'cn' || ph === 'b'){ winner = ph; decidedAt = 'Permanent Residence'; path.push(`A permanent home is available only in ${name(ph)}`); }
+    else {
+      path.push(ph === 'both' ? 'Both countries have permanent residences' : 'Neither country has a permanent residence');
+      if (ph === 'both'){ used.push(2);
+        if (cvi !== 'und'){ winner = cvi; decidedAt = 'Important Interest Centers'; path.push(`The centre of vital interests is in ${name(cvi)}`); }
+        else path.push('The critical interest center cannot be determined');
+      }
+      if (!winner){ used.push(3);
+        if (ha === 'cn' || ha === 'b'){ winner = ha; decidedAt = 'Habitual Residence'; path.push(`A habitual abode is available only in ${name(ha)}`); }
+        else { path.push(ha === 'both' ? 'Both countries have habitual residences' : 'Neither country has a habitual place of residence.'); used.push(4);
+          if (nat === 'cn' || nat === 'b'){ winner = nat; decidedAt = 'Nationality'; path.push(`Sole nationality: ${name(nat)}`); }
+          else { path.push(nat === 'both' ? 'Having citizenship in both countries' : 'Neither country has a nationality'); decidedAt = 'Negotiation with competent authorities'; }
+        }
+      }
+    }
+    [1,2,3,4].forEach(function(i){ $('st'+i).classList.toggle('step-off', used.indexOf(i) < 0 || !both); });
+    var out = '';
+    if (!both){
+      out += box('info','No need for tie-breaker','<p>Only when the resident status (full tax liability) is established according to the domestic laws of both countries, does one become a tie-breaker. Income originating from a certain country and being taxed in that country does not constitute residency under that country’s agreements.</p>');
+      $('tbOut').innerHTML = out; return;
+    }
+    out += box('info','reasoning process','<p>'+path.join(' → ')+'</p>');
+    var resName = winner ? name(winner) : null;
+    if (t === 'us'){
+      out += box(winner?'ok':'warn','Conclusions under the Sino-US Tax Agreement',
+        '<p>Article 4, Item 2 of the agreement stipulates that it shall be determined through consultation between the competent authorities of both countries. Item 5 of the protocol requires that the rules of Article 4, Item 2 of the United Nations model be followed.</p>' +
+        (winner ? '<p>According to the selected facts, the reference rules are in “ '+decidedAt+' &quot;One-step reference&quot;<b>'+resName+'</b>This can be used as a basis for claiming with the competent authorities, with the final decision being based on the results of negotiations.</p>'
+                : '<p>The results for all four positions have not been determined yet, and will be determined through mutual consultation between the authorities of the two countries.</p>'));
+    } else {
+      out += box(winner?'ok':'warn','Conclusions under the China–Germany tax treaty',
+        winner ? '<p>In the &quot; '+decidedAt+' ” determines the outcome. The treaty country of residence is<b>'+resName+'</b>The position after that will not be considered anymore.</p>'
+               : '<p>The results for all four positions have not been determined yet, and will be determined through mutual consultation between the authorities of the two countries.</p>');
+    }
+    if (winner){
+      var other = winner === 'cn' ? B : 'China';
+      out += box('info','The power to levy taxes affects','<p>'+resName+' Regarding taxation of global income as a country of residence. '+other+' Tax credits are granted for taxes levied in accordance with agreements. '+other+' As the source country, taxes can only be levied according to the provisions of the agreement. For example, taxes can be imposed on rent located in the source country. Income from employment can be allocated according to the actual place of work. Wages for short-term stays and those that meet the employer&#x27;s conditions can be exempt from taxation in the source country.</p>');
+    }
+    if (t === 'us'){
+      var usNat = (nat === 'b' || nat === 'both');
+      if (usNat) out += box('bad','U.S. saving clause','<p>When the parties are citizens of the United States, the second item of the Sino-US Agreement Protocol reserves the right of the United States to tax its citizens. The tie-breaker conclusion usually does not eliminate the United States&#x27; obligation to file a global declaration.</p>');
+      if (winner === 'cn'){
+        out += box('warn','US Declaration Obligation','<p>To claim treaty treatment in the United States as a Chinese treaty resident, it is necessary to submit Form 8833 to disclose the treaty status.</p>');
+        if ($('tbLtr').checked) out += box('bad','Risk of personal tax liability','<p>A long-term resident who has held a green card for 15 years and has been a resident for 8 years out of those 15 years, if they claim the status of a treaty foreign resident and do not waive the treaty treatment, their long-term resident status is deemed to have ended, and they enter the individual exit tax review under Article 877A.</p>');
+      }
+    }
+    $('tbOut').innerHTML = out;
+  }
+  function loadTB(k){
+    var p = TB_PRESETS[k];
+    $('tbTreaty').value = p.treaty; $('tbBoth').checked = !!p.both;
+    $('ph').value = p.ph; $('cvi').value = p.cvi; $('ha').value = p.ha; $('nat').value = p.nat; $('tbLtr').checked = !!p.ltr;
+    calcTB();
+  }
+  document.querySelectorAll('[data-tb]').forEach(function(b){ b.addEventListener('click', function(){ loadTB(b.dataset.tb); }); });
+  ['tbTreaty','tbBoth','ph','cvi','ha','nat','tbLtr'].forEach(function(id){ $(id).addEventListener('change', calcTB); });
+
+  /* ---------- 复位 ---------- */
+  function resetAll(){ loadCN('erin'); loadUS('erin'); loadTB('zhou'); }
+  $('resetAll').addEventListener('click', resetAll);
+  resetAll();
+})();
+</script>
+</body>
 </html>

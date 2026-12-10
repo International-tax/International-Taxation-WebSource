@@ -1,160 +1,378 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="比较扣除、普通抵免与全额免税对单笔境外所得税负的影响，并观察资本输出与资本输入中性。"
-    />
-    <title>境外所得税收减除 | 国际税收教学资源</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-3.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-investment.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-investment.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="../assets/js/chapter-3-tabs.js"></script>
-    <script defer src="chapter-3.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-3" data-tool-id="relief">
-    <header class="site-header">
-      <a class="brand" href="index.html">国际税收 <span>International Taxation</span></a>
-      <nav class="nav-links" aria-label="网站导航">
-        <a href="index.html">首页</a>
-        <a href="index.html#chapters">模拟器目录</a>
-        <a
-          class="language-switch"
-          href="../en/chapter-3.html"
-          lang="en"
-          hreflang="en"
-          aria-label="切换为英文"
-          >English</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero pixel-heading">
-        <div>
-          <p class="eyebrow">基础计算 / 教材第三章</p>
-          <h1>境外所得税收减除</h1>
-        </div>
-      </section>
-      <nav class="tool-context" data-tool-context aria-label="相关基础"></nav>
-      <div class="lesson-tabs" role="tablist" aria-label="学习内容">
-        <button id="methods-tab" type="button" role="tab" aria-selected="true" aria-controls="relief-methods" tabindex="0">四种减除方法</button>
-        <button id="neutrality-tab" type="button" role="tab" aria-selected="false" aria-controls="neutrality" tabindex="-1">两种资本中性</button>
-      </div>
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="scenario"
-      >
-        调整计算参数 <span aria-hidden="true">＋</span>
-      </button>
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <p class="eyebrow">INPUT / 单笔年度所得</p>
-          <h2>计算参数</h2>
-          <div class="field">
-            <label for="foreignIncome">境外税前所得（元）</label>
-            <input
-              id="foreignIncome"
-              type="number"
-              min="0"
-              max="100000000"
-              step="10000"
-              value="1000000"
-              required
-            />
-            <small>0–100,000,000 元</small>
-          </div>
-          <div class="field">
-            <label for="homeRate">居民国税率（%）</label>
-            <input id="homeRate" type="number" min="0" max="60" step="1" value="25" required />
-            <small>0–60%，决定居民国算定税额与抵免限额</small>
-          </div>
-          <div class="field">
-            <label for="sourceRate">来源国税率（%）</label>
-            <input id="sourceRate" type="number" min="0" max="60" step="1" value="15" required />
-            <small>0–60%，决定境外已纳税额</small>
-          </div>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row">
-            <button class="button" type="reset">重置参数 ↺</button>
-          </div>
-          <p class="sim-note">采用单一比例税率和当期抵免口径，不考虑亏损、间接抵免及超限额结转。</p>
-        </form>
-        <div class="results-column">
-          <div class="lesson-panel" id="relief-methods" role="tabpanel" aria-labelledby="methods-tab" tabindex="0">
-          <section class="panel" aria-labelledby="comparison-heading">
-            <div class="section-heading">
-              <h2 id="comparison-heading">四种方法的税额构成</h2>
-              <p>条长按本组最高合计税额缩放</p>
-            </div>
-            <div class="sim-key" aria-label="图例">
-              <span><i style="--c: var(--tool-rust)"></i>来源国税</span>
-              <span><i style="--c: var(--tool-blue)"></i>居民国税</span>
-            </div>
-            <div class="sim-bars" id="method-bars" aria-live="polite"></div>
-            <div class="table-wrap sim-table">
-              <table aria-label="四种双重征税消除方法计算结果">
-                <thead>
-                  <tr>
-                    <th>方法</th>
-                    <th>来源国税</th>
-                    <th>居民国税</th>
-                    <th>合计</th>
-                    <th>税后所得</th>
-                    <th>有效税率</th>
-                  </tr>
-                </thead>
-                <tbody id="methodBody"></tbody>
-              </table>
-            </div>
-            <p class="sim-formula">扣除法：居民国税 =（境外所得 − 来源国税）× 居民国税率</p>
-            <p class="sim-formula">普通抵免：居民国税 = 境外所得 × 居民国税率 − 实际抵免</p>
-          </section>
-          <div class="pixel-scene" data-pixel-scene="relief"></div>
-          <section class="panel" aria-labelledby="credit-heading">
-            <div class="section-heading">
-              <h2 id="credit-heading">普通抵免的三个关口</h2>
-              <p>外国税 → 限额 → 当期抵免</p>
-            </div>
-            <div class="sim-metrics">
-              <div class="sim-metric"><span>来源国税</span><strong id="sourceTax">—</strong></div>
-              <div class="sim-metric"><span>抵免限额</span><strong id="creditLimit">—</strong></div>
-              <div class="sim-metric"><span>实际抵免</span><strong id="actualCredit">—</strong></div>
-              <div class="sim-metric"><span>超限额</span><strong id="excessCredit">—</strong></div>
-            </div>
-            <p class="sim-formula" id="credit-formula">实际抵免 = min（来源国税，抵免限额）</p>
-          </section>
-          </div>
-          <section class="panel lesson-panel" id="neutrality" role="tabpanel" aria-labelledby="neutrality-tab" tabindex="0" hidden>
-            <div class="section-heading">
-              <h2 id="neutrality-heading">两种资本中性</h2>
-            </div>
-            <label for="neutrality-method">A 国对境外所得采用的减除方法</label>
-            <select id="neutrality-method">
-              <option value="0">不予减除</option>
-              <option value="1">扣除法</option>
-              <option value="2" selected>普通抵免</option>
-              <option value="3">全额免税</option>
-            </select>
-            <div id="neutrality-pixels"></div>
-            <p class="sim-note">A 国为本例居民国，B 国为来源国。假定税前收益与税基相同，B 国对本地与境外投资者适用相同税率；展示当前两国情境的税负比较。</p>
-          </section>
-        </div>
-      </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="学习顺序"></nav>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3章 国际税收中性原则模拟器</title>
+<style>
+:root{
+  --bg:#f5f3ee; --panel:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#dcd8cf;
+  --accent:#7a2e1f; --accent-soft:#f3e6e2;
+  --cn:#a23b2a; --de:#2f5d8a; --es:#c08a1e; --local:#4f7a52; --rival:#7b5ea7;
+  --good:#2f7a4a; --warn:#b5551d;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181d; --panel:#1e232a; --ink:#e7e9ec; --muted:#9aa3ae; --line:#323944;
+    --accent:#e08a70; --accent-soft:#3a2722;
+    --cn:#e0705c; --de:#6f9fd0; --es:#e0b456; --local:#82b986; --rival:#a98fd6;
+    --good:#6fc08f; --warn:#e8935c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;font-size:15px;line-height:1.6}
+header{padding:20px 16px 8px;max-width:1180px;margin:0 auto}
+header h1{margin:0;font-size:22px;color:var(--accent)}
+header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+nav{max-width:1180px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px;font-family:inherit}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 32px}
+section.tab{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px}
+section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:10px 12px}
+legend{font-weight:600;color:var(--accent);padding:0 4px;font-size:14px}
+label.row{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+label.row input[type=range]{grid-column:1 / span 2;width:100%}
+input[type=number]{width:78px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit}
+.radios label{display:block;font-size:14px;margin:4px 0;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:14px;width:100%}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--accent-soft);font-weight:600}
+tr.best td{font-weight:700}
+.verdict{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:6px;margin:8px 0 12px;font-size:14px}
+.verdict.good{border-color:var(--good)} .verdict.warn{border-color:var(--warn)}
+.bars{margin:8px 0 14px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.track{height:22px;background:var(--bg);border:1px solid var(--line);border-radius:4px;display:flex;overflow:hidden}
+.seg{height:100%}
+.seg.host{background:var(--muted);opacity:.55}
+.seg.home{background:var(--warn);opacity:.75}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+h3{margin:4px 0 6px;font-size:16px}
+.note{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px}
+.formula{font-family:Consolas,"Courier New",monospace;background:var(--bg);padding:6px 8px;border-radius:6px;font-size:13px;overflow-x:auto}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="课程导航">
+  <a class="home-link" href="index.html">章节目录</a>
+  <a class="language-switch" href="../en/chapter-3.html" lang="en" hreflang="en">English</a>
+</div>
+<header>
+  <h1>第3章 国际税收中性原则模拟器</h1>
+  <p>康达集团中国母公司为欧洲客户增设生产线。调整税率、利润与居民国的减除办法，观察税收如何改变选址、竞标与并购结果。金额单位均为万元。</p>
+</header>
+<nav>
+  <button class="on" data-tab="t1">一　资本输出中性与投资选址</button>
+  <button data-tab="t2">二　资本输入中性与同市场竞标</button>
+  <button data-tab="t3">三　国家中性与资本所有权中性</button>
+</nav>
+<main>
+
+<!-- ========== 标签一 ========== -->
+<section class="tab on" id="t1">
+<div class="grid">
+<div>
+  <fieldset><legend>三地适用税率</legend>
+    <label class="row">中国（居民国）<input type="number" id="a_tcn" step="1" min="0" max="60"></label>
+    <label class="row">德国分支<input type="number" id="a_tde" step="1" min="0" max="60"></label>
+    <label class="row">西班牙分支<input type="number" id="a_tes" step="1" min="0" max="60"></label>
+    <div class="note">税率以百分数输入。</div>
+  </fieldset>
+  <fieldset><legend>三地税前利润</legend>
+    <label class="row">中国境内<input type="number" id="a_pcn" step="1" min="0"></label>
+    <label class="row">德国分支<input type="number" id="a_pde" step="1" min="0"></label>
+    <label class="row">西班牙分支<input type="number" id="a_pes" step="1" min="0"></label>
+  </fieldset>
+  <fieldset><legend>中国对境外利润的处理</legend>
+    <div class="radios" id="a_mode">
+      <label><input type="radio" name="a_mode" value="full" checked> 充分抵免（超限额部分退还）</label>
+      <label><input type="radio" name="a_mode" value="ord"> 普通限额抵免（超限额部分当期不抵）</label>
+      <label><input type="radio" name="a_mode" value="exempt"> 境外所得免税</label>
+      <label><input type="radio" name="a_mode" value="deduct"> 外国税款扣除</label>
+    </div>
+  </fieldset>
+  <button class="btn" id="a_reset">恢复教材默认算例（表3-1）</button>
+  <button class="btn sec" id="a_hi">试一试德国税率升至30%</button>
+</div>
+<div>
+  <h3>三地税负与税后现金流</h3>
+  <table id="a_tbl"></table>
+  <div class="bars" id="a_bars"></div>
+  <div class="legend"><span><i style="background:var(--muted);opacity:.55"></i>东道国税</span><span><i style="background:var(--warn);opacity:.75"></i>中国税</span><span><i style="background:var(--good)"></i>税后留存</span></div>
+  <div class="verdict" id="a_verdict"></div>
+  <p class="note">选址扭曲的判断方法是比较两种排序。按税前利润排名第一的厂址代表经营效率最好的选择，按税后现金流排名第一的厂址代表企业实际会作的选择。两者不一致时，说明税收改变了选址。三地总体税率是否相同，是检验资本输出中性的直接标准。</p>
+</div>
+</div>
+</section>
+
+<!-- ========== 标签二 ========== -->
+<section class="tab" id="t2">
+<div class="grid">
+<div>
+  <fieldset><legend>税率与订单</legend>
+    <label class="row">德国税率（对外资企业）<input type="number" id="b_tde" step="1" min="0" max="60"></label>
+    <label class="row">德国本地企业实际税率<input type="number" id="b_tloc" step="1" min="0" max="60"></label>
+    <label class="row">中国税率<input type="number" id="b_tcn" step="1" min="0" max="60"></label>
+    <label class="row">订单税前利润<input type="number" id="b_p" step="1" min="0"></label>
+    <label class="row">康达要求的最低税后利润<input type="number" id="b_req" step="1" min="0"></label>
+    <div class="note">德国本地企业实际税率默认等于德国税率。把它调低，可以模拟东道国只给本地企业税收优惠的情形。</div>
+  </fieldset>
+  <fieldset><legend>中国对康达德国利润的处理</legend>
+    <div class="radios">
+      <label><input type="radio" name="b_mode" value="ord" checked> 普通限额抵免</label>
+      <label><input type="radio" name="b_mode" value="exempt"> 境外所得免税</label>
+      <label><input type="radio" name="b_mode" value="deduct"> 外国税款扣除</label>
+    </div>
+  </fieldset>
+  <button class="btn" id="b_reset">恢复教材默认算例（表3-2）</button>
+</div>
+<div>
+  <h3>两家投标企业的税后结果</h3>
+  <table id="b_tbl"></table>
+  <div class="bars" id="b_bars"></div>
+  <div class="verdict" id="b_verdict"></div>
+  <p class="note">可承受的最低税前利润等于要求的税后利润除以（1 − 总体税率）。它越低，企业在客户压价时越能坚持接单。两家企业的总体税率相同，是检验资本输入中性的直接标准。</p>
+</div>
+</div>
+</section>
+
+<!-- ========== 标签三 ========== -->
+<section class="tab" id="t3">
+<div class="two">
+<div class="card">
+  <h3>国家中性测算器（表3-4）</h3>
+  <label class="row">中国税率<input type="number" id="c_tcn" step="1" min="0" max="60"></label>
+  <label class="row">德国税率<input type="number" id="c_tde" step="1" min="0" max="95"></label>
+  <label class="row">国内项目税前利润<input type="number" id="c_pd" step="1" min="0"></label>
+  <label class="row">德国项目税前利润<input type="number" id="c_pf" step="1" min="0"></label>
+  <input type="range" id="c_pf_r" min="80" max="180" step="1" style="width:100%">
+  <table id="c_tbl"></table>
+  <div class="verdict" id="c_verdict"></div>
+  <div class="formula" id="c_formula"></div>
+  <button class="btn" id="c_reset" style="margin-top:10px">恢复教材默认算例（表3-4）</button>
+</div>
+<div class="card">
+  <h3>资本所有权中性竞价对比（表3-5）</h3>
+  <label class="row">德国税率<input type="number" id="d_tde" step="1" min="0" max="60"></label>
+  <label class="row">折现回报率<input type="number" id="d_r" step="1" min="1" max="30"></label>
+  <fieldset><legend>康达（中国母公司）</legend>
+    <label class="row">年税前利润<input type="number" id="d_p1" step="1" min="0"></label>
+    <label class="row">中国税率<input type="number" id="d_t1" step="1" min="0" max="60"></label>
+    <div class="radios">
+      <label><input type="radio" name="d_m1" value="ord" checked> 普通限额抵免</label>
+      <label><input type="radio" name="d_m1" value="exempt"> 境外所得免税</label>
+    </div>
+  </fieldset>
+  <fieldset><legend>甲国买主</legend>
+    <label class="row">年税前利润<input type="number" id="d_p2" step="1" min="0"></label>
+    <label class="row">甲国税率<input type="number" id="d_t2" step="1" min="0" max="60"></label>
+    <div class="radios">
+      <label><input type="radio" name="d_m2" value="ord"> 普通限额抵免</label>
+      <label><input type="radio" name="d_m2" value="exempt" checked> 境外所得免税</label>
+    </div>
+  </fieldset>
+  <table id="d_tbl"></table>
+  <div class="verdict" id="d_verdict"></div>
+  <button class="btn" id="d_reset">恢复教材默认算例（表3-5）</button>
+</div>
+</div>
+</section>
+</main>
+<footer>配套《国际税收基础》第3章。税率为教学设定的整数，不代表各国现行法定税率。本页为单文件离线运行，不连接任何外部资源。</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+var radio=function(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';};
+var f2=function(x){var r=Math.round(x*100)/100;return (Math.abs(r)<1e-9?0:r).toLocaleString('zh-CN',{maximumFractionDigits:2});};
+var pct=function(x){return f2(x*100)+'%';};
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+
+/* 居民国对一笔境外利润的处理。返回东道国税、居民国税 */
+function foreign(p,th,tr,mode){
+  var host=p*th, home;
+  if(mode==='full'){home=p*tr-host;}               // 可为负，即退税
+  else if(mode==='ord'){home=Math.max(0,p*tr-host);}
+  else if(mode==='exempt'){home=0;}
+  else {home=(p-host)*tr;}                          // 扣除法
+  return {host:host,home:home,total:host+home,net:p-host-home,rate:p>0?(host+home)/p:0};
+}
+
+/* 标签切换 */
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('section.tab').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); $(b.dataset.tab).classList.add('on');
+  });
+});
+
+/* ---------- 标签一 ---------- */
+var A_DEF={a_tcn:25,a_tde:20,a_tes:15,a_pcn:100,a_pde:100,a_pes:100};
+var MODE_NAME={full:'充分抵免',ord:'普通限额抵免',exempt:'境外所得免税',deduct:'外国税款扣除'};
+function setVals(o){for(var k in o){$(k).value=o[k];}}
+function calcA(){
+  var tc=num('a_tcn')/100, mode=radio('a_mode');
+  var sites=[
+    {name:'中国境内',p:num('a_pcn'),th:0,dom:true,color:'var(--cn)'},
+    {name:'德国分支',p:num('a_pde'),th:num('a_tde')/100,color:'var(--de)'},
+    {name:'西班牙分支',p:num('a_pes'),th:num('a_tes')/100,color:'var(--es)'}
+  ];
+  sites.forEach(function(s){
+    if(s.dom){s.r={host:0,home:s.p*tc,total:s.p*tc,net:s.p*(1-tc),rate:s.p>0?tc:0};}
+    else{s.r=foreign(s.p,s.th,tc,mode);}
+  });
+  var bestPre=sites.reduce(function(a,b){return b.p>a.p?b:a;});
+  var bestNet=sites.reduce(function(a,b){return b.r.net>a.r.net?b:a;});
+  var h='<tr><th>投资地点</th><th>税前利润</th><th>当地税率</th><th>东道国税</th><th>中国税</th><th>两国合计</th><th>总体税率</th><th>税后现金流</th></tr>';
+  sites.forEach(function(s){
+    var top=Math.abs(s.r.net-bestNet.r.net)<1e-9;
+    h+='<tr'+(top?' class="best"':'')+'><td>'+s.name+(top?'　★':'')+'</td><td>'+f2(s.p)+'</td><td>'+(s.dom?pct(tc):pct(s.th))+'</td><td>'+f2(s.r.host)+'</td><td>'+f2(s.r.home)+'</td><td>'+f2(s.r.total)+'</td><td>'+pct(s.r.rate)+'</td><td>'+f2(s.r.net)+'</td></tr>';
+  });
+  $('a_tbl').innerHTML=h;
+  var maxP=Math.max.apply(null,sites.map(function(s){return Math.max(s.p,1e-9);}));
+  var bh='';
+  sites.forEach(function(s){
+    var w=function(x){return Math.max(0,x)/maxP*100;};
+    var homeShown=Math.max(0,s.r.home), netShown=Math.max(0,s.p-s.r.host-homeShown);
+    bh+='<div class="bar"><span>'+s.name+'</span><div class="track"><div class="seg host" style="width:'+w(s.r.host)+'%"></div><div class="seg home" style="width:'+w(homeShown)+'%"></div><div class="seg" style="width:'+w(netShown)+'%;background:'+s.color+'"></div></div><span>'+f2(s.r.net)+'</span></div>';
+  });
+  $('a_bars').innerHTML=bh;
+  var rates=sites.filter(function(s){return s.p>0;}).map(function(s){return Math.round(s.r.rate*10000);});
+  var equal=rates.length>0 && rates.every(function(r){return r===rates[0];});
+  var tieNet=sites.filter(function(s){return Math.abs(s.r.net-bestNet.r.net)<1e-9;}).length>1;
+  var tiePre=sites.filter(function(s){return Math.abs(s.p-bestPre.p)<1e-9;}).length>1;
+  var msg='在'+MODE_NAME[mode]+'下，';
+  msg+=equal?'三地总体税率相同，均为'+pct(rates[0]/10000)+'，资本输出中性成立。':'三地总体税率不同，资本输出中性被打破。';
+  var cls='verdict';
+  var nets=sites.map(function(s){return s.r.net;});
+  var allNetEq=nets.every(function(v){return Math.abs(v-nets[0])<1e-9;});
+  var worstNet=sites.reduce(function(a,b){return b.r.net<a.r.net?b:a;});
+  if(tiePre&&!allNetEq){msg+=' 各厂址税前利润相同，税后现金流却有高低，最高为'+sites.filter(function(s){return Math.abs(s.r.net-bestNet.r.net)<1e-9;}).map(function(s){return s.name;}).join('与')+'，最低为'+sites.filter(function(s){return Math.abs(s.r.net-worstNet.r.net)<1e-9;}).map(function(s){return s.name;}).join('与')+'，税收单独形成了选址偏好。若调高某一厂址的税前利润，可检验经营优势能否抵消这一偏好。';cls+=' warn';}
+  else if(tiePre){msg+=' 各厂址税前利润与税后现金流都没有差别，税收没有形成选址偏好。';cls+=' good';}
+  else if(tieNet){msg+=' 有两处以上厂址税后现金流相同，企业在税后口径上无差别。';}
+  else if(bestPre===bestNet){msg+=' 税前利润最高的'+bestPre.name+'在税后仍然领先，没有发生选址扭曲。';cls+=' good';}
+  else{msg+=' 税前利润最高的是'+bestPre.name+'，税后现金流最高的却是'+bestNet.name+'，税收改变了选址，发生选址扭曲。';cls+=' warn';}
+  if(mode==='ord'){
+    sites.forEach(function(s){if(!s.dom&&s.th>tc){msg+=' '+s.name+'税率高于中国，超限额的'+f2(s.p*(s.th-tc))+'万元当期不能抵免。';}});
+  }
+  if(mode==='full'){
+    sites.forEach(function(s){if(!s.dom&&s.th>tc){msg+=' '+s.name+'税率高于中国，充分抵免下中国退还'+f2(-s.r.home)+'万元。';}});
+  }
+  $('a_verdict').className=cls; $('a_verdict').innerHTML=esc(msg);
+}
+
+/* ---------- 标签二 ---------- */
+var B_DEF={b_tde:20,b_tloc:20,b_tcn:25,b_p:100,b_req:75};
+function calcB(){
+  var tde=num('b_tde')/100, tloc=num('b_tloc')/100, tc=num('b_tcn')/100, p=num('b_p'), req=num('b_req'), mode=radio('b_mode');
+  var loc={host:p*tloc,home:0,total:p*tloc,net:p*(1-tloc),rate:tloc};
+  var kd=foreign(p,tde,tc,mode);
+  var kdRate=p>0?kd.rate:(mode==='ord'?Math.max(tde,tc):mode==='exempt'?tde:1-(1-tde)*(1-tc));
+  var floor=function(rate){return rate<1?req/(1-rate):Infinity;};
+  var fl=floor(tloc), fk=floor(kdRate);
+  var h='<tr><th>投标企业</th><th>德国征税</th><th>居民国补税</th><th>两国合计</th><th>总体税率</th><th>税后留存</th><th>可承受最低税前利润</th></tr>';
+  h+='<tr><td>德国本地企业</td><td>'+f2(loc.host)+'</td><td>0</td><td>'+f2(loc.total)+'</td><td>'+pct(tloc)+'</td><td>'+f2(loc.net)+'</td><td>'+f2(fl)+'</td></tr>';
+  h+='<tr><td>康达（'+MODE_NAME[mode]+'）</td><td>'+f2(kd.host)+'</td><td>'+f2(kd.home)+'</td><td>'+f2(kd.total)+'</td><td>'+pct(kdRate)+'</td><td>'+f2(kd.net)+'</td><td>'+f2(fk)+'</td></tr>';
+  $('b_tbl').innerHTML=h;
+  var mx=Math.max(loc.net,kd.net,1e-9);
+  $('b_bars').innerHTML='<div class="bar"><span>德国本地企业</span><div class="track"><div class="seg" style="width:'+(Math.max(0,loc.net)/mx*100)+'%;background:var(--local)"></div></div><span>'+f2(loc.net)+'</span></div>'+
+    '<div class="bar"><span>康达</span><div class="track"><div class="seg" style="width:'+(Math.max(0,kd.net)/mx*100)+'%;background:var(--cn)"></div></div><span>'+f2(kd.net)+'</span></div>';
+  var msg, cls='verdict';
+  var gap=Math.round((kdRate-tloc)*10000)/10000;
+  if(Math.abs(gap)<1e-9){msg='两家企业总体税率同为'+pct(tloc)+'，税后留存相同，资本输入中性成立。哪家赢得订单取决于经营本身。';cls+=' good';}
+  else if(gap>0){msg='康达总体税率比德国本地企业高'+f2(gap*100)+'个百分点'+'，每笔'+f2(p)+'万元利润少留'+f2(loc.net-kd.net)+'万元。客户把订单利润压到'+f2(fk)+'万元以下但不低于'+f2(fl)+'万元时，本地企业仍可接单而康达已无利可图，资本输入中性被打破。';cls+=' warn';}
+  else{msg='康达总体税率比德国本地企业低'+f2(-gap*100)+'个百分点'+'，这次是本地企业在竞争中吃亏，资本输入中性同样被打破。';cls+=' warn';}
+  if(Math.abs(tloc-tde)>1e-9){msg+=' 德国对本地企业与外资企业的税率不同，即使中国免税也无法拉齐，说明资本输入中性还要求东道国本身同等课税。';}
+  $('b_verdict').className=cls; $('b_verdict').innerHTML=esc(msg);
+}
+
+/* ---------- 标签三 国家中性 ---------- */
+var C_DEF={c_tcn:25,c_tde:20,c_pd:100,c_pf:110};
+function calcC(src){
+  if(src==='r'){$('c_pf').value=$('c_pf_r').value;} else {$('c_pf_r').value=$('c_pf').value;}
+  var tc=num('c_tcn')/100, td=num('c_tde')/100, pd=num('c_pd'), pf=num('c_pf');
+  var dom={de:0,cn:pd*tc,net:pd*(1-tc)}; dom.nat=dom.net+dom.cn;
+  var cr=foreign(pf,td,tc,'full'); cr.nat=cr.net+cr.home;
+  var de=foreign(pf,td,tc,'deduct'); de.nat=de.net+de.home;
+  var choice=function(net){return net>dom.net+1e-9?'投往德国':(Math.abs(net-dom.net)<1e-9?'无差别':'留在国内');};
+  var h='<tr><th>方案</th><th>德国税</th><th>中国税</th><th>康达税后</th><th>国民合计</th><th>康达选择</th></tr>';
+  h+='<tr><td>国内项目</td><td>0</td><td>'+f2(dom.cn)+'</td><td>'+f2(dom.net)+'</td><td>'+f2(dom.nat)+'</td><td>基准</td></tr>';
+  h+='<tr><td>德国项目（充分抵免）</td><td>'+f2(cr.host)+'</td><td>'+f2(cr.home)+'</td><td>'+f2(cr.net)+'</td><td>'+f2(cr.nat)+'</td><td>'+choice(cr.net)+'</td></tr>';
+  h+='<tr><td>德国项目（外国税款扣除）</td><td>'+f2(de.host)+'</td><td>'+f2(de.home)+'</td><td>'+f2(de.net)+'</td><td>'+f2(de.nat)+'</td><td>'+choice(de.net)+'</td></tr>';
+  $('c_tbl').innerHTML=h;
+  var crit=td<1?pd/(1-td):Infinity;
+  var natBetter=pf*(1-td)>pd+1e-9;
+  var msg='扣除法下的临界税前利润为'+f2(crit)+'万元。', cls='verdict';
+  if(pf>pd+1e-9 && !natBetter){msg+=' 德国项目税前利润高于国内，全球总产出增加，充分抵免下康达投往德国，但中国国民合计收益只有'+f2(cr.nat)+'万元，低于国内的'+f2(dom.nat)+'万元。扣除法让康达改留国内，企业选择与母国利益一致。';cls+=' warn';}
+  else if(natBetter){msg+=' 德国项目扣除德国税后仍高于国内项目，两种政策下康达都投往德国，母国国民合计收益也更高，企业私利与母国利益方向一致。';cls+=' good';}
+  else{msg+=' 德国项目税前利润不高于国内，两种政策下康达都留在国内。';cls+=' good';}
+  $('c_verdict').className=cls; $('c_verdict').innerHTML=esc(msg);
+  $('c_formula').innerHTML=esc('临界条件  境外税前利润 × (1 − '+pct(td)+') > '+f2(pd)+'　即　P > '+f2(pd)+' ÷ (1 − '+pct(td)+') = '+f2(crit));
+}
+
+/* ---------- 标签三 资本所有权中性 ---------- */
+var D_DEF={d_tde:20,d_r:10,d_p1:100,d_t1:25,d_p2:96,d_t2:25};
+function calcD(){
+  var td=num('d_tde')/100, r=num('d_r')/100;
+  var bs=[
+    {name:'康达',p:num('d_p1'),r:foreign(num('d_p1'),td,num('d_t1')/100,radio('d_m1')),m:radio('d_m1')},
+    {name:'甲国买主',p:num('d_p2'),r:foreign(num('d_p2'),td,num('d_t2')/100,radio('d_m2')),m:radio('d_m2')}
+  ];
+  bs.forEach(function(b){b.bid=r>0?b.r.net/r:0;});
+  var h='<tr><th>买主</th><th>年税前利润</th><th>德国税</th><th>母国补税</th><th>年税后利润</th><th>最高出价</th></tr>';
+  bs.forEach(function(b){h+='<tr><td>'+b.name+'（'+MODE_NAME[b.m]+'）</td><td>'+f2(b.p)+'</td><td>'+f2(b.r.host)+'</td><td>'+f2(b.r.home)+'</td><td>'+f2(b.r.net)+'</td><td>'+f2(b.bid)+'</td></tr>';});
+  $('d_tbl').innerHTML=h;
+  var eff=bs[0].p>bs[1].p?bs[0]:(bs[1].p>bs[0].p?bs[1]:null);
+  var win=bs[0].bid>bs[1].bid+1e-9?bs[0]:(bs[1].bid>bs[0].bid+1e-9?bs[1]:null);
+  var msg, cls='verdict';
+  if(!eff){msg='两家买主经营效率相同，请拉开年税前利润再观察。';}
+  else if(!win){msg='两家出价相同，税收使效率较高的'+eff.name+'失去了应有的出价优势。';cls+=' warn';}
+  else if(eff===win){msg='效率较高的'+eff.name+'出价也最高，资本所有权中性成立，工厂交给最能发挥其效率的所有者。';cls+=' good';}
+  else{msg=eff.name+'每年多创造'+f2(Math.abs(bs[0].p-bs[1].p))+'万元税前利润，却因母国税制使税后利润较低，出价反而少'+f2(Math.abs(bs[0].bid-bs[1].bid))+'万元。效率较低的'+win.name+'买下工厂，资本所有权中性被打破。';cls+=' warn';}
+  $('d_verdict').className=cls; $('d_verdict').innerHTML=esc(msg);
+}
+
+/* 绑定 */
+function bind(ids,fn){ids.forEach(function(id){$(id).addEventListener('input',function(){fn();});});}
+bind(Object.keys(A_DEF),calcA);
+document.querySelectorAll('input[name="a_mode"]').forEach(function(e){e.addEventListener('change',calcA);});
+$('a_reset').addEventListener('click',function(){setVals(A_DEF);document.querySelector('input[name="a_mode"][value="full"]').checked=true;calcA();});
+$('a_hi').addEventListener('click',function(){$('a_tde').value=30;document.querySelector('input[name="a_mode"][value="ord"]').checked=true;calcA();});
+
+bind(Object.keys(B_DEF),calcB);
+document.querySelectorAll('input[name="b_mode"]').forEach(function(e){e.addEventListener('change',calcB);});
+$('b_reset').addEventListener('click',function(){setVals(B_DEF);document.querySelector('input[name="b_mode"][value="ord"]').checked=true;calcB();});
+
+['c_tcn','c_tde','c_pd','c_pf'].forEach(function(id){$(id).addEventListener('input',function(){calcC('n');});});
+$('c_pf_r').addEventListener('input',function(){calcC('r');});
+$('c_reset').addEventListener('click',function(){setVals(C_DEF);calcC('n');});
+
+bind(Object.keys(D_DEF),calcD);
+document.querySelectorAll('input[name="d_m1"],input[name="d_m2"]').forEach(function(e){e.addEventListener('change',calcD);});
+$('d_reset').addEventListener('click',function(){setVals(D_DEF);document.querySelector('input[name="d_m1"][value="ord"]').checked=true;document.querySelector('input[name="d_m2"][value="exempt"]').checked=true;calcD();});
+
+setVals(A_DEF);setVals(B_DEF);setVals(C_DEF);setVals(D_DEF);
+calcA();calcB();calcC('n');calcD();
+})();
+</script>
+</body>
 </html>

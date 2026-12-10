@@ -1,160 +1,378 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Compare deduction, ordinary credit and full exemption for a single item of foreign income, with capital neutrality benchmarks."
-    />
-    <title>Foreign Income Tax Relief | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-3.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-investment.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-investment.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="../assets/js/chapter-3-tabs.js"></script>
-    <script defer src="chapter-3.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-3" data-tool-id="relief">
-    <header class="site-header">
-      <a class="brand" href="index.html">International Taxation <span>WebSource</span></a>
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#chapters">Simulator catalog</a>
-        <a
-          class="language-switch"
-          href="../cn/chapter-3.html"
-          lang="zh-CN"
-          hreflang="zh-CN"
-          aria-label="Switch to Chinese"
-          >中文</a
-        >
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero pixel-heading">
-        <div>
-          <p class="eyebrow">CORE CALCULATIONS / TEXTBOOK CHAPTER 3</p>
-          <h1>Foreign income tax relief</h1>
-        </div>
-      </section>
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-      <div class="lesson-tabs" role="tablist" aria-label="Learning topics">
-        <button id="methods-tab" type="button" role="tab" aria-selected="true" aria-controls="relief-methods" tabindex="0">Four relief methods</button>
-        <button id="neutrality-tab" type="button" role="tab" aria-selected="false" aria-controls="neutrality" tabindex="-1">Two capital neutrality tests</button>
-      </div>
-      <button
-        class="parameter-toggle button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="scenario"
-      >
-        Adjust inputs <span aria-hidden="true">＋</span>
-      </button>
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <p class="eyebrow">INPUT / SINGLE ANNUAL ITEM</p>
-          <h2>Calculation inputs</h2>
-          <div class="field">
-            <label for="foreignIncome">Foreign pre-tax income (CNY)</label>
-            <input
-              id="foreignIncome"
-              type="number"
-              min="0"
-              max="100000000"
-              step="10000"
-              value="1000000"
-              required
-            />
-            <small>CNY 0–100,000,000</small>
-          </div>
-          <div class="field">
-            <label for="homeRate">Residence country rate (%)</label>
-            <input id="homeRate" type="number" min="0" max="60" step="1" value="25" required />
-            <small>0–60%; sets the residence tax and credit limit</small>
-          </div>
-          <div class="field">
-            <label for="sourceRate">Source country rate (%)</label>
-            <input id="sourceRate" type="number" min="0" max="60" step="1" value="15" required />
-            <small>0–60%; sets the foreign tax paid</small>
-          </div>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row">
-            <button class="button" type="reset">Reset inputs ↺</button>
-          </div>
-          <p class="sim-note">Single flat rates and current-year relief only. Losses, indirect credits and excess-credit carryovers are excluded.</p>
-        </form>
-        <div class="results-column">
-          <div class="lesson-panel" id="relief-methods" role="tabpanel" aria-labelledby="methods-tab" tabindex="0">
-          <section class="panel" aria-labelledby="comparison-heading">
-            <div class="section-heading">
-              <h2 id="comparison-heading">Tax composition under four methods</h2>
-              <p>Bars use the highest total tax as their scale</p>
-            </div>
-            <div class="sim-key" aria-label="Legend">
-              <span><i style="--c: var(--tool-rust)"></i>Source-country tax</span>
-              <span><i style="--c: var(--tool-blue)"></i>Residence-country tax</span>
-            </div>
-            <div class="sim-bars" id="method-bars" aria-live="polite"></div>
-            <div class="table-wrap sim-table">
-              <table aria-label="Results for four double tax relief methods">
-                <thead>
-                  <tr>
-                    <th>Method</th>
-                    <th>Source tax</th>
-                    <th>Residence tax</th>
-                    <th>Total</th>
-                    <th>After-tax income</th>
-                    <th>Effective rate</th>
-                  </tr>
-                </thead>
-                <tbody id="methodBody"></tbody>
-              </table>
-            </div>
-            <p class="sim-formula">Deduction: residence tax = (foreign income − source tax) × residence rate</p>
-            <p class="sim-formula">Ordinary credit: residence tax = foreign income × residence rate − actual credit</p>
-          </section>
-          <div class="pixel-scene" data-pixel-scene="relief"></div>
-          <section class="panel" aria-labelledby="credit-heading">
-            <div class="section-heading">
-              <h2 id="credit-heading">Three credit checkpoints</h2>
-              <p>Foreign tax → limit → current credit</p>
-            </div>
-            <div class="sim-metrics">
-              <div class="sim-metric"><span>Source-country tax</span><strong id="sourceTax">—</strong></div>
-              <div class="sim-metric"><span>Credit limit</span><strong id="creditLimit">—</strong></div>
-              <div class="sim-metric"><span>Actual credit</span><strong id="actualCredit">—</strong></div>
-              <div class="sim-metric"><span>Excess foreign tax</span><strong id="excessCredit">—</strong></div>
-            </div>
-            <p class="sim-formula" id="credit-formula">Actual credit = min(source tax, credit limit)</p>
-          </section>
-          </div>
-          <section class="panel lesson-panel" id="neutrality" role="tabpanel" aria-labelledby="neutrality-tab" tabindex="0" hidden>
-            <div class="section-heading">
-              <h2 id="neutrality-heading">Two capital neutrality tests</h2>
-            </div>
-            <label for="neutrality-method">Country A's relief method for foreign income</label>
-            <select id="neutrality-method">
-              <option value="0">No relief</option>
-              <option value="1">Deduction</option>
-              <option value="2" selected>Ordinary credit</option>
-              <option value="3">Full exemption</option>
-            </select>
-            <div id="neutrality-pixels"></div>
-            <p class="sim-note">A is the residence country; B is the source country. Assume equal pre-tax returns and tax bases, and equal B-country rates for local and foreign investors. This compares tax burdens in the current two-country example.</p>
-          </section>
-        </div>
-      </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 · International tax neutrality</title>
+<style>
+:root{
+  --bg:#f5f3ee; --panel:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#dcd8cf;
+  --accent:#7a2e1f; --accent-soft:#f3e6e2;
+  --cn:#a23b2a; --de:#2f5d8a; --es:#c08a1e; --local:#4f7a52; --rival:#7b5ea7;
+  --good:#2f7a4a; --warn:#b5551d;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15181d; --panel:#1e232a; --ink:#e7e9ec; --muted:#9aa3ae; --line:#323944;
+    --accent:#e08a70; --accent-soft:#3a2722;
+    --cn:#e0705c; --de:#6f9fd0; --es:#e0b456; --local:#82b986; --rival:#a98fd6;
+    --good:#6fc08f; --warn:#e8935c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;font-size:15px;line-height:1.6}
+header{padding:20px 16px 8px;max-width:1180px;margin:0 auto}
+header h1{margin:0;font-size:22px;color:var(--accent)}
+header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+nav{max-width:1180px;margin:12px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px;font-family:inherit}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 32px}
+section.tab{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px}
+section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:10px 12px}
+legend{font-weight:600;color:var(--accent);padding:0 4px;font-size:14px}
+label.row{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+label.row input[type=range]{grid-column:1 / span 2;width:100%}
+input[type=number]{width:78px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-family:inherit}
+.radios label{display:block;font-size:14px;margin:4px 0;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:14px;width:100%}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--accent-soft);font-weight:600}
+tr.best td{font-weight:700}
+.verdict{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:6px;margin:8px 0 12px;font-size:14px}
+.verdict.good{border-color:var(--good)} .verdict.warn{border-color:var(--warn)}
+.bars{margin:8px 0 14px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.track{height:22px;background:var(--bg);border:1px solid var(--line);border-radius:4px;display:flex;overflow:hidden}
+.seg{height:100%}
+.seg.host{background:var(--muted);opacity:.55}
+.seg.home{background:var(--warn);opacity:.75}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+h3{margin:4px 0 6px;font-size:16px}
+.note{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px}
+.formula{font-family:Consolas,"Courier New",monospace;background:var(--bg);padding:6px 8px;border-radius:6px;font-size:13px;overflow-x:auto}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-3.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 3 · International tax neutrality</h1>
+  <p>Kangda’s Chinese parent is adding a production line for European customers. Change tax rates, profits and relief methods to see how they affect investment, bidding and acquisitions. Amounts are in CNY 10,000.</p>
+</header>
+<nav>
+  <button class="on" data-tab="t1">Capital export neutrality and investment location</button>
+  <button data-tab="t2">Capital import neutrality and competitive bidding</button>
+  <button data-tab="t3">National neutrality and capital ownership neutrality</button>
+</nav>
+<main>
+
+<!-- ========== 标签一 ========== -->
+<section class="tab on" id="t1">
+<div class="grid">
+<div>
+  <fieldset><legend>Tax rates applicable in three regions</legend>
+    <label class="row">China (country of residence)<input type="number" id="a_tcn" step="1" min="0" max="60"></label>
+    <label class="row">German branch<input type="number" id="a_tde" step="1" min="0" max="60"></label>
+    <label class="row">Spanish branch<input type="number" id="a_tes" step="1" min="0" max="60"></label>
+    <div class="note">The tax rate should be entered as a percentage.</div>
+  </fieldset>
+  <fieldset><legend>Profits before tax in three regions</legend>
+    <label class="row">within China<input type="number" id="a_pcn" step="1" min="0"></label>
+    <label class="row">German branch<input type="number" id="a_pde" step="1" min="0"></label>
+    <label class="row">Spanish branch<input type="number" id="a_pes" step="1" min="0"></label>
+  </fieldset>
+  <fieldset><legend>China&#x27;s treatment of overseas profits</legend>
+    <div class="radios" id="a_mode">
+      <label><input type="radio" name="a_mode" value="full" checked> Full tax credit (refund for excess amounts)</label>
+      <label><input type="radio" name="a_mode" value="ord"> Regular tax credit (portion exceeding the limit will not be credited in the current period)</label>
+      <label><input type="radio" name="a_mode" value="exempt"> Income from abroad is exempt from taxation</label>
+      <label><input type="radio" name="a_mode" value="deduct"> Foreign tax deductions</label>
+    </div>
+  </fieldset>
+  <button class="btn" id="a_reset">Restore the default example in the textbook (Table 3-1)</button>
+  <button class="btn sec" id="a_hi">Let&#x27;s try to calculate the increase in German tax rates to 30%.</button>
+</div>
+<div>
+  <h3>Tax burdens in three regions and after-tax cash flows</h3>
+  <table id="a_tbl"></table>
+  <div class="bars" id="a_bars"></div>
+  <div class="legend"><span><i style="background:var(--muted);opacity:.55"></i>Host Country Taxation</span><span><i style="background:var(--warn);opacity:.75"></i>Chinese taxes</span><span><i style="background:var(--good)"></i>after-tax retained earnings</span></div>
+  <div class="verdict" id="a_verdict"></div>
+  <p class="note">The method of judging capital export neutrality is to compare two types of rankings. The factory site ranked first in terms of pre-tax profits represents the choice with the highest operational efficiency. The factory site ranked first in terms of after-tax cash flow represents the choice that the company would actually make. When these two rankings are inconsistent, it indicates that tax considerations have influenced the choice of location. Whether the overall tax rates in three locations are the same is a direct criterion for verifying capital export neutrality.</p>
+</div>
+</div>
+</section>
+
+<!-- ========== 标签二 ========== -->
+<section class="tab" id="t2">
+<div class="grid">
+<div>
+  <fieldset><legend>Tax Rates and Ordering</legend>
+    <label class="row">German tax rate (for foreign-funded enterprises)<input type="number" id="b_tde" step="1" min="0" max="60"></label>
+    <label class="row">Actual tax rate of German domestic enterprises<input type="number" id="b_tloc" step="1" min="0" max="60"></label>
+    <label class="row">China&#x27;s tax rates<input type="number" id="b_tcn" step="1" min="0" max="60"></label>
+    <label class="row">Pre-tax profit of the order<input type="number" id="b_p" step="1" min="0"></label>
+    <label class="row">The minimum after-tax profit required by Kangda<input type="number" id="b_req" step="1" min="0"></label>
+    <div class="note">The actual tax rate of German local enterprises is defaulted to be equal to the German tax rate. Lowering this rate can simulate the situation where the host country only provides tax incentives to local enterprises.</div>
+  </fieldset>
+  <fieldset><legend>How China handles the profits of Kangda in Germany</legend>
+    <div class="radios">
+      <label><input type="radio" name="b_mode" value="ord" checked> Regular Tax Credit</label>
+      <label><input type="radio" name="b_mode" value="exempt"> Income from abroad is exempt from taxation</label>
+      <label><input type="radio" name="b_mode" value="deduct"> Foreign tax deductions</label>
+    </div>
+  </fieldset>
+  <button class="btn" id="b_reset">Restore the default example in the textbook (Table 3-2)</button>
+</div>
+<div>
+  <h3>The after-tax results of the two bidding companies</h3>
+  <table id="b_tbl"></table>
+  <div class="bars" id="b_bars"></div>
+  <div class="verdict" id="b_verdict"></div>
+  <p class="note">The acceptable minimum pre-tax profit equals the required after-tax profit divided by (1 - overall tax rate). The lower this value is, the more a company can maintain its orders when customers offer lower prices. The overall tax rate of two companies being the same is a direct measure of capital import neutrality.</p>
+</div>
+</div>
+</section>
+
+<!-- ========== 标签三 ========== -->
+<section class="tab" id="t3">
+<div class="two">
+<div class="card">
+  <h3>National Neutrality Calculator (Table 3-4)</h3>
+  <label class="row">China&#x27;s tax rates<input type="number" id="c_tcn" step="1" min="0" max="60"></label>
+  <label class="row">German tax rates<input type="number" id="c_tde" step="1" min="0" max="95"></label>
+  <label class="row">Domestic project pre-tax profit<input type="number" id="c_pd" step="1" min="0"></label>
+  <label class="row">German project pre-tax profit<input type="number" id="c_pf" step="1" min="0"></label>
+  <input type="range" id="c_pf_r" min="80" max="180" step="1" style="width:100%">
+  <table id="c_tbl"></table>
+  <div class="verdict" id="c_verdict"></div>
+  <div class="formula" id="c_formula"></div>
+  <button class="btn" id="c_reset" style="margin-top:10px">Restore the default example in the textbook (Table 3-4)</button>
+</div>
+<div class="card">
+  <h3>Comparison of capital ownership neutrality (Table 3-5)</h3>
+  <label class="row">German tax rates<input type="number" id="d_tde" step="1" min="0" max="60"></label>
+  <label class="row">Discounted Return Rate<input type="number" id="d_r" step="1" min="1" max="30"></label>
+  <fieldset><legend>Kangda (Chinese parent company)</legend>
+    <label class="row">Annual pre-tax profit<input type="number" id="d_p1" step="1" min="0"></label>
+    <label class="row">China&#x27;s tax rates<input type="number" id="d_t1" step="1" min="0" max="60"></label>
+    <div class="radios">
+      <label><input type="radio" name="d_m1" value="ord" checked> Regular Tax Credit</label>
+      <label><input type="radio" name="d_m1" value="exempt"> Income from abroad is exempt from taxation</label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Buyer in Country A</legend>
+    <label class="row">Annual pre-tax profit<input type="number" id="d_p2" step="1" min="0"></label>
+    <label class="row">Tax rate of Country A<input type="number" id="d_t2" step="1" min="0" max="60"></label>
+    <div class="radios">
+      <label><input type="radio" name="d_m2" value="ord"> Regular Tax Credit</label>
+      <label><input type="radio" name="d_m2" value="exempt" checked> Income from abroad is exempt from taxation</label>
+    </div>
+  </fieldset>
+  <table id="d_tbl"></table>
+  <div class="verdict" id="d_verdict"></div>
+  <button class="btn" id="d_reset">Restore the default example in the textbook (Table 3-5)</button>
+</div>
+</div>
+</section>
+</main>
+<footer>Chapter 3 of the companion textbook &quot;Fundamentals of International Taxation&quot;. The tax rates mentioned are integer values set for teaching purposes, and do not represent the current legal tax rates of various countries. This page operates in a single-file offline mode, without connecting to any external resources.</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var num=function(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;};
+var radio=function(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';};
+var f2=function(x){var r=Math.round(x*100)/100;return (Math.abs(r)<1e-9?0:r).toLocaleString('en-US',{maximumFractionDigits:2});};
+var pct=function(x){return f2(x*100)+'%';};
+var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+
+/* 居民国对一笔境外利润的处理。返回东道国税、居民国税 */
+function foreign(p,th,tr,mode){
+  var host=p*th, home;
+  if(mode==='full'){home=p*tr-host;}               // 可为负, 即退税
+  else if(mode==='ord'){home=Math.max(0,p*tr-host);}
+  else if(mode==='exempt'){home=0;}
+  else {home=(p-host)*tr;}                          // 扣除法
+  return {host:host,home:home,total:host+home,net:p-host-home,rate:p>0?(host+home)/p:0};
+}
+
+/* 标签切换 */
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('section.tab').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); $(b.dataset.tab).classList.add('on');
+  });
+});
+
+/* ---------- 标签一 ---------- */
+var A_DEF={a_tcn:25,a_tde:20,a_tes:15,a_pcn:100,a_pde:100,a_pes:100};
+var MODE_NAME={full:'full tax credit',ord:'Regular Tax Credit',exempt:'Income from abroad is exempt from taxation',deduct:'Foreign tax deductions'};
+function setVals(o){for(var k in o){$(k).value=o[k];}}
+function calcA(){
+  var tc=num('a_tcn')/100, mode=radio('a_mode');
+  var sites=[
+    {name:'within China',p:num('a_pcn'),th:0,dom:true,color:'var(--cn)'},
+    {name:'German branch',p:num('a_pde'),th:num('a_tde')/100,color:'var(--de)'},
+    {name:'Spanish branch',p:num('a_pes'),th:num('a_tes')/100,color:'var(--es)'}
+  ];
+  sites.forEach(function(s){
+    if(s.dom){s.r={host:0,home:s.p*tc,total:s.p*tc,net:s.p*(1-tc),rate:s.p>0?tc:0};}
+    else{s.r=foreign(s.p,s.th,tc,mode);}
+  });
+  var bestPre=sites.reduce(function(a,b){return b.p>a.p?b:a;});
+  var bestNet=sites.reduce(function(a,b){return b.r.net>a.r.net?b:a;});
+  var h='<tr><th>Location of investment</th><th>Pre-tax profit</th><th>Local tax rate</th><th>Host Country Taxation</th><th>Chinese taxes</th><th>The combined total of the two countries</th><th>Overall tax rate</th><th>After-tax cash flow</th></tr>';
+  sites.forEach(function(s){
+    var top=Math.abs(s.r.net-bestNet.r.net)<1e-9;
+    h+='<tr'+(top?' class="best"':'')+'><td>'+s.name+(top?' ★':'')+'</td><td>'+f2(s.p)+'</td><td>'+(s.dom?pct(tc):pct(s.th))+'</td><td>'+f2(s.r.host)+'</td><td>'+f2(s.r.home)+'</td><td>'+f2(s.r.total)+'</td><td>'+pct(s.r.rate)+'</td><td>'+f2(s.r.net)+'</td></tr>';
+  });
+  $('a_tbl').innerHTML=h;
+  var maxP=Math.max.apply(null,sites.map(function(s){return Math.max(s.p,1e-9);}));
+  var bh='';
+  sites.forEach(function(s){
+    var w=function(x){return Math.max(0,x)/maxP*100;};
+    var homeShown=Math.max(0,s.r.home), netShown=Math.max(0,s.p-s.r.host-homeShown);
+    bh+='<div class="bar"><span>'+s.name+'</span><div class="track"><div class="seg host" style="width:'+w(s.r.host)+'%"></div><div class="seg home" style="width:'+w(homeShown)+'%"></div><div class="seg" style="width:'+w(netShown)+'%;background:'+s.color+'"></div></div><span>'+f2(s.r.net)+'</span></div>';
+  });
+  $('a_bars').innerHTML=bh;
+  var rates=sites.filter(function(s){return s.p>0;}).map(function(s){return Math.round(s.r.rate*10000);});
+  var equal=rates.length>0 && rates.every(function(r){return r===rates[0];});
+  var tieNet=sites.filter(function(s){return Math.abs(s.r.net-bestNet.r.net)<1e-9;}).length>1;
+  var tiePre=sites.filter(function(s){return Math.abs(s.p-bestPre.p)<1e-9;}).length>1;
+  var msg=`Under ${MODE_NAME[mode]},`;
+  msg+=equal?`all three sites face the same overall rate of ${pct(rates[0]/10000)}. Capital export neutrality holds.`:'The overall tax rates in the three regions are different, thus capital export neutrality is broken.';
+  var cls='verdict';
+  var nets=sites.map(function(s){return s.r.net;});
+  var allNetEq=nets.every(function(v){return Math.abs(v-nets[0])<1e-9;});
+  var worstNet=sites.reduce(function(a,b){return b.r.net<a.r.net?b:a;});
+  if(tiePre&&!allNetEq){msg+=` With equal pre-tax profits, ${sites.filter(function(s){return Math.abs(s.r.net-bestNet.r.net)<1e-9;}).map(function(s){return s.name;}).join('and')} gives the highest after-tax cash flow and ${sites.filter(function(s){return Math.abs(s.r.net-worstNet.r.net)<1e-9;}).map(function(s){return s.name;}).join('and')} the lowest. Tax alone favors one location. Raise a site’s pre-tax profit to test whether its operating advantage outweighs that bias.`;cls+=' warn';}
+  else if(tiePre){msg+=' There is no difference in pre-tax profits and after-tax cash flows across different locations, so tax considerations do not lead to any preference in location selection.';cls+=' good';}
+  else if(tieNet){msg+=' There are two locations with the same after-tax cash flow, resulting in no difference in the after-tax financial position of the enterprise.';}
+  else if(bestPre===bestNet){msg+=` ${bestPre.name} leads both before and after tax. Tax leaves the location decision unchanged.`;cls+=' good';}
+  else{msg+=` ${bestPre.name} leads before tax, but ${bestNet.name} generates the highest after-tax cash flow. Tax changes the preferred location.`;cls+=' warn';}
+  if(mode==='ord'){
+    sites.forEach(function(s){if(!s.dom&&s.th>tc){msg+=` The tax rate in ${s.name} exceeds China’s. Excess foreign tax of ${f2(s.p*(s.th-tc))} × CNY 10,000 cannot be credited this year.`;}});
+  }
+  if(mode==='full'){
+    sites.forEach(function(s){if(!s.dom&&s.th>tc){msg+=` The rate in ${s.name} exceeds China’s. Under full credit, China refunds ${f2(-s.r.home)} × CNY 10,000.`;}});
+  }
+  $('a_verdict').className=cls; $('a_verdict').innerHTML=esc(msg);
+}
+
+/* ---------- 标签二 ---------- */
+var B_DEF={b_tde:20,b_tloc:20,b_tcn:25,b_p:100,b_req:75};
+function calcB(){
+  var tde=num('b_tde')/100, tloc=num('b_tloc')/100, tc=num('b_tcn')/100, p=num('b_p'), req=num('b_req'), mode=radio('b_mode');
+  var loc={host:p*tloc,home:0,total:p*tloc,net:p*(1-tloc),rate:tloc};
+  var kd=foreign(p,tde,tc,mode);
+  var kdRate=p>0?kd.rate:(mode==='ord'?Math.max(tde,tc):mode==='exempt'?tde:1-(1-tde)*(1-tc));
+  var floor=function(rate){return rate<1?req/(1-rate):Infinity;};
+  var fl=floor(tloc), fk=floor(kdRate);
+  var h='<tr><th>Bidding company</th><th>Taxation in Germany</th><th>Additional residence-country tax</th><th>The combined total of the two countries</th><th>Overall tax rate</th><th>after-tax retained earnings</th><th>Acceptable minimum pre-tax profit</th></tr>';
+  h+='<tr><td>German domestic enterprises</td><td>'+f2(loc.host)+'</td><td>0</td><td>'+f2(loc.total)+'</td><td>'+pct(tloc)+'</td><td>'+f2(loc.net)+'</td><td>'+f2(fl)+'</td></tr>';
+  h+='<tr><td>Kangda ('+MODE_NAME[mode]+')</td><td>'+f2(kd.host)+'</td><td>'+f2(kd.home)+'</td><td>'+f2(kd.total)+'</td><td>'+pct(kdRate)+'</td><td>'+f2(kd.net)+'</td><td>'+f2(fk)+'</td></tr>';
+  $('b_tbl').innerHTML=h;
+  var mx=Math.max(loc.net,kd.net,1e-9);
+  $('b_bars').innerHTML='<div class="bar"><span>German domestic enterprises</span><div class="track"><div class="seg" style="width:'+(Math.max(0,loc.net)/mx*100)+'%;background:var(--local)"></div></div><span>'+f2(loc.net)+'</span></div>'+
+    '<div class="bar"><span>Kangda</span><div class="track"><div class="seg" style="width:'+(Math.max(0,kd.net)/mx*100)+'%;background:var(--cn)"></div></div><span>'+f2(kd.net)+'</span></div>';
+  var msg, cls='verdict';
+  var gap=Math.round((kdRate-tloc)*10000)/10000;
+  if(Math.abs(gap)<1e-9){msg=`Both bidders face an overall rate of ${pct(tloc)} and retain the same after-tax profit. Capital import neutrality holds. Operating performance determines who wins the order.`;cls+=' good';}
+  else if(gap>0){msg=`Kangda’s overall rate is ${f2(gap*100)} percentage points higher. On pre-tax profit of ${f2(p)}, it keeps ${f2(loc.net-kd.net)} less than the German bidder. If profit falls below ${f2(fk)} but stays at or above ${f2(fl)}, only the local bidder meets its target. Capital import neutrality fails. Amounts are in CNY 10,000.`;cls+=' warn';}
+  else{msg=`Kangda’s overall rate is ${f2(-gap*100)} percentage points lower than the German bidder’s. This tax advantage also violates capital import neutrality.`;cls+=' warn';}
+  if(Math.abs(tloc-tde)>1e-9){msg+=' In Germany, the tax rates for domestic enterprises and foreign-funded enterprises are different. Even if there are no tax exemptions in China, it is still impossible to align these rates. This indicates that capital import neutrality also requires equal taxation for the host country itself.';}
+  $('b_verdict').className=cls; $('b_verdict').innerHTML=esc(msg);
+}
+
+/* ---------- 标签三 国家中性 ---------- */
+var C_DEF={c_tcn:25,c_tde:20,c_pd:100,c_pf:110};
+function calcC(src){
+  if(src==='r'){$('c_pf').value=$('c_pf_r').value;} else {$('c_pf_r').value=$('c_pf').value;}
+  var tc=num('c_tcn')/100, td=num('c_tde')/100, pd=num('c_pd'), pf=num('c_pf');
+  var dom={de:0,cn:pd*tc,net:pd*(1-tc)}; dom.nat=dom.net+dom.cn;
+  var cr=foreign(pf,td,tc,'full'); cr.nat=cr.net+cr.home;
+  var de=foreign(pf,td,tc,'deduct'); de.nat=de.net+de.home;
+  var choice=function(net){return net>dom.net+1e-9?'sent to Germany':(Math.abs(net-dom.net)<1e-9?'indistinguishable':'Stay in the country');};
+  var h='<tr><th>solution</th><th>German taxation</th><th>Chinese taxes</th><th>Kangda after tax</th><th>Total for nationals</th><th>Kangda Selection</th></tr>';
+  h+='<tr><td>Domestic projects</td><td>0</td><td>'+f2(dom.cn)+'</td><td>'+f2(dom.net)+'</td><td>'+f2(dom.nat)+'</td><td>baseline</td></tr>';
+  h+='<tr><td>German project (full tax credit)</td><td>'+f2(cr.host)+'</td><td>'+f2(cr.home)+'</td><td>'+f2(cr.net)+'</td><td>'+f2(cr.nat)+'</td><td>'+choice(cr.net)+'</td></tr>';
+  h+='<tr><td>German project (foreign tax deduction)</td><td>'+f2(de.host)+'</td><td>'+f2(de.home)+'</td><td>'+f2(de.net)+'</td><td>'+f2(de.nat)+'</td><td>'+choice(de.net)+'</td></tr>';
+  $('c_tbl').innerHTML=h;
+  var crit=td<1?pd/(1-td):Infinity;
+  var natBetter=pf*(1-td)>pd+1e-9;
+  var msg=`The break-even pre-tax profit under deduction is ${f2(crit)} × CNY 10,000.`, cls='verdict';
+  if(pf>pd+1e-9 && !natBetter){msg+=` The German project earns more before tax. Under full credit, Kangda invests in Germany, but China’s national return is only ${f2(cr.nat)}, below the domestic return of ${f2(dom.nat)} (CNY 10,000). Deduction makes the domestic project preferable for both Kangda and the home country.`;cls+=' warn';}
+  else if(natBetter){msg+=' After deducting the German tax, the profit of the German project is still higher than that of the domestic project. In both policies, Kangda invests in Germany, and the total earnings for nationals in the home country are also higher. The interests of the enterprise are consistent with those of the home country.';cls+=' good';}
+  else{msg+=' The pre-tax profits of German projects are not higher than those in the domestic market. Under both policies, Kangda remains in the domestic market.';cls+=' good';}
+  $('c_verdict').className=cls; $('c_verdict').innerHTML=esc(msg);
+  $('c_formula').innerHTML=esc(`Foreign pre-tax profit × (1 − ${pct(td)}) > ${f2(pd)}, so P > ${f2(pd)} ÷ (1 − ${pct(td)}) = ${f2(crit)}.`);
+}
+
+/* ---------- 标签三 资本所有权中性 ---------- */
+var D_DEF={d_tde:20,d_r:10,d_p1:100,d_t1:25,d_p2:96,d_t2:25};
+function calcD(){
+  var td=num('d_tde')/100, r=num('d_r')/100;
+  var bs=[
+    {name:'Kangda',p:num('d_p1'),r:foreign(num('d_p1'),td,num('d_t1')/100,radio('d_m1')),m:radio('d_m1')},
+    {name:'Buyer in Country A',p:num('d_p2'),r:foreign(num('d_p2'),td,num('d_t2')/100,radio('d_m2')),m:radio('d_m2')}
+  ];
+  bs.forEach(function(b){b.bid=r>0?b.r.net/r:0;});
+  var h='<tr><th>Buyer</th><th>Annual pre-tax profit</th><th>German taxation</th><th>Additional home-country tax</th><th>After-tax annual profit</th><th>highest bid</th></tr>';
+  bs.forEach(function(b){h+='<tr><td>'+b.name+'('+MODE_NAME[b.m]+')</td><td>'+f2(b.p)+'</td><td>'+f2(b.r.host)+'</td><td>'+f2(b.r.home)+'</td><td>'+f2(b.r.net)+'</td><td>'+f2(b.bid)+'</td></tr>';});
+  $('d_tbl').innerHTML=h;
+  var eff=bs[0].p>bs[1].p?bs[0]:(bs[1].p>bs[0].p?bs[1]:null);
+  var win=bs[0].bid>bs[1].bid+1e-9?bs[0]:(bs[1].bid>bs[0].bid+1e-9?bs[1]:null);
+  var msg, cls='verdict';
+  if(!eff){msg='The two buyers have the same operational efficiency. Please compare their annual pre-tax profits before making further observations.';}
+  else if(!win){msg=`The bids are equal. Tax removes the bidding advantage that the more efficient buyer, ${eff.name}, would otherwise have.`;cls+=' warn';}
+  else if(eff===win){msg=`${eff.name} is both the more efficient operator and the highest bidder. Capital ownership neutrality holds.`;cls+=' good';}
+  else{msg=`${eff.name} earns ${f2(Math.abs(bs[0].p-bs[1].p))} more in annual pre-tax profit, yet its home-country tax treatment reduces its bid by ${f2(Math.abs(bs[0].bid-bs[1].bid))} (amounts in CNY 10,000). The less efficient buyer, ${win.name}, acquires the factory. Capital ownership neutrality fails.`;cls+=' warn';}
+  $('d_verdict').className=cls; $('d_verdict').innerHTML=esc(msg);
+}
+
+/* 绑定 */
+function bind(ids,fn){ids.forEach(function(id){$(id).addEventListener('input',function(){fn();});});}
+bind(Object.keys(A_DEF),calcA);
+document.querySelectorAll('input[name="a_mode"]').forEach(function(e){e.addEventListener('change',calcA);});
+$('a_reset').addEventListener('click',function(){setVals(A_DEF);document.querySelector('input[name="a_mode"][value="full"]').checked=true;calcA();});
+$('a_hi').addEventListener('click',function(){$('a_tde').value=30;document.querySelector('input[name="a_mode"][value="ord"]').checked=true;calcA();});
+
+bind(Object.keys(B_DEF),calcB);
+document.querySelectorAll('input[name="b_mode"]').forEach(function(e){e.addEventListener('change',calcB);});
+$('b_reset').addEventListener('click',function(){setVals(B_DEF);document.querySelector('input[name="b_mode"][value="ord"]').checked=true;calcB();});
+
+['c_tcn','c_tde','c_pd','c_pf'].forEach(function(id){$(id).addEventListener('input',function(){calcC('n');});});
+$('c_pf_r').addEventListener('input',function(){calcC('r');});
+$('c_reset').addEventListener('click',function(){setVals(C_DEF);calcC('n');});
+
+bind(Object.keys(D_DEF),calcD);
+document.querySelectorAll('input[name="d_m1"],input[name="d_m2"]').forEach(function(e){e.addEventListener('change',calcD);});
+$('d_reset').addEventListener('click',function(){setVals(D_DEF);document.querySelector('input[name="d_m1"][value="ord"]').checked=true;document.querySelector('input[name="d_m2"][value="exempt"]').checked=true;calcD();});
+
+setVals(A_DEF);setVals(B_DEF);setVals(C_DEF);setVals(D_DEF);
+calcA();calcB();calcC('n');calcD();
+})();
+</script>
+</body>
 </html>

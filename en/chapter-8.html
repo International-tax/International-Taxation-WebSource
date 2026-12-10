@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8 · Source-of-income rules</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:150px;max-width:46vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.tri{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:17px;font-weight:700;margin:2px 0}
+.juris .b{font-size:12px;color:var(--muted)}
+.juris.dom .r{color:var(--bad)}
+.juris.for .r{color:var(--ok)}
+.juris.na{opacity:.55}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cur td{background:var(--accent-soft)}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.hidden{display:none !important}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-8.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 8 · Source-of-income rules</h1>
+  <p>Classify the income and compare its source under the rules of mainland China, the United States and Hong Kong. The example shows how conflicting rules can reduce the foreign tax credit.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">Sourcing income under Chinese and U.S. rules</button>
+  <button role="tab" aria-selected="false" data-tab="t2">Conflicting source rules and the credit limit</button>
+  <button role="tab" aria-selected="false" data-tab="t3">Hong Kong and foreign-sourced income</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Step 1: Definition of Income</h2>
+        <div class="presets" id="p1"></div>
+        <label class="row"><span>Types of Income</span>
+          <select id="type">
+            <option value="svc">Services provided</option>
+            <option value="div">Dividends and bonuses</option>
+            <option value="int">Interest Income</option>
+            <option value="roy">royalties</option>
+            <option value="realty">Income from the transfer of real estate</option>
+            <option value="movable">Income from the transfer of movable property (non-inventory)</option>
+            <option value="equity">income from equity transfer</option>
+            <option value="inv">Income from the sale of purchased inventory</option>
+          </select></label>
+        <label class="row"><span>Taxes applicable in China</span>
+          <select id="cnTax">
+            <option value="eit">Corporate Income Tax</option>
+            <option value="iit">Individual Income Tax</option>
+          </select></label>
+        <p class="note" id="charNote"></p>
+      </div>
+      <div class="card">
+        <h2>Step 2: Fill in the connection details</h2>
+        <div id="facts"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Decision Result</h2>
+        <div class="tri" id="juris"></div>
+        <div id="conflict"></div>
+        <h3>Determination path</h3>
+        <ul class="steps" id="trace1"></ul>
+        <p class="note">On this page, only the place of origin is determined, and it is not determined whether a permanent establishment is formed. Also, the treaty-based tax rates are not taken into consideration. The information in the United States section follows the general rules outlined in Sections 861 to 865 of the Internal Revenue Code, without any special rules being covered.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Division of cross-border services remuneration workdays (corresponding to section 8.3.3)</h2>
+    <div class="grid">
+      <div>
+        <label class="row"><span>Current total salary (yuan)</span><input type="number" id="w_pay" min="0" step="100"></label>
+        <label class="row"><span>Number of days in the Gregorian calendar for the current period</span><input type="number" id="w_cal" min="1" max="31" step="1"></label>
+        <label class="row"><span>Total working days for the current period</span><input type="number" id="w_work" min="0" step="0.5"></label>
+        <label class="row"><span>Number of working days within the country</span><input type="number" id="w_dom" min="0" step="0.5"></label>
+        <p class="note">The number of working days within China&#x27;s scope includes public holidays, personal leave, and training days during the working period. If the number of days spent in China is less than 24 hours, it is counted as half a day. The American scope assumes that these days correspond to the period of performing services within the United States.</p>
+      </div>
+      <div>
+        <div id="wageMsg"></div>
+        <div class="tablewrap"><table id="wageTbl"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Contract and Tax Rate Parameters (Unit: units of CNY 10,000)</h2>
+        <div class="presets" id="p2"></div>
+        <label class="row"><span>Total contract revenue</span><input type="number" id="R" min="0" step="1"></label>
+        <label class="row"><span>Direct costs</span><input type="number" id="C" min="0" step="1"></label>
+        <label class="row"><span>Host country&#x27;s withholding tax rate (%) based on payment location</span><input type="number" id="w" min="0" max="100" step="0.5"></label>
+        <label class="row"><span>Corporate income tax rate in China (%)</span><input type="number" id="t" min="0" max="100" step="0.5"></label>
+        <h3>The proportion of services performed overseas <b id="sLbl"></b></h3>
+        <input type="range" id="s" min="0" max="100" step="1">
+        <h3>Options</h3>
+        <label class="row"><span>Royalties separately identified at their actual amount</span><input type="number" id="L" min="0" step="1"></label>
+        <label class="row"><span>royalties-related costs</span><input type="number" id="CL" min="0" step="1"></label>
+        <label class="row"><span>Performance of services: additional travel costs (belonging to overseas regions)</span><input type="number" id="E" min="0" step="0.5"></label>
+        <p class="note">Assuming that direct costs are allocated between domestic and overseas based on the volume of services performed, and that the host country withholds taxes on the total income without further taxation, and assuming that Kangda has no other overseas income in that year, the limit is calculated using the per-country limitation across income categories method. Royalties are considered to be of the host country source, in accordance with the Chinese corporate tax regulations, considering the burden and the party who pays them.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Foreign tax credit limit numerator and after-tax cash flow</h2>
+        <div id="v2"></div>
+        <div class="kpis" id="kpi2"></div>
+        <ul class="steps" id="trace2"></ul>
+      </div>
+      <div class="card">
+        <h2>Performance of services in other countries</h2>
+        <div class="legend"><span><i style="background:var(--bad)"></i>Total tax burden of two countries</span><span><i style="background:var(--ok)"></i>After-tax cash flow</span><span><i style="background:var(--accent)"></i>Current ratio and critical point</span></div>
+        <svg id="chart" viewBox="0 0 600 230" width="100%" role="img" aria-label="Curve of performance of services abroad"></svg>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Comparison of service performance plans (corresponding to Table 8-5)</h2>
+    <div class="tablewrap"><table id="tbl2"></table></div>
+    <p class="note" id="priceNote"></p>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Nature of Income and Facts</h2>
+        <div class="presets" id="p3"></div>
+        <label class="row"><span>Types of Income</span>
+          <select id="hkType">
+            <option value="trade">Trade (business) profits</option>
+            <option value="interest">Foreign Interests</option>
+            <option value="dividend">Foreign Dividends</option>
+            <option value="eqgain">Income from the disposal of overseas equity interests</option>
+            <option value="othgain">Income from the disposal of other assets overseas</option>
+            <option value="ip">Income from overseas intellectual property</option>
+          </select></label>
+        <label class="row"><span>Income Amount (Thousands of Hong Kong Dollars)</span><input type="number" id="hkAmt" min="0" step="1"></label>
+
+        <div id="hkTrade">
+          <h3>Job verification method facts</h3>
+          <label class="row"><span>The negotiation and conclusion of procurement and sales contracts</span>
+            <select id="hkNeg"><option value="hk">Hong Kong</option><option value="out">Outside of Hong Kong</option><option value="both">Both places have it.</option></select></label>
+          <label class="row"><span>Place of performance and disposal of goods</span>
+            <select id="hkPerf"><option value="hk">Hong Kong</option><option value="out">Outside of Hong Kong</option><option value="both">Both places have it.</option></select></label>
+          <label class="check"><input type="checkbox" id="hkAux"><span>In Hong Kong, only auxiliary tasks such as collection, invoicing, and accounting are carried out.<small>Prior or secondary activities generally do not determine the source of profits.</small></span></label>
+        </div>
+
+        <div id="hkFsie">
+          <h3>Mechanism for exempting foreign income from taxation</h3>
+          <label class="check"><input type="checkbox" id="hkMne"><span>The payee is a member entity of a multinational corporate group<small>Individuals and purely local groups are not included in this mechanism.</small></span></label>
+          <label class="check"><input type="checkbox" id="hkRecv"><span>Income has been collected in Hong Kong<small>Includes transferring funds to Hong Kong, used to settle debts in Hong Kong, or for purchasing movable property brought into Hong Kong.</small></span></label>
+          <label class="check" id="rowEs"><input type="checkbox" id="hkEs"><span>Meeting the economic substance requirements in Hong Kong<small>There are sufficient eligible employees, and sufficient operating expenses are incurred.</small></span></label>
+          <div id="hkPart">
+            <label class="row"><span>Shareholding percentage (%)</span><input type="number" id="hkHold" min="0" max="100" step="0.5"></label>
+            <label class="row"><span>Number of months of continuous holding</span><input type="number" id="hkMon" min="0" step="1"></label>
+            <label class="row"><span>Applicable tax rate (%) for related income or profits located abroad</span><input type="number" id="hkStt" min="0" max="100" step="0.5"></label>
+          </div>
+          <div id="hkDate">
+            <label class="row"><span>Disposal date</span>
+              <select id="hkDisp"><option value="after">January 1, 2024 or later</option><option value="before">Before January 1, 2024</option></select></label>
+          </div>
+          <div id="hkIp">
+            <label class="row"><span>Types of Intellectual Property</span>
+              <select id="hkIpKind"><option value="q">Qualifiable intellectual property such as patents or software copyrights</option><option value="n">Other intellectual properties such as trademarks</option></select></label>
+            <label class="row"><span>Eligible R&amp;D Expenses (thousands of Hong Kong dollars)</span><input type="number" id="hkQ" min="0" step="1"></label>
+            <label class="row"><span>Total related research and development expenses (in thousands of Hong Kong dollars)</span><input type="number" id="hkO" min="0" step="1"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Decision Result</h2>
+        <div id="v3"></div>
+        <div class="kpis" id="kpi3"></div>
+        <ul class="steps" id="trace3"></ul>
+        <p class="note">The income tax is calculated at a corporate standard rate of 16.5%, without taking into account the two-tier tax rate, tax credits, and anti-abuse rules. The details regarding economic substance, shareholding, and related parties shall be subject to the current guidelines of the tax authorities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Fundamentals of International Taxation · Chapter 8 · December 2026</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var PL={CN:"China",US:"United States",X:"Country A"};
+function fmt(x,d){if(!isFinite(x))return "—";d=(d==null)?2:d;var s=Math.abs(x).toFixed(d);var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return (x<0?"−":"")+p.join(".");}
+function pct(x,d){return isFinite(x)?fmt(x*100,d==null?2:d)+"%":"—";}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0;}
+function esc(s){return String(s);}
+
+/* ---------- 主题与标签 ---------- */
+$("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement;var cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme",dark?"light":"dark");drawChart();
+});
+var tabs=document.querySelectorAll("nav.tabs button");
+tabs.forEach(function(b){b.addEventListener("click",function(){
+  tabs.forEach(function(x){x.setAttribute("aria-selected","false");});
+  b.setAttribute("aria-selected","true");
+  document.querySelectorAll("section.tab").forEach(function(s){s.classList.remove("active");});
+  $(b.dataset.tab).classList.add("active");
+  if(b.dataset.tab==="t2")drawChart();
+});});
+
+/* ================= 标签页一 ================= */
+var FACTS={
+  perf:{label:"Place of performance of services",type:"place"},
+  payer:{label:"burden, location of the payer",type:"place"},
+  usexc:{label:"All exceptions for American business visitors are met",sub:"Non-resident foreigners may reside in the United States for a total of no more than 90 days in any given year, and their remuneration shall not exceed 3,000 US dollars. This applies to employers who are foreigners who do not engage in trade or business operations in the United States, or to American businesses located abroad.",type:"check"},
+  dist:{label:"Location of the company that distributes dividends (country of residence)",type:"place"},
+  debtor:{label:"The location of the debtor who bears the burden and pays interest",type:"place"},
+  use:{label:"Location of use for intangible assets",type:"place"},
+  loc:{label:"Location of real estate",type:"place"},
+  seller:{label:"Transferor (Seller)'s Place of Residence",type:"place"},
+  investee:{label:"Location of the investee company",type:"place"},
+  tx:{label:"The place where the transaction or transfer takes place",type:"place"},
+  title:{label:"location of property transfer",type:"place"}
+};
+var FIELDS={svc:["perf","payer","usexc"],div:["dist"],int:["debtor"],roy:["payer","use"],realty:["loc"],movable:["seller","tx"],equity:["investee","seller","tx"],inv:["tx","title"]};
+var CHAR={
+  svc:"The income obtained by the payer through the services of their own labor, skills, and time, without transferring the right or ownership of those skills, is classified as income from services.",
+  div:"The payee, based on its shareholder status, receives distributions from the after-tax profits of the invested enterprise, which are classified as dividends, bonuses, and other equity investment earnings.",
+  int:"The payee transfers the right to use the funds and receives returns in accordance with the agreement, which are classified as interest income.",
+  roy:"The licensor allows the other party to use patents, proprietary technologies, trademarks, or copyrights, while retaining the ownership of these rights. This is classified as royalties income. The boundary with service fees is discussed in Chapter 10.",
+  realty:"The income obtained by the payee from the transfer of land, houses, and other real properties is classified as income from the transfer of real properties.",
+  movable:"The income obtained by the payee from the transfer of movable property other than inventory, such as equipment, is classified as income from the transfer of movable property.",
+  equity:"When the payee transfers the equity of the enterprise it holds and earns a profit, this is referred to as income from the transfer of equity investment assets in China's corporate income tax.",
+  inv:"The payer purchases goods and then sells them at a higher price, which is considered as income from the sale of goods. The cost of self-produced inventory is determined based on the production activity in the United States; see Chapter 11 for details."
+};
+var state1={};
+var DEF1={type:"svc",cnTax:"eit",perf:"CN",payer:"X",usexc:false,dist:"CN",debtor:"CN",use:"CN",loc:"CN",seller:"CN",investee:"CN",tx:"CN",title:"CN"};
+var PRE1=[
+  {n:"Kangda Hangzhou Remote Technical Services",v:{type:"svc",cnTax:"eit",perf:"CN",payer:"X",usexc:false}},
+  {n:"Jordan New York Consulting",v:{type:"svc",cnTax:"eit",perf:"US",payer:"X",usexc:false}},
+  {n:"Exception for commercial visitors",v:{type:"svc",cnTax:"iit",perf:"US",payer:"CN",usexc:true}},
+  {n:"The Chinese headquarters pays for the use of patents in the United States",v:{type:"roy",cnTax:"eit",payer:"CN",use:"US"}},
+  {n:"Transfer of equity in a Chinese subsidiary by a U.S. company",v:{type:"equity",cnTax:"eit",investee:"CN",seller:"US",tx:"US"}},
+  {n:"Chinese enterprises license American enterprises to use in China",v:{type:"roy",cnTax:"eit",payer:"US",use:"CN"}}
+];
+function placeOpts(v){return Object.keys(PL).map(function(k){return '<option value="'+k+'"'+(k===v?" selected":"")+'>'+PL[k]+'</option>';}).join("");}
+function renderFacts(){
+  var html="";
+  FIELDS[state1.type].forEach(function(f){
+    var d=FACTS[f];
+    if(d.type==="place"){html+='<label class="row"><span>'+d.label+'</span><select data-f="'+f+'">'+placeOpts(state1[f])+'</select></label>';}
+    else{html+='<label class="check"><input type="checkbox" data-f="'+f+'"'+(state1[f]?" checked":"")+'><span>'+d.label+'<small>'+d.sub+'</small></span></label>';}
+  });
+  $("facts").innerHTML=html;
+  $("facts").querySelectorAll("[data-f]").forEach(function(el){
+    el.addEventListener("change",function(){state1[el.dataset.f]=(el.type==="checkbox")?el.checked:el.value;calc1();});
+  });
+}
+function srcCN(s){
+  var eit=s.cnTax==="eit",r={};
+  switch(s.type){
+    case "svc":r.p=s.perf;r.b=eit?"Article 7, Item (2) of the Implementation Regulations of the Enterprise Income Tax Law, based on the place where the services are provided":"Article 3, Item (1) of the Regulations for the Implementation of the Individual Income Tax Law: Check whether services are provided within the territory of China";break;
+    case "div":r.p=s.dist;r.b=eit?"Article 7, Item (4): Based on the location of the enterprise that distributes the income":"Item (5) of Article 3: Check whether it is obtained from a company within China";break;
+    case "int":r.p=s.debtor;r.b=eit?"Item (5) of Article 7: The location of the enterprise or institution that bears and pays the income":"Item (5) of Article 3: Determine whether the income was obtained from a company or individual resident in China";break;
+    case "roy":if(eit){r.p=s.payer;r.b="Item (5) of Article 7: The location of the enterprise or institution that bears and pays the income";}else{r.p=s.use;r.b="Item (3) of Article 3: Whether the franchise is used within the territory of China";}break;
+    case "realty":r.p=s.loc;r.b=eit?"Article 7, item (3): Based on the location of the real estate":"Item (4) of Article 3: Check whether real estate within China has been transferred";break;
+    case "movable":if(eit){r.p=s.seller;r.b="Article 7, item (3): According to the location of the enterprise or institution that transfers the movable property";}else{r.p=s.tx;r.b="Item (4) of Article 3: Check whether it involves the transfer within the territory of China";}break;
+    case "equity":if(eit){r.p=s.investee;r.b="Article 7, item (3): According to the location of the invested enterprise";}else{r.p=(s.investee==="CN"||s.tx==="CN")?"CN":s.tx;r.b="Item (4) of Article 3: Determine whether it belongs to property within China or is transferred within China. The specific criteria need to be determined in accordance with relevant regulations.";}break;
+    case "inv":r.p=s.tx;r.b=eit?"Article 7, Item (1): Based on the place where the transaction activities take place":"Item (4) of Article 3: Check whether it involves the transfer within the territory of China";break;
+  }
+  r.dom=r.p==="CN";return r;
+}
+function srcUS(s){
+  var r={};
+  switch(s.type){
+    case "svc":r.p=s.perf;r.b="Article 861(a)(3) and Article 862(a)(3), based on the place of performance of services";
+      if(s.perf==="US"&&s.usexc){r.p="NONUS";r.b="Article 861(a)(3) Exception for Commercial Visitors: Services performed in the United States are not considered to have a US origin.";}break;
+    case "div":r.p=s.dist;r.b="Article 861(a)(2): Determine whether the distributing company is a domestic company in the United States.";break;
+    case "int":r.p=s.debtor;r.b="Article 861(a)(1): Determine whether the debtor is a U.S. resident or a domestic corporation";break;
+    case "roy":r.p=s.use;r.b="Article 861(a)(4): Based on the place of use of the intangible asset or the place where its use is permitted";break;
+    case "realty":r.p=s.loc;r.b="Article 861(a)(5), based on the location of the real estate interest in the United States";break;
+    case "movable":r.p=s.seller;r.b="Article 865(a): Generally, based on the seller's place of residence";break;
+    case "equity":r.p=s.seller;r.b="Article 865(a): Stocks are movable property, and are generally transferred according to the seller's place of residence.";break;
+    case "inv":r.p=s.title;r.b="Article 865(b) and Department of Finance regulations §1.861-7(c): Purchased inventory is transferred according to the place of ownership.";break;
+  }
+  r.dom=r.p==="US";return r;
+}
+function payerState(s){
+  if(s.type==="svc"||s.type==="roy"){if(s.payer!=="CN"&&s.payer!=="US")return {p:s.payer,dom:true};}
+  return null;
+}
+function jurisCard(title,label,dom,basis,cls){
+  return '<div class="juris '+(cls||(dom?"dom":"for"))+'"><div class="t">'+title+'</div><div class="r">'+label+'</div><div class="b">'+basis+'</div></div>';
+}
+function calc1(){
+  var s=state1,cn=srcCN(s),us=srcUS(s),ps=payerState(s);
+  $("charNote").textContent=CHAR[s.type];
+  var cnLbl=cn.dom?"Source within China":`Foreign-source (${PL[cn.p]})`;
+  var usLbl=us.dom?"United States of America":`Foreign-source for U.S. purposes${(us.p!=="NONUS"?"("+PL[us.p]+")":"")}`;
+  var h=jurisCard(`China · ${(s.cnTax==="eit"?"Corporate Income Tax":"Individual Income Tax")}`,cnLbl,cn.dom,cn.b);
+  h+=jurisCard("United States · Federal Income Tax",usLbl,us.dom,us.b);
+  if(ps){h+=jurisCard(`${PL[ps.p]} applies a payer-location rule`,`Source: ${PL[ps.p]}`,"true",`The payer is in ${PL[ps.p]}. A payer-location rule there would trigger withholding on the gross payment.`,"dom");}
+  else{h+=jurisCard("Payment location standard","Not applicable",false,(s.type==="svc"||s.type==="roy")?"The payer is in China or the United States, as indicated in the two columns on the left.":"The typical criteria for this category of income do not depend on the place of payment","na");}
+  $("juris").innerHTML=h;
+
+  var msgs=[];
+  if(cn.dom&&us.dom){msgs.push({c:"v-bad",t:"Both China and the United States advocate the principle of territorial origin, resulting in a conflict of origins.",d:"Both countries may tax the same income. When calculating the foreign tax credit limit in the country of residence, this income is not included in the numerator of the foreign income. It is necessary to refer to the terms on the allocation of taxing rights and the provisions on deemed sources in the Sino-US Tax Treaty."});}
+  else if(!cn.dom&&!us.dom&&cn.p==="US"&&(us.p==="CN")){msgs.push({c:"v-warn",t:"Both countries are considered the source of each other.",d:"China considers income sourced in the United States to be sourced in China. The United States considers income sourced in China to be sourced in the United States. If both countries only tax income sourced within their territories, there may be gaps where no tax is levied. Conversely, when countries grant tax credits to each other, they may also recognize each other’s tax liabilities."});}
+  else{msgs.push({c:"v-ok",t:"The criteria for determining the source of income between China and the US are consistent.",d:`China assigns the income to ${(cn.dom?"China":PL[cn.p]||"Foreign")}. The U.S. classification is ${(us.dom?"United States of America":"Sources outside of the United States")}. These two source determinations do not conflict.`});}
+  if(ps&&cn.dom){msgs.push({c:"v-bad",t:`${PL[ps.p]} withholds based on the payer’s location, while China treats the income as domestic-source`,d:"This corresponds to the Kangda scenario described in section 8.4.1. The tax credits incurred overseas cannot be included in the numerator of the Chinese foreign tax credit limit. The gap can be calculated in the second tab."});}
+  else if(ps&&!cn.dom&&cn.p!==ps.p){msgs.push({c:"v-warn",t:`${PL[ps.p]} claims source based on the payer’s location, whereas China assigns the income to ${PL[cn.p]}`,d:"When calculating tax credit in the country of residence, only income derived from overseas that is determined according to the rules of that country is recognized."});}
+  $("conflict").innerHTML=msgs.map(function(m){return '<div class="verdict '+m.c+'">'+m.t+'<small>'+m.d+'</small></div>';}).join("");
+
+  var tr=[];
+  tr.push({c:"info",t:`Character: ${$("type").selectedOptions[0].text}`});
+  tr.push({c:cn.dom?"fail":"pass",t:`China: ${cn.b} → ${cnLbl}`});
+  tr.push({c:us.dom?"fail":"pass",t:`United States: ${us.b} → ${usLbl}`});
+  if(s.type==="roy")tr.push({c:"info",t:"In China as well, royalties are considered in terms of the burden and payment by the party that pays them, and in terms of the place where they are used by the party subject to personal income tax. You can compare by switching between the different tax categories above."});
+  if(s.type==="equity")tr.push({c:"info",t:"Section 865(h) of the US tax code allows for the option to consider the proceeds from the transfer of stocks that are subject to taxation in foreign countries as a foreign source, and to calculate the limit separately."});
+  $("trace1").innerHTML=tr.map(function(x){return '<li class="'+x.c+'">'+x.t+'</li>';}).join("");
+}
+$("type").addEventListener("change",function(){state1.type=this.value;renderFacts();calc1();});
+$("cnTax").addEventListener("change",function(){state1.cnTax=this.value;calc1();});
+function load1(v){
+  state1=Object.assign({},DEF1,v||{});
+  $("type").value=state1.type;$("cnTax").value=state1.cnTax;renderFacts();calc1();
+}
+$("p1").innerHTML=PRE1.map(function(p,i){return '<button class="btn" type="button" data-i="'+i+'">'+p.n+'</button>';}).join("");
+$("p1").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){load1(PRE1[+b.dataset.i].v);});});
+
+/* 工作日分摊 */
+var DEFW={w_pay:30000,w_cal:30,w_work:20,w_dom:12};
+function calcW(){
+  var pay=num("w_pay"),cal=num("w_cal"),work=num("w_work"),dom=num("w_dom");
+  var err="";
+  if(cal<=0)err="The number of days in the Gregorian calendar must be greater than 0.";
+  else if(work>cal)err="The total number of working days cannot exceed the number of days in the Gregorian calendar.";
+  else if(dom>work)err="The number of working days within China should not exceed the total number of working days.";
+  if(err){$("wageMsg").innerHTML='<div class="verdict v-warn">Please check the input.<small>'+err+'</small></div>';$("wageTbl").innerHTML="";return;}
+  var cnR=dom/cal,usR=work>0?dom/work:NaN;
+  var cnD=pay*cnR,usD=pay*usR;
+  $("wageMsg").innerHTML='<div class="verdict v-info">The difference between the two methods of calculating the domestic source amount '+fmt(Math.abs(usD-cnD),0)+' CNY<small>The difference comes from the denominator. In China, the denominator includes the number of calendar days in the current period, as well as the number of days off. In the United States, the denominator includes the total number of working days.</small></div>';
+  $("wageTbl").innerHTML='<tr><th>Comparison Items</th><th class="num">Chinese non-domiciled individuals</th><th class="num">US Time Proportion Method</th></tr>'+
+    '<tr><td>Number of working days within the country</td><td class="num">'+fmt(dom,1)+' days</td><td class="num">'+fmt(dom,1)+' days</td></tr>'+
+    '<tr><td>Denominator</td><td class="num">Gregorian calendar days '+fmt(cal,0)+' days</td><td class="num">Total working days '+fmt(work,1)+' days</td></tr>'+
+    '<tr><td>Proportion of domestic sources</td><td class="num">'+pct(cnR)+'</td><td class="num">'+pct(usR)+'</td></tr>'+
+    '<tr><td>Domestic income amount</td><td class="num">'+fmt(cnD,0)+' CNY</td><td class="num">'+fmt(usD,0)+' CNY</td></tr>'+
+    '<tr><td>Income from overseas sources</td><td class="num">'+fmt(pay-cnD,0)+' CNY</td><td class="num">'+fmt(pay-usD,0)+' CNY</td></tr>';
+}
+["w_pay","w_cal","w_work","w_dom"].forEach(function(id){$(id).addEventListener("input",calcW);});
+function loadW(){Object.keys(DEFW).forEach(function(k){$(k).value=DEFW[k];});calcW();}
+
+/* ================= 标签页二 ================= */
+var DEF2={R:100,C:40,w:10,t:25,s:0,L:0,CL:0,E:0};
+var PRE2=[
+  {n:"Table 8-5 All Remote Locations",v:{s:0}},
+  {n:"Table 8-5 Performance of Services in Overseas 40%",v:{s:40}},
+  {n:"Table 8-5 All On-Site Locations",v:{s:100}},
+  {n:"8.4.3 List the license separately, amounting to 400,000 units of CNY 10,000",v:{s:0,L:40,CL:10}},
+  {n:"Chapter 2: Low Gross Profit Orders",v:{C:80,s:100}},
+  {n:"Self-assessment question 4",v:{R:200,C:80,s:50,E:12}}
+];
+function model(p,s){
+  var Rs=p.R-p.L,Cs=p.C-p.CL;var svcProfit=Rs-Cs;
+  var profit=p.R-p.C-(s>0?p.E:0);
+  var foreign=s*svcProfit+(p.L-p.CL)-(s>0?p.E:0);
+  var wh=p.w*p.R;
+  var pre=Math.max(0,p.t*profit);
+  var limit=Math.max(0,p.t*Math.max(0,foreign));
+  limit=Math.min(limit,pre);
+  var credit=Math.min(wh,limit);
+  var cnPay=pre-credit;var total=wh+cnPay;
+  return {foreign:foreign,limit:limit,credit:credit,cnPay:cnPay,wh:wh,total:total,profit:profit,after:profit-total,rate:profit>0?total/profit:NaN,excess:wh-credit};
+}
+function params2(){return {R:num("R"),C:num("C"),w:num("w")/100,t:num("t")/100,L:num("L"),CL:num("CL"),E:num("E")};}
+function threshold(p){
+  var Rs=p.R-p.L,Cs=p.C-p.CL,sp=Rs-Cs;if(p.t<=0)return NaN;
+  var need=p.w*p.R/p.t-(p.L-p.CL)+p.E;
+  if(need<=0)return 0;
+  if(sp<=0)return Infinity;
+  return need/sp;
+}
+function calc2(){
+  var p=params2(),s=num("s")/100;$("sLbl").textContent=fmt(s*100,0)+"%";
+  var m=model(p,s),base=model(Object.assign({},p,{E:0}),0),th=threshold(p);
+  var cls,tt,dd;
+  if(p.L>p.R||p.CL>p.C){cls="v-warn";tt="Please check the input.";dd="The royalties and their costs should not exceed the contract revenue and direct costs.";}
+  else if(m.excess>1e-9&&m.limit<=1e-9){cls="v-bad";tt=`The credit-limit numerator is zero. None of the foreign withholding of ${fmt(m.wh)} × CNY 10,000 can be credited.`;dd="The host country considers payments made in its territory as domestic sources, while in China, services provided are considered domestic income, resulting in a legal double taxation that cannot be offset.";}
+  else if(m.excess>1e-9){cls="v-warn";tt=`The credit limit is ${fmt(m.limit)}; ${fmt(m.excess)} remains uncreditable (CNY 10,000).`;dd="The excess amount can be offset over the next five years using the remaining quota balance, provided that there will indeed be sufficient income from overseas sources in the future.";}
+  else{cls="v-ok";tt="The withholding tax overseas has been fully absorbed by the foreign tax credit limit.";dd="The combined tax burden of the two countries equals the tax amount for China. There is no additional burden when the source determination is consistent.";}
+  $("v2").innerHTML='<div class="verdict '+cls+'">'+tt+'<small>'+dd+'</small></div>';
+  $("kpi2").innerHTML=[
+    ["Foreign taxable income",fmt(m.foreign)],["Foreign tax credit limit",fmt(m.limit)],["Total tax burden of two countries",fmt(m.total)],["After-tax cash flow",fmt(m.after)]
+  ].map(function(k){return '<div class="kpi"><div class="t">'+k[0]+' (CNY 10,000)</div><div class="v">'+k[1]+'</div></div>';}).join("");
+  var thTxt=!isFinite(th)?"The profit from services is insufficient, and it is not possible to absorb the withholding tax by simply adjusting the performance of services.":(th>1?`Full absorption would require ${pct(th)} of the services to be performed abroad. This exceeds 100%.`:(th===0?"Under the current contract structure, there is no need for performance of services from overseas to achieve a full tax credit.":pct(th)));
+  var tr=[
+    {c:"info",t:`Pre-tax profit: ${fmt(p.R)} − ${fmt(p.C)}${(p.E>0&&s>0?" − "+fmt(p.E):"")} = ${fmt(m.profit)}. Chinese tax before credits: ${fmt(m.profit)} × ${pct(p.t,1)} = ${fmt(Math.max(0,p.t*m.profit))} (CNY 10,000).`},
+    {c:"info",t:`Host-country withholding on gross receipts: ${fmt(p.R)} × ${pct(p.w,1)} = ${fmt(m.wh)} (CNY 10,000).`},
+    {c:m.foreign>0?"pass":"fail",t:`Foreign-source taxable income = service profit of ${fmt(p.R-p.L-(p.C-p.CL))} × ${pct(s,0)}${(p.L>0?` + net royalties of ${fmt(p.L-p.CL)}`:"")}${(p.E>0&&s>0?` − travel expenses of ${fmt(p.E)}`:"")} = ${fmt(m.foreign)} (CNY 10,000).`},
+    {c:"info",t:`Credit limit: ${fmt(m.limit)}. Allowable credit: min(${fmt(m.wh)}, ${fmt(m.limit)}) = ${fmt(m.credit)}. Chinese tax payable: ${fmt(m.cnPay)} (CNY 10,000).`},
+    {c:"info",t:`Share of services that must be performed abroad to credit all withholding: ${thTxt}`}
+  ];
+  if(s>=0.5)tr.push({c:"fail",t:"When the workload at the permanent establishment is relatively large, it is necessary to determine whether it constitutes a permanent establishment in the host country. See Chapter 13 for details."});
+  if(p.L>0)tr.push({c:"fail",t:"The determination of royalties should be based on the contractual rights and obligations, as well as the actual performance of services. The tax authorities may reclassify them based on the substance of the matter. See Chapter 10 for more details."});
+  $("trace2").innerHTML=tr.map(function(x){return '<li class="'+x.c+'">'+x.t+'</li>';}).join("");
+
+  var rows=[0,0.4];if(isFinite(th)&&th>0&&th<1)rows.push(th);rows.push(1);
+  if(rows.every(function(r){return Math.abs(r-s)>1e-6;}))rows.push(s);
+  rows.sort(function(a,b){return a-b;});
+  var h='<tr><th class="num">Proportion of performance abroad</th><th class="num">Foreign taxable income</th><th class="num">Foreign tax credit limit</th><th class="num">actual tax credit</th><th class="num">China&#x27;s actual payments</th><th class="num">Total tax burden of two countries</th><th class="num">After-tax cash flow</th><th class="num">Total tax burden as a percentage of profit</th></tr>';
+  rows.forEach(function(r){var q=model(p,r);
+    h+='<tr'+(Math.abs(r-s)<1e-6?' class="cur"':'')+'><td class="num">'+pct(r)+'</td><td class="num">'+fmt(q.foreign)+'</td><td class="num">'+fmt(q.limit)+'</td><td class="num">'+fmt(q.credit)+'</td><td class="num">'+fmt(q.cnPay)+'</td><td class="num">'+fmt(q.total)+'</td><td class="num">'+fmt(q.after)+'</td><td class="num">'+pct(q.rate)+'</td></tr>';});
+  $("tbl2").innerHTML=h;
+  var T=(p.R-p.C)-Math.max(p.t*(p.R-p.C),p.w*p.R);var den=1-p.w-p.t;
+  if(den>0&&p.L===0){var P=(T+p.C*(1-p.t))/den;
+    $("priceNote").textContent=`Section 8.4.3. With fully remote delivery and a zero credit limit, a gross price of about ${fmt(P)} preserves the original after-tax cash flow of ${fmt(T)} (CNY 10,000). This is ${pct(p.R>0?P/p.R-1:NaN)} above the original price. The highlighted row shows the current share.`;}
+  else{$("priceNote").textContent="Highlighted behavior current ratio. Pricing calculations are only displayed when royalties are not listed separately.";}
+  drawChart();
+}
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function drawChart(){
+  var svg=$("chart");if(!svg||!$("t2").classList.contains("active")&&svg.innerHTML)return;
+  var p=params2(),s=num("s")/100,th=threshold(p);
+  var W=600,H=230,L0=46,R0=14,T0=12,B0=34,iw=W-L0-R0,ih=H-T0-B0;
+  var pts=[];for(var i=0;i<=100;i++){var q=model(p,i/100);pts.push([i/100,q.total,q.after]);}
+  var ys=[0];pts.forEach(function(a){ys.push(a[1],a[2]);});
+  var ymax=Math.max.apply(null,ys),ymin=Math.min.apply(null,ys);if(ymax<=ymin)ymax=ymin+1;
+  var pad=(ymax-ymin)*0.08;ymax+=pad;if(ymin<0)ymin-=pad;
+  var X=function(v){return L0+v*iw;},Y=function(v){return T0+(ymax-v)/(ymax-ymin)*ih;};
+  var line=cssv("--line"),bad=cssv("--bad"),ok=cssv("--ok"),ac=cssv("--accent");
+  var g="";
+  for(var k=0;k<=4;k++){var yv=ymin+(ymax-ymin)*k/4;g+='<line x1="'+L0+'" x2="'+(W-R0)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="'+line+'" stroke-width="1"/><text x="'+(L0-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end">'+fmt(yv,0)+'</text>';}
+  for(var x=0;x<=10;x+=2){g+='<text x="'+X(x/10)+'" y="'+(H-14)+'" text-anchor="middle">'+(x*10)+'%</text>';}
+  g+='<text x="'+(L0+iw/2)+'" y="'+(H-1)+'" text-anchor="middle">The proportion of services performed overseas</text>';
+  var path=function(idx){return pts.map(function(a,j){return (j?"L":"M")+X(a[0]).toFixed(1)+" "+Y(a[idx]).toFixed(1);}).join(" ");};
+  g+='<path d="'+path(1)+'" fill="none" stroke="'+bad+'" stroke-width="2.5"/>';
+  g+='<path d="'+path(2)+'" fill="none" stroke="'+ok+'" stroke-width="2.5"/>';
+  if(isFinite(th)&&th>0&&th<1){g+='<line x1="'+X(th)+'" x2="'+X(th)+'" y1="'+T0+'" y2="'+(T0+ih)+'" stroke="'+ac+'" stroke-dasharray="4 4"/><text x="'+(X(th)+4)+'" y="'+(T0+12)+'">critical '+pct(th,1)+'</text>';}
+  var cq=model(p,s);
+  g+='<line x1="'+X(s)+'" x2="'+X(s)+'" y1="'+T0+'" y2="'+(T0+ih)+'" stroke="'+ac+'" stroke-width="1.5"/>';
+  g+='<circle cx="'+X(s)+'" cy="'+Y(cq.total)+'" r="4.5" fill="'+bad+'"/><circle cx="'+X(s)+'" cy="'+Y(cq.after)+'" r="4.5" fill="'+ok+'"/>';
+  svg.innerHTML=g;
+}
+["R","C","w","t","s","L","CL","E"].forEach(function(id){$(id).addEventListener("input",calc2);});
+function load2(v){var o=Object.assign({},DEF2,v||{});Object.keys(o).forEach(function(k){$(k).value=o[k];});calc2();}
+$("p2").innerHTML=PRE2.map(function(p,i){return '<button class="btn" type="button" data-i="'+i+'">'+p.n+'</button>';}).join("");
+$("p2").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){load2(PRE2[+b.dataset.i].v);});});
+
+/* ================= 标签页三 ================= */
+var DEF3={hkType:"trade",hkAmt:1000,hkNeg:"out",hkPerf:"out",hkAux:true,hkMne:true,hkRecv:true,hkEs:false,hkHold:3,hkMon:6,hkStt:25,hkDisp:"after",hkIpKind:"q",hkQ:300,hkO:500};
+var PRE3=[
+  {n:"Offshore trading companies that collect payments in Hong Kong",v:{hkType:"trade",hkNeg:"out",hkPerf:"out",hkAux:true}},
+  {n:"Trade company contracting in Hong Kong",v:{hkType:"trade",hkNeg:"hk",hkPerf:"out",hkAux:false}},
+  {n:"The nominal holding company charges foreign interest",v:{hkType:"interest",hkMne:true,hkRecv:true,hkEs:false}},
+  {n:"Overseas dividends that meet the shareholding requirements",v:{hkType:"dividend",hkMne:true,hkRecv:true,hkEs:false,hkHold:10,hkMon:24,hkStt:25}},
+  {n:"Sale of overseas properties (after 2024)",v:{hkType:"othgain",hkMne:true,hkRecv:true,hkEs:false,hkDisp:"after"}},
+  {n:"Patent income is exempted according to the related party ratio.",v:{hkType:"ip",hkMne:true,hkRecv:true,hkIpKind:"q",hkQ:300,hkO:500}}
+];
+var HKN={interest:"interest",dividend:"dividends",eqgain:"Income from the disposal of equity interests",othgain:"Other asset disposal gains",ip:"Intellectual property income"};
+var RATE=0.165;
+function v(id){var el=$(id);return el.type==="checkbox"?el.checked:el.value;}
+function calc3(){
+  var ty=v("hkType"),amt=num("hkAmt");
+  $("hkTrade").classList.toggle("hidden",ty!=="trade");
+  $("hkFsie").classList.toggle("hidden",ty==="trade");
+  $("rowEs").classList.toggle("hidden",ty==="ip");
+  $("hkPart").classList.toggle("hidden",!(ty==="dividend"||ty==="eqgain"));
+  $("hkDate").classList.toggle("hidden",ty!=="othgain");
+  $("hkIp").classList.toggle("hidden",ty!=="ip");
+  var tr=[],taxable=0,cls,tt,dd;
+  if(ty==="trade"){
+    var neg=v("hkNeg"),perf=v("hkPerf"),aux=v("hkAux");
+    tr.push({c:"info",t:"Article 14 of the \"Tax Regulations\" only applies to profits generated or derived in Hong Kong."});
+    tr.push({c:"info",t:"The task verification method involves examining what and where taxpayers do to earn profits. The location of the sale of goods is taken into account during negotiations, contract formation, and contract execution."});
+    tr.push({c:neg==="out"?"pass":"fail",t:`Place of contract negotiation and conclusion: ${{hk:"Hong Kong",out:"Outside of Hong Kong",both:"Both places have it."}[neg]}`});
+    tr.push({c:perf==="out"?"pass":"fail",t:`Place of performance and handling of goods: ${{hk:"Hong Kong",out:"Outside of Hong Kong",both:"Both places have it."}[perf]}`});
+    if(aux)tr.push({c:"info",t:"Receiving payments, issuing invoices, and bookkeeping are previous or secondary activities, generally not constituting a direct cause for determining the source of profits."});
+    if(neg==="out"&&perf==="out"){cls="v-ok";tt="Profits may be deemed to originate from overseas, and therefore no capital gains tax is applicable.";dd="It must be determined that the reliance on facts is significant, and evidence of consultations, contract formation, and contract performance outside of Hong Kong must be preserved. Trade profits do not fall under the exemption from taxation mechanism that refers to income from outside the territory.";taxable=0;}
+    else if(neg==="hk"){cls="v-bad";tt="The key operations for directly earning profits take place in Hong Kong, and the profits are considered of Hong Kong origin.";dd="The contract was negotiated in Hong Kong, and the profits are generally deemed to be generated or derived from Hong Kong, thus subject to profit tax.";taxable=amt;}
+    else{cls="v-warn";tt="The key tasks are located in two different places, resulting in a dispute over the determination of their origin.";dd="It is necessary to examine the location of each direct operation item by item. In some cases, the operations may be allocated accordingly. The table below shows the maximum tax burden as a percentage.";taxable=amt;}
+  }else{
+    var mne=v("hkMne"),recv=v("hkRecv"),es=v("hkEs");
+    tr.push({c:"info",t:`Specified foreign-sourced income: ${HKN[ty]}. The foreign-sourced income exemption regime applies from January 1, 2023.`});
+    if(ty==="othgain"&&v("hkDisp")==="before"){cls="v-ok";tt="Income from non-equity disposals before January 1, 2024 is not covered by this mechanism.";dd="According to the principle of territorial origin, gains derived from overseas sources are not subject to income tax.";taxable=0;tr.push({c:"pass",t:"Disposal date earlier than January 1, 2024, does not include specified foreign income"});}
+    else if(!mne){cls="v-ok";tt="The payee is not a member entity of a multinational corporate group, so this mechanism does not apply.";dd="For income from overseas sources received by individuals and purely local groups, no capital gains tax is levied according to the principle of territorial origin.";taxable=0;tr.push({c:"pass",t:"Non-transnational enterprise group member entities"});}
+    else if(!recv){cls="v-info";tt="Income has not been collected in Hong Kong yet, and therefore is not subject to taxation for the time being.";dd="It is only considered as generated in Hong Kong when the income is received in Hong Kong during the fiscal year. Any funds that are transferred into Hong Kong or used to settle debts in Hong Kong must be re-evaluated.";taxable=0;tr.push({c:"fail",t:"Members of multinational corporate groups"});tr.push({c:"pass",t:"Not yet collected in Hong Kong"});}
+    else{
+      tr.push({c:"fail",t:"Members of multinational corporate groups"});tr.push({c:"fail",t:"Collected in Hong Kong"});
+      if(ty==="ip"){
+        var kind=v("hkIpKind"),Q=num("hkQ"),O=num("hkO");
+        if(kind!=="q"){cls="v-bad";tt="Income from intellectual property such as trademarks does not fall under the relatedness requirement, and is fully considered to be generated in Hong Kong.";dd="The associated requirements only cover eligible intellectual properties such as patents and software copyrights.";taxable=amt;tr.push({c:"fail",t:"Non-eligible intellectual property rights"});}
+        else{var ratio=O>0?Math.min(1,1.3*Q/O):0;var ex=amt*ratio;taxable=amt-ex;
+          tr.push({c:"info",t:`Nexus ratio = min(1, qualifying expenditure of ${fmt(Q,0)} × 130% ÷ total expenditure of ${fmt(O,0)}) = ${pct(ratio)}`});
+          tr.push({c:ratio>=1?"pass":"fail",t:`Exempt: ${fmt(ex)}. Taxable: ${fmt(taxable)}. Amounts in HKD 10,000.`});
+          if(taxable<=1e-9){cls="v-ok";tt="When the associated ratio reaches 100%, all income from intellectual property rights will be exempted.";dd="When research and development is primarily carried out by the entity itself or outsourced to non-related parties, the degree of relatedness is relatively high.";}
+          else{cls="v-warn";tt="Intellectual property income is exempted in part based on the related party ratio.";dd="The parts that cannot be covered by the related proportion are considered to be generated in Hong Kong, and subject to profit tax.";}
+        }
+      }else{
+        var esOK=es;tr.push({c:es?"pass":"fail",t:`Economic substance requirement: ${(es?"Satisfied":"unmet")}. ${((ty==="dividend"||ty==="eqgain")?"Entities that hold pure equity shares may be subject to lower substantive requirements.":"")}`});
+        var partOK=false;
+        if(ty==="dividend"||ty==="eqgain"){
+          var hold=num("hkHold"),mon=num("hkMon"),stt=num("hkStt");
+          partOK=hold>=5&&mon>=12&&stt>=15;
+          tr.push({c:hold>=5?"pass":"fail",t:`Holding: ${fmt(hold,1)}% (minimum 5%)`});
+          tr.push({c:mon>=12?"pass":"fail",t:`Continuous holding period: ${fmt(mon,0)} months (minimum 12)`});
+          tr.push({c:stt>=15?"pass":"fail",t:`Subject-to-tax test: foreign rate of ${fmt(stt,1)}% (minimum 15%)`});
+        }
+        if(esOK||partOK){cls="v-ok";tt=`The ${(esOK?"Economic substance requirement":"Requirements for shareholding")} test is met. ${HKN[ty]} is exempt from profits tax.`;dd="Exception conditions must be met annually, and evidence of employees' holdings, expenses, or shareholding should be kept.";taxable=0;}
+        else{cls="v-bad";tt=`${HKN[ty]} does not qualify for an exception. It is deemed to arise in Hong Kong and is subject to profits tax.`;dd=(ty==="dividend"||ty==="eqgain")?"Exemptions can be obtained by meeting the economic substance requirements or shareholding requirements.":"This type of income can only be exempted based on its economic substance.";taxable=amt;}
+      }
+    }
+  }
+  $("v3").innerHTML='<div class="verdict '+cls+'">'+tt+'<small>'+dd+'</small></div>';
+  $("kpi3").innerHTML=[["Income Amount",fmt(amt)],["Taxable portion",fmt(taxable)],["Profits Tax (16.5%)",fmt(taxable*RATE)],["after-tax income",fmt(amt-taxable*RATE)]]
+    .map(function(k){return '<div class="kpi"><div class="t">'+k[0]+' (Hong Kong dollars)</div><div class="v">'+k[1]+'</div></div>';}).join("");
+  $("trace3").innerHTML=tr.map(function(x){return '<li class="'+x.c+'">'+x.t+'</li>';}).join("");
+}
+Object.keys(DEF3).forEach(function(id){var el=$(id);el.addEventListener(el.tagName==="SELECT"||el.type==="checkbox"?"change":"input",calc3);});
+function load3(o){o=Object.assign({},DEF3,o||{});Object.keys(o).forEach(function(k){var el=$(k);if(el.type==="checkbox")el.checked=!!o[k];else el.value=o[k];});calc3();}
+$("p3").innerHTML=PRE3.map(function(p,i){return '<button class="btn" type="button" data-i="'+i+'">'+p.n+'</button>';}).join("");
+$("p3").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){load3(PRE3[+b.dataset.i].v);});});
+
+/* ---------- 复位 ---------- */
+function resetAll(){load1();loadW();load2();load3();}
+$("resetAll").addEventListener("click",resetAll);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawChart);
+resetAll();
+})();
+</script>
+</body>
+</html>

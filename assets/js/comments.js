@@ -451,6 +451,12 @@ function locate(row, restore = false) {
   if (!selectedNode) status.append(document.createTextNode(t('原位置已变更。原始引用保留在评论中。', 'The original location changed. The quote is preserved.')));
   else {
     const node = selectedNode;
+    const section = node.closest('section[id]');
+    if (section && !section.getClientRects().length) {
+      const tab = [...document.querySelectorAll('nav button[data-tab]')].find(button =>
+        section.id === button.dataset.tab || section.id === 'tab-' + button.dataset.tab);
+      if (tab) tab.click();
+    }
     let parent = node.parentElement;
     while (parent) { if (parent instanceof HTMLDetailsElement) parent.open = true; parent = parent.parentElement; }
     highlighted?.classList.remove('review-highlight');

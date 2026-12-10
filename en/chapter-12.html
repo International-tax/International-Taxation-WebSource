@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12 · Sourcing income from goods and choosing sales channels</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 3px rgba(0,0,0,.06);
+  --c-us:#c0612b; --c-cn:#1f5f8b; --c-cash:#1d7a46; --c-loss:#a8322d; --c-fric:#7c6f64;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+    --c-us:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97; --c-loss:#f08a84; --c-fric:#9e948a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+  --c-us:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97; --c-loss:#f08a84; --c-fric:#9e948a;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.65;font-size:15px}
+header{padding:20px 16px 8px;max-width:1160px;margin:0 auto}
+header h1{font-size:21px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1160px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 15px;border-radius:8px;cursor:pointer;font-size:14px;transition:all .15s}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:14px 16px 44px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1;min-width:0;font-size:14px}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:14px}
+label.check input{margin-top:4px;width:17px;height:17px;flex:none}
+label.check small{display:block;color:var(--muted);font-size:12.5px}
+select{width:230px}
+input[type=number]{width:130px}
+input[type=number],select{max-width:50vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.active,.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.hidden{display:none !important}
+.verdicts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:580px){.verdicts{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-radius:10px;padding:13px;border:1px solid var(--line);min-width:0}
+.verdict .tag{font-size:12px;color:var(--muted)}
+.verdict .big{font-size:18px;font-weight:700;margin:3px 0 6px}
+.verdict.cn{background:var(--accent-soft)}
+.verdict.us{background:var(--warn-soft)}
+.verdict p{margin:4px 0;font-size:13.5px}
+.basis{font-size:12.5px;color:var(--muted)}
+.alert{border-radius:10px;padding:11px 13px;margin-top:12px;font-size:13.5px}
+.alert.bad{background:var(--bad-soft);color:var(--bad)}
+.alert.ok{background:var(--ok-soft);color:var(--ok)}
+.alert.warn{background:var(--warn-soft);color:var(--warn)}
+ol.steps{padding-left:20px;margin:8px 0 0}
+ol.steps li{margin:4px 0;font-size:13.5px}
+.tablewrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--chip);font-weight:600}
+tr.key td{font-weight:700}
+tr.hl td{background:var(--accent-soft)}
+.bars{margin-top:12px}
+.barrow{display:grid;grid-template-columns:145px minmax(0,1fr) 86px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bartrack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--chip)}
+.bartrack div{height:100%;transition:width .2s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;margin-top:2px}
+.stage-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media (max-width:780px){.stage-nav{grid-template-columns:minmax(0,1fr)}}
+.stage-pill{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;cursor:pointer;text-align:left;color:var(--ink)}
+.stage-pill .st-num{font-size:12px;color:var(--muted);display:block}
+.stage-pill .st-name{font-size:13.5px;font-weight:600;display:block;margin-top:2px}
+.stage-pill.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.stage-pill.active .st-num{color:rgba(255,255,255,.82)}
+.story-box{border-left:4px solid var(--accent);background:var(--bg);padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:12px;font-size:14px}
+.story-box p{margin:5px 0}
+.matrix4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+@media (max-width:640px){.matrix4{grid-template-columns:minmax(0,1fr)}}
+.mcard{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.mcard .mhead{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.mcard .mval{font-size:16px;font-weight:700;margin-bottom:4px}
+.mcard p{margin:0;font-size:13px;color:var(--ink)}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-12.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>Chapter 12 · Sourcing income from goods and choosing sales channels</h1>
+      <p>Kangda exports welding inspection equipment to North America. Test the source rules, compare remote sales with overseas warehousing, and evaluate five distribution structures.</p>
+    </div>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">Sourcing sales under Chinese and U.S. rules</button>
+  <button role="tab" aria-selected="false" data-tab="t2">Remote sales and overseas warehouses</button>
+  <button role="tab" aria-selected="false" data-tab="t3">Five North American supply chain and sales structures</button>
+</nav>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="t1" class="tab active">
+    <div class="card">
+      <h2>Typical teaching scenarios: One-click loading</h2>
+      <div class="presets">
+        <button class="btn active" type="button" data-p1="self_cn">Kangda manufactures all processes in Hangzhou and exports through Ningbo Port</button>
+        <button class="btn" type="button" data-p1="purch_mismatch">Kangda purchases Japanese sensors, and these sensors are to be delivered in Detroit (a mismatch between China and the US)</button>
+        <button class="btn" type="button" data-p1="split_mfg">3. Hangzhou core module + Ohio assembly factory (transnational production and segmentation)</button>
+        <button class="btn" type="button" data-p1="us_office">4. The Ohio branch has a sales team established (with priority given to office-related positions)</button>
+        <button class="btn" type="button" data-p1="canada_exc">5. Ohio assists Hangzhou in jointly selling to Canada (legal exceptions)</button>
+        <button class="btn" type="button" data-p1="us_exporter_904">6. American manufacturers export through their German branches (2026 new regulations § 904(b)(6))</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Transaction Elements and Production Asset Parameters</h2>
+        <label class="row">
+          <span>Resident status of the selling enterprise</span>
+          <select id="s1_seller">
+            <option value="cn_res">Chinese resident enterprise (Kangda Hangzhou parent company)</option>
+            <option value="for_nonres">Third-country non-resident supplier (Japanese bearing merchant)</option>
+            <option value="us_corp">U.S. domestic manufacturing companies (in accordance with § 904(b)(6))</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Nature of inventory</span>
+          <select id="s1_inv">
+            <option value="self">Self-produced inventory (manufactured in-house or assembled across borders)</option>
+            <option value="purch">Purchased inventory (purchased in original condition for resale)</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Contract negotiation and signing leadership</span>
+          <select id="s1_neg">
+            <option value="cn">Within China (Hangzhou headquarters or Shanghai-based institutions)</option>
+            <option value="us_off">Offices or permanent business premises within the United States</option>
+            <option value="for_off">Offshore offices in third countries (such as branches in Tokyo or Munich)</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Agreement on Ownership and Risk Transfer</span>
+          <select id="s1_title">
+            <option value="non_us">Transfer from the port of shipment outside the United States (e.g., Ningbo Port or Yokohama Port)</option>
+            <option value="us_dest">Transfer of income tax to the domestic destination (e.g., Detroit)</option>
+            <option value="sham">In the United States, performance of services only covers agreements for tax avoidance measures that are transferred overseas.</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>final consumption location of goods</span>
+          <select id="s1_dest">
+            <option value="us_use">Within the United States (Michigan production line)</option>
+            <option value="cn_use">Within China (Hangzhou workshop)</option>
+            <option value="third_use">Third-country markets (Canadian or German factories)</option>
+          </select>
+        </label>
+        <label class="check" id="s1_forpart_wrap">
+          <input type="checkbox" id="s1_forpart">
+          <div>
+            <span>Offshore offices have substantial involvement in sales</span>
+            <small>Elements used to determine the legal exclusion of sales by non-residents through American offices to third countries</small>
+          </div>
+        </label>
+        <label class="row">
+          <span>Gross proceeds from the sale of this batch of goods (CNY 10,000)</span>
+          <input type="number" id="s1_gross" value="2000" min="100" step="100">
+        </label>
+
+        <div id="s1_mfg_box">
+          <h3>Self-produced inventory directly used for the production of assets (average adjusted tax base)</h3>
+          <label class="row">
+            <span>Own production assets outside the United States (Hangzhou workshop, units of CNY 10,000)</span>
+            <input type="number" id="s1_asset_out" value="6000" min="0" step="500">
+          </label>
+          <label class="row">
+            <span>Own production assets within the United States (Ohio workshop, units of CNY 10,000)</span>
+            <input type="number" id="s1_asset_us" value="0" min="0" step="500">
+          </label>
+          <label class="row">
+            <span>Independent contract factory equipment and finished product warehouse (units of CNY 10,000, legally excluded)</span>
+            <input type="number" id="s1_asset_excl" value="1500" min="0" step="500">
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Deduction of bilateral sources between China and the US, and legal basis</h2>
+        <div class="verdicts">
+          <div class="verdict cn">
+            <div class="tag">Determination of Chinese Tax Law (Article 7, Item (1) of the Implementing Regulations)</div>
+            <div class="big" id="o1_cn_title">—</div>
+            <p id="o1_cn_desc"></p>
+            <div class="basis" id="o1_cn_tax"></div>
+          </div>
+          <div class="verdict us">
+            <div class="tag">United States Federal Tax Law Provisions (IRC §§ 861–865, 904)</div>
+            <div class="big" id="o1_us_title">—</div>
+            <p id="o1_us_desc"></p>
+            <div class="basis" id="o1_us_tax"></div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="barrow">
+            <span>Sources of American Law</span>
+            <div class="bartrack">
+              <div id="o1_bar_us" style="background:var(--c-us);width:0%"></div>
+              <div id="o1_bar_for" style="background:var(--c-cn);width:100%"></div>
+            </div>
+            <span id="o1_bar_lbl">0% / 100%</span>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--c-us)"></i>U.S. source share</span>
+            <span><i style="background:var(--c-cn)"></i>Foreign Source Share</span>
+          </div>
+        </div>
+
+        <div id="o1_alert" class="alert ok"></div>
+
+        <h3>Step-by-step application of legal provisions and practical verification process</h3>
+        <ol class="steps" id="o1_steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="t2" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Kangda Industrial Spare Parts Online Mall Performance of Services Parameters</h2>
+        <label class="row">
+          <span>Cross-border e-commerce performance of services and personnel allocation model</span>
+          <select id="s2_mode">
+            <option value="direct">Mode 1: Hangzhou Mall accepts orders and delivers directly to Detroit (no overseas warehouses or overseas staff)</option>
+            <option value="3pl">Mode 2: 9810 exports to the US, independent third-party overseas warehouse (no sales representatives in the US)</option>
+            <option value="self_wh">Mode 3: Rent a warehouse in the US, assign personnel to handle local pricing and order placement</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>How to obtain spare parts sold in the mall</span>
+          <select id="s2_goods">
+            <option value="self_part">Hangzhou factory&#x27;s self-produced laser nozzles and control panels (self-produced inventory)</option>
+            <option value="purch_part">Retail of purchased Japanese standard optical lenses (purchased inventory)</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Online Order Ownership Transfer Node</span>
+          <select id="s2_title">
+            <option value="ship_cn">Transfer of ownership when goods leave China for export</option>
+            <option value="deliver_us">The ownership is transferred when the goods are released from the US local warehouse or when the customer signs for them.</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Annual Remote Sales in the United States (in ten thousands of US dollars)</span>
+          <input type="number" id="s2_state_rev" value="35" min="1" step="5">
+        </label>
+        <label class="row">
+          <span>Number of annual independent retail orders in the state (orders)</span>
+          <input type="number" id="s2_state_tx" value="260" min="10" step="20">
+        </label>
+        <div class="alert warn">
+          Teaching tip: When examining cross-border e-commerce taxation, it is necessary to separate direct taxes (corporate income tax from the source location of the permanent establishment) from indirect transfer taxes (China&#x27;s value-added tax refunds and US state retail sales taxes). The two sets of connection criteria are not interchangeable.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Determination of the four-dimensional institutional boundaries of direct taxes and turnover taxes</h2>
+        <div class="matrix4">
+          <div class="mcard">
+            <div class="mhead">Corporate income tax in China (direct tax)</div>
+            <div class="mval" id="o2_cn_cit">—</div>
+            <p id="o2_cn_cit_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">2. Corporate income tax in the United States (direct tax)</div>
+            <div class="mval" id="o2_us_cit">—</div>
+            <p id="o2_us_cit_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">3. Export VAT refunds and exemptions in China (turnover taxes)</div>
+            <div class="mval" id="o2_cn_vat">—</div>
+            <p id="o2_cn_vat_p"></p>
+          </div>
+          <div class="mcard">
+            <div class="mhead">4. State Retail Sales Tax in the United States (Turnover Tax · Wayfair Case)</div>
+            <div class="mval" id="o2_us_st">—</div>
+            <p id="o2_us_st_p"></p>
+          </div>
+        </div>
+        <div id="o2_summary" class="alert ok" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="t3" class="tab">
+    <div class="card">
+      <h2>Kangda North America Complete Equipment Business Five-Stage Evolution Guide (Click to sequentially explore each stage)</h2>
+      <div class="stage-nav" id="stageNav">
+        <button type="button" class="stage-pill active" data-st="0">
+          <span class="st-num">Stage 1 · Initial Phase</span>
+          <span class="st-name">Pure off-shore direct exports</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="1">
+          <span class="st-num">Stage Two: Capacity Shift Forward</span>
+          <span class="st-name">Ohio Pure Assembly Branch</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="2">
+          <span class="st-num">Stage Three · Boundary Crossing Traps</span>
+          <span class="st-name">The branch is also responsible for local contracts.</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="3">
+          <span class="st-num">Stage Four · External Isolation</span>
+          <span class="st-name">Independent dealers in the United States purchase the goods on a buyout basis</span>
+        </button>
+        <button type="button" class="stage-pill" data-st="4">
+          <span class="st-num">Stage Five · Internal Corporate Segregation</span>
+          <span class="st-name">Also, assume a sales subsidiary in the United States</span>
+        </button>
+      </div>
+
+      <div class="story-box" id="stageStory"></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;gap:8px">
+          <button class="btn" type="button" id="prevStageBtn">Previous evolutionary stage</button>
+          <button class="btn primary" type="button" id="nextStageBtn">Next stage of evolution</button>
+        </div>
+        <span style="font-size:13px;color:var(--muted)" id="stageStepHint">Currently viewing Phase 1 of 5 phases</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Chief Financial Officer Capital Budget Sensitivity Parameters</h2>
+        <label class="row">
+          <span>Units of CNY 10,000 for North American end-user contract sales</span>
+          <input type="number" id="s3_rev" value="5000" min="1000" step="200">
+        </label>
+        <label class="row">
+          <span>Equipment production and manufacturing costs (CNY 10,000)</span>
+          <input type="number" id="s3_cogs" value="3000" min="500" step="100">
+        </label>
+        <label class="row">
+          <span>Total expenses for direct sales model group marketing and operations (CNY 10,000)</span>
+          <input type="number" id="s3_opex" value="200" min="50" step="25">
+        </label>
+        <label class="row">
+          <span>Kangda Hangzhou parent company: China income tax rate</span>
+          <select id="s3_cn_rate">
+            <option value="0.25">25% (general legal tax rate for resident enterprises)</option>
+            <option value="0.15">15% (Variant of the preferential tax rate for high-tech enterprises)</option>
+          </select>
+        </label>
+        <label class="row">
+          <span>Proportion of tax base for production assets in Ohio assembly plants (%)</span>
+          <input type="number" id="s3_us_asset_pct" value="25" min="5" max="80" step="5">
+        </label>
+        <label class="row">
+          <span>Phase three: Percentage of profits from overseas branches recognized by the Chinese tax authorities (%)</span>
+          <input type="number" id="s3_cn_branch_pct" value="33.33" min="10" max="100" step="5">
+        </label>
+        <label class="row">
+          <span>Stage 4: Independent dealers require a margin rate (%) for terminal gross profit</span>
+          <input type="number" id="s3_dist_disc" value="16" min="5" max="35" step="1">
+        </label>
+        <label class="row">
+          <span>Stage 5: Regular operating profit margin of US sales subsidiaries (%)</span>
+          <input type="number" id="s3_sub_om" value="5" min="2" max="15" step="0.5">
+        </label>
+        <label class="row">
+          <span>Phase 5: Annual fees for corporate legal entity maintenance and transfer pricing documentation (CNY 10,000)</span>
+          <input type="number" id="s3_sub_fric" value="30" min="0" step="5">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="s3_repat">
+          <div>
+            <span>Calculation stage five: Full dividend returned from the US sales subsidiary for the current period</span>
+            <small>After checking the box, there will be a 10% tax credit for US dividends and a tax credit from the Chinese parent company.</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Current Selected Phase Core Financial and Tax Metrics</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Kangda Group’s pre-tax profit</div><div class="v" id="o3_k_pre">—</div></div>
+          <div class="kpi"><div class="k">U.S. income tax including withholding</div><div class="v" id="o3_k_us">—</div></div>
+          <div class="kpi"><div class="k">Chinese paid income tax</div><div class="v" id="o3_k_cn">—</div></div>
+          <div class="kpi"><div class="k">After-tax net cash flow of the group</div><div class="v" id="o3_k_net">—</div></div>
+        </div>
+
+        <h3>An intuitive comparison between the five-stage after-tax net cash flow and the burden of taxation</h3>
+        <div class="bars" id="o3_bars"></div>
+        <div class="legend">
+          <span><i style="background:var(--c-cash)"></i>After-tax net cash flow of the group</span>
+          <span><i style="background:var(--c-cn)"></i>Income Tax in China</span>
+          <span><i style="background:var(--c-us)"></i>U.S. Income Tax</span>
+          <span><i style="background:var(--c-fric)"></i>Dealer concessions or compliance issues</span>
+        </div>
+
+        <h3 style="margin-top:16px">Comparison Table of Five-Stage Supply Chain and Channel Structure (CNY 10,000)</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evolutionary Phase Solutions</th>
+                <th>Group Pre-tax Profit</th>
+                <th>United States tax amount</th>
+                <th>China&#x27;s foreign tax credit limit</th>
+                <th>China&#x27;s actual tax payments</th>
+                <th>Consolidated tax burden</th>
+                <th>After-tax net cash flow of the group</th>
+              </tr>
+            </thead>
+            <tbody id="o3_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  // Theme toggle
+  $('themeBtn').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+  });
+
+  // Tabs
+  document.querySelectorAll('nav.tabs button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));
+      document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
+      btn.setAttribute('aria-selected','true');
+      $(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // TAB 1 Presets & Calculation
+  const p1Map = {
+    self_cn: {seller:'cn_res', inv:'self', neg:'cn', title:'non_us', dest:'us_use', forpart:true, gross:2000, out:6000, us:0, excl:1500},
+    purch_mismatch: {seller:'cn_res', inv:'purch', neg:'cn', title:'us_dest', dest:'us_use', forpart:true, gross:800, out:0, us:0, excl:0},
+    split_mfg: {seller:'cn_res', inv:'self', neg:'cn', title:'us_dest', dest:'us_use', forpart:true, gross:2000, out:6000, us:2000, excl:1500},
+    us_office: {seller:'cn_res', inv:'self', neg:'us_off', title:'us_dest', dest:'us_use', forpart:false, gross:2000, out:6000, us:2000, excl:1500},
+    canada_exc: {seller:'cn_res', inv:'self', neg:'us_off', title:'non_us', dest:'third_use', forpart:true, gross:2000, out:6000, us:2000, excl:1500},
+    us_exporter_904: {seller:'us_corp', inv:'self', neg:'for_off', title:'non_us', dest:'third_use', forpart:true, gross:2000, out:0, us:8000, excl:1000}
+  };
+
+  function applyP1(key){
+    const p = p1Map[key];
+    if(!p) return;
+    $('s1_seller').value = p.seller;
+    $('s1_inv').value = p.inv;
+    $('s1_neg').value = p.neg;
+    $('s1_title').value = p.title;
+    $('s1_dest').value = p.dest;
+    $('s1_forpart').checked = p.forpart;
+    $('s1_gross').value = p.gross;
+    $('s1_asset_out').value = p.out;
+    $('s1_asset_us').value = p.us;
+    $('s1_asset_excl').value = p.excl;
+    document.querySelectorAll('[data-p1]').forEach(b=>b.classList.toggle('active', b.dataset.p1===key));
+    calcT1();
+  }
+
+  document.querySelectorAll('[data-p1]').forEach(btn=>{
+    btn.addEventListener('click', ()=>applyP1(btn.dataset.p1));
+  });
+
+  function calcT1(){
+    const seller = $('s1_seller').value;
+    const inv = $('s1_inv').value;
+    const neg = $('s1_neg').value;
+    const title = $('s1_title').value;
+    const dest = $('s1_dest').value;
+    const forpart = $('s1_forpart').checked;
+    const gross = Math.max(0, Number($('s1_gross').value)||0);
+    const aOut = Math.max(0, Number($('s1_asset_out').value)||0);
+    const aUs = Math.max(0, Number($('s1_asset_us').value)||0);
+    const aExcl = Math.max(0, Number($('s1_asset_excl').value)||0);
+
+    $('s1_mfg_box').classList.toggle('hidden', inv !== 'self');
+
+    // China determination
+    let cnSource = '';
+    let cnDesc = '';
+    let cnTax = '';
+    if (neg === 'cn') {
+      cnSource = 'Income derived from within China';
+      if (seller === 'cn_res') {
+        cnDesc = 'The core negotiations, signing procedures, and major performance requirements are all carried out at the Hangzhou headquarters within the territory of China. Based on the location of the transaction activities, it is considered to be income generated within the territory of China.';
+        cnTax = 'The tax consequences are included in the 25% global taxable income of the parent company, and are not included in the foreign tax credit limit numerator.';
+      } else {
+        cnDesc = 'Non-residents carry out negotiation agreements and deliveries through institutions and venues within China, with the focus of business activities located within the Chinese territory.';
+        cnTax = 'Tax consequences: For domestic income that has actual connection with domestic institutions or venues within China, corporate income tax shall be declared at a rate of 25% on the net income.';
+      }
+    } else {
+      cnSource = 'Income from sources outside of China';
+      if (seller === 'cn_res') {
+        cnDesc = 'The order is received and signed by a fixed business establishment located overseas, and the delivery is completed locally. The main transaction activities take place outside of China.';
+        cnTax = 'The tax consequences are included in the global income of Chinese resident enterprises. At the same time, they can be legally included in the taxable income of the corresponding foreign countries, and the tax credit can be calculated based on this.';
+      } else {
+        cnDesc = 'Non-residents complete quotation, signing, and ship delivery outside their home country. The buyer does not establish any institutions or premises in China, and the transaction does not change its origin from abroad.';
+        cnTax = 'Tax consequences: If the income does not originate within China, the Chinese buyer does not need to withhold and pay corporate income tax when remitting payments.';
+      }
+    }
+
+    // US determination
+    let usPct = 0;
+    let usTitle = '';
+    let usDesc = '';
+    let usTax = '';
+    const steps = [];
+
+    steps.push(`Step 1. Identify the inventory category and taxpayer. Selected inventory: ${(inv==='self'?'Self-produced inventory (excluding rules regarding ownership transfer)':'Purchased inventory (applies the ownership transfer rule)')}.`);
+
+    const nonResSeller = (seller !== 'us_corp');
+    if (nonResSeller && neg === 'us_off') {
+      if (dest !== 'us_use' && forpart) {
+        steps.push('Step 2: Verify IRC § 865(e)(2)(B) as a legal exception. Although the American office is involved in sales, the goods are used outside the United States, and the overseas offices are substantially involved in the process. This excludes the rule of mandatory territorial jurisdiction, and reverts to the basic principle of determining the source of the goods.');
+      } else {
+        usPct = 100;
+        usTitle = '100% income originating in the United States (office-based income is given priority)';
+        usDesc = 'For sales facilitated by non-residents through offices or permanent business premises within the United States, IRC § 865(e)(2) prioritizes the rule of the place of production or transfer of ownership, and the entire amount is considered a source in the United States.';
+        usTax = `The full gross income of ${fmt(gross)} × CNY 10,000 is U.S. effectively connected income. After related expenses are deducted, the federal corporate rate is 21%.`;
+        steps.push('Step 2: In accordance with IRC § 865(e)(2), priority is given to the US office as a significant factor contributing to the sale, and since the goods are not for joint sale abroad, the entire gross proceeds shall be attributed to the US source.');
+      }
+    }
+
+    if (usTitle === '') {
+      if (inv === 'purch') {
+        if (title === 'sham') {
+          usPct = 100;
+          usTitle = '100% income originating in the United States (substantive redefinition against abuse)';
+          usDesc = 'Although the agreement on paper states that the ownership of the property will be transferred overseas, the main purpose of the transaction is to avoid taxes. According to Treas. Reg. § 1.861-7(c), the anti-abuse provisions apply. However, the negotiation, inventory, and performance of services are considered sales within the United States.';
+          steps.push('Step 2: Trigger the rule § 1.861-7(c) Anti-abuse clause. The clause that breaks up the artificial paper ownership is determined as having American origin based on the nature of the sales activity.');
+        } else if (title === 'us_dest') {
+          usPct = 100;
+          usTitle = '100% income originating in the United States (transfer of ownership in the US)';
+          usDesc = 'According to IRC § 861(a)(6), the rights, ownership, and risks associated with purchased inventory are transferred to the buyer at the time of delivery in Detroit. The full amount of the inventory is considered of American origin.';
+          steps.push('Step 2: Application of the Transfer of Ownership Rule. The transfer of ownership occurs within the United States, and the sale takes place in the United States.');
+        } else {
+          usPct = 0;
+          usTitle = '100% income from foreign sources (ownership transferred abroad)';
+          usDesc = 'The ownership and risk of purchased inventory are transferred at the port of shipment outside the United States. If the sale is not facilitated by an American office, according to IRC § 862(a)(6), the entire amount is considered of foreign origin.';
+          steps.push('Step 2: Application of the ownership transfer rule. In normal commercial transactions, the transfer of ownership at a port outside the United States is considered a foreign source.');
+        }
+        usTax = nonResSeller
+          ? (usPct > 0 ? 'Tax consequences: If the source is in the United States and there is a valid trade or business connection in the US, it will be taxed at a rate of 21% on a net basis. In cases where there is no business establishment in the US, income tax is generally not levied.' : 'Tax consequences: If the source is foreign and there is no participation of an office in the United States, the company is exempt from paying federal corporate income tax in the United States.')
+          : 'Tax consequences: U.S. domestic companies are taxed on global income at a rate of 21%. This source figure is used to calculate the foreign tax credit limit under § 904.';
+      } else {
+        // Self-produced inventory
+        const totalProd = aOut + aUs;
+        if (aExcl > 0) {
+          steps.push(`Step 2. Independent contractors’ equipment and finished-goods warehouses total ${fmt(aExcl)} × CNY 10,000. They fail the direct ownership and production-use tests and are excluded from both numerator and denominator.`);
+        }
+        if (totalProd <= 0) {
+          usPct = 0;
+        } else {
+          usPct = (aUs / totalProd) * 100;
+        }
+        const usAmt = gross * (usPct / 100);
+        const forAmt = gross - usAmt;
+
+        if (seller === 'us_corp' && neg === 'for_off' && dest === 'third_use' && usPct === 100) {
+          usTitle = 'General rule: 100% from the United States / foreign tax credit limit: up to 50% from foreign sources';
+          usDesc = `Under the general production rule in IRC § 863(b), all income is U.S.-source. From 2026, § 904(b)(6) allows qualifying U.S. residents selling self-produced inventory through a foreign office for use abroad to treat up to 50% of the income attributable to that office (${fmt(gross*0.5)} × CNY 10,000 here) as foreign-source for the credit limit.`;
+          usTax = 'Tax consequences: Mitigate the double taxation of US domestic exporters with overseas branches, where they are required to pay taxes in foreign jurisdictions but do not have a foreign tax credit limit.';
+          steps.push('Step 3: According to IRC § 863(b) and the new regulations of 2026, § 904(b)(6), the general source of income is still determined based on the place of United States production. Only up to 50% of the foreign source income can be adjusted back to the US source in the calculation of the foreign tax credit limit.');
+        } else {
+          usTitle = `${fmt(usPct)}% U.S. / ${fmt(100 - usPct)}% foreign`;
+          usDesc = `Under IRC § 863(b) and Treasury Regulation § 1.863-3, the source of income from self-produced inventory depends entirely on production activities. The place of title transfer does not affect it. U.S.-source gross income is ${fmt(usAmt)} and foreign-source gross income is ${fmt(forAmt)} (CNY 10,000).`;
+          usTax = nonResSeller
+            ? (usAmt > 0 ? `U.S.-source income of ${fmt(usAmt)} is effectively connected with the U.S. manufacturing branch and taxed at 21% on a net basis. Foreign-source income of ${fmt(forAmt)} is exempt from U.S. tax (CNY 10,000).` : 'Tax consequences: The production activities are 100% located outside the United States, and there is no involvement of US sales offices. Therefore, the company is fully exempt from paying federal corporate income tax in the United States.')
+            : `The U.S. domestic corporation is taxed on worldwide income, including ${fmt(forAmt)} × CNY 10,000 classified as foreign-source.`;
+          steps.push(`Step 3. Allocate gross income using the average adjusted basis of qualifying production assets. Foreign assets account for ${fmt(100 - usPct)}%. Foreign-source income is ${fmt(forAmt)} and U.S.-source income is ${fmt(usAmt)} (CNY 10,000).`);
+        }
+      }
+    }
+
+    $('o1_cn_title').textContent = cnSource;
+    $('o1_cn_desc').textContent = cnDesc;
+    $('o1_cn_tax').textContent = cnTax;
+    $('o1_us_title').textContent = usTitle;
+    $('o1_us_desc').textContent = usDesc;
+    $('o1_us_tax').textContent = usTax;
+
+    $('o1_bar_us').style.width = usPct + '%';
+    $('o1_bar_for').style.width = (100 - usPct) + '%';
+    $('o1_bar_lbl').textContent = `${Math.round(usPct)}% U.S. / ${Math.round(100 - usPct)}% foreign`;
+
+    const al = $('o1_alert');
+    if (seller === 'cn_res' && cnSource === 'Income derived from within China' && usPct > 0) {
+      al.className = 'alert bad';
+      al.textContent = `China treats the income as domestic-source, so the credit-limit numerator is zero. The United States treats ${fmt(gross * usPct / 100)} × CNY 10,000 as U.S.-source. U.S. tax on this income could therefore go uncredited in China.`;
+    } else {
+      al.className = 'alert ok';
+      al.textContent = 'The jurisdiction connection is normal. Currently, there is no direct mismatch in the division of source locations between China and the US, where double counting of the same domestic tax base does not occur. Enterprises should keep a log of contract negotiations, bills of lading, and a ledger of the tax base of production assets in the workshop.';
+    }
+
+    $('o1_steps').innerHTML = steps.map(s=>'<li>'+s+'</li>').join('');
+  }
+
+  ['s1_seller','s1_inv','s1_neg','s1_title','s1_dest','s1_forpart','s1_gross','s1_asset_out','s1_asset_us','s1_asset_excl'].forEach(id=>{
+    $(id).addEventListener('input', calcT1);
+    $(id).addEventListener('change', calcT1);
+  });
+
+  // TAB 2 Calculation
+  function calcT2(){
+    const mode = $('s2_mode').value;
+    const goods = $('s2_goods').value;
+    const title = $('s2_title').value;
+    const rev = Number($('s2_state_rev').value)||0;
+    const tx = Number($('s2_state_tx').value)||0;
+
+    // 1. China CIT
+    if (mode === 'self_wh') {
+      $('o2_cn_cit').textContent = 'Global income tax rate of 25% (including the share attributable to US branches)';
+      $('o2_cn_cit_p').textContent = 'As a Chinese resident enterprise, Kangda can calculate the foreign tax credit limit for the overseas business profits generated by its contracted team in the United States.';
+    } else {
+      $('o2_cn_cit').textContent = 'Income derived within China (25% consolidated tax rate)';
+      $('o2_cn_cit_p').textContent = 'The online mall is operated by the Hangzhou team. Electronic orders are automatically confirmed on Hangzhou servers. According to the criteria of the place where the transaction occurs, it is considered a sale of goods within China.';
+    }
+
+    // 2. US Federal CIT
+    if (mode === 'self_wh') {
+      $('o2_us_cit').textContent = 'Triggering US office jurisdiction (21% federal effective lien income)';
+      $('o2_us_cit_p').textContent = 'Renting a fixed warehouse and hiring personnel to handle local pricing and order placement constitutes a fixed business location in the United States, and according to IRC § 865(e)(2), the entire income is considered to be of American origin.';
+    } else if (goods === 'self_part') {
+      $('o2_us_cit').textContent = '100% income from foreign sources (exempt from US federal income tax)';
+      $('o2_us_cit_p').textContent = 'According to § 863(b), self-produced spare parts are only considered to be produced in Hangzhou. Even if they are pre-stored in an independent third-party logistics warehouse in the United States and shipped locally in the US, it does not change their foreign origin status.';
+    } else {
+      if (mode === '3pl' || title === 'deliver_us') {
+        $('o2_us_cit').textContent = 'Income from foreign purchases in the United States (tax determined based on the degree of operation in the US)';
+        $('o2_us_cit_p').textContent = 'The transfer of ownership for purchased Japanese standard parts follows the rules of permanent establishment. When transferring ownership from the US overseas warehouse to the local area, it is necessary to verify whether the activities in the US constitute trade or business operations in the US. Additionally, it is necessary to assess whether there is a permanent establishment for protection under the agreement.';
+      } else {
+        $('o2_us_cit').textContent = 'Income from foreign-source purchased inventory (exempt from US federal income tax)';
+        $('o2_us_cit_p').textContent = 'The purchased standard parts are considered foreign-source income when they are transferred out of China and shipped, and there is no involvement of American offices in the process.';
+      }
+    }
+
+    // 3. China VAT refund
+    if (mode === 'direct') {
+      $('o2_cn_vat').textContent = 'Cross-border e-commerce direct mail export tax refund (exemption)';
+      $('o2_cn_vat_p').textContent = 'For customs cross-border e-commerce retail export supervision methods, declare for exit by presenting export customs declaration information, and apply the VAT export refund (exemption) policy.';
+    } else {
+      $('o2_cn_vat').textContent = '9810 Overseas Warehouses: "Tax refunds upon departure, re-calculation of sales"';
+      $('o2_cn_vat_p').textContent = 'According to the Announcement No. 3 of 2025 by the State Taxation Administration, after declaring and leaving the country using the customs supervision code 9810, the export pre-reimbursement can be applied for in advance, thereby reducing the capital tied up for inventory preparation. The actual sales will be calculated later.';
+    }
+
+    // 4. US State Sales Tax (Wayfair)
+    const hitWayfair = (rev >= 10) || (tx >= 200);
+    if (hitWayfair || mode !== 'direct') {
+      $('o2_us_st').textContent = 'Must register and collect the state\'s sales tax on retail sales';
+      $('o2_us_st_p').textContent = `Annual sales in the state are ${rev} × USD 10,000 across ${tx} orders. Under the selected facts, sales or in-state inventory establish nexus. The seller must collect state sales tax from buyers. The example uses USD 100,000 or 200 transactions to illustrate the economic nexus threshold discussed in South Dakota v. Wayfair.`;
+    } else {
+      $('o2_us_st').textContent = 'Below the state’s economic nexus threshold for sales tax collection';
+      $('o2_us_st_p').textContent = 'No physical inventory within the state, and if the sales amount and the number of orders are both below $100,000 and below the 200-unit threshold, the obligation for remote sellers to collect payments is not triggered.';
+    }
+
+    $('o2_summary').textContent = 'Core boundary conclusions: The collection of state retail sales taxes in the United States (a consumption tax borne by buyers) and the exemption of VAT on Chinese overseas warehouses are both arrangements related to turnover taxes. These arrangements do not mean that the federal government in the United States has obtained the right to levy taxes on the source of corporate income. Enterprises must not include state sales tax payments in their declarations of foreign tax credits for corporate income tax in China.';
+  }
+
+  ['s2_mode','s2_goods','s2_title','s2_state_rev','s2_state_tx'].forEach(id=>{
+    $(id).addEventListener('input', calcT2);
+    $(id).addEventListener('change', calcT2);
+  });
+
+  // TAB 3 Five-Stage Progressive Decision Model
+  let curStage = 0;
+
+  function calcT3(){
+    const rev = Math.max(500, Number($('s3_rev').value)||5000);
+    const cogs = Math.max(0, Number($('s3_cogs').value)||3000);
+    const opex = Math.max(0, Number($('s3_opex').value)||200);
+    const cnRate = Number($('s3_cn_rate').value)||0.25;
+    const usRate = 0.21;
+    const usAssetPct = Math.min(100, Math.max(0, Number($('s3_us_asset_pct').value)||25)) / 100;
+    const cnBranchPct = Math.min(100, Math.max(0, Number($('s3_cn_branch_pct').value)||33.3333)) / 100;
+    const distDisc = Math.min(50, Math.max(0, Number($('s3_dist_disc').value)||16)) / 100;
+    const subOm = Math.min(30, Math.max(1, Number($('s3_sub_om').value)||5)) / 100;
+    const subFric = Math.max(0, Number($('s3_sub_fric').value)||30);
+    const repat = $('s3_repat').checked;
+
+    const gross = Math.max(0, rev - cogs);
+    const basePreTax = Math.max(0, gross - opex);
+
+    // Stage 1: Direct offshore export
+    const s1_pre = basePreTax;
+    const s1_us = 0;
+    const s1_lim = 0;
+    const s1_cn = s1_pre * cnRate;
+    const s1_totTax = s1_cn;
+    const s1_net = s1_pre - s1_totTax;
+
+    // Stage 2: Ohio pure assembly branch (no local contracting)
+    const s2_pre = basePreTax;
+    const s2_usGross = gross * usAssetPct;
+    const s2_usOpex = opex * usAssetPct;
+    const s2_usNet = Math.max(0, s2_usGross - s2_usOpex);
+    const s2_us = s2_usNet * usRate;
+    const s2_lim = s2_usNet * cnRate;
+    const s2_cred = Math.min(s2_us, s2_lim);
+    const s2_cn = Math.max(0, s2_pre * cnRate - s2_cred);
+    const s2_totTax = s2_us + s2_cn;
+    const s2_net = s2_pre - s2_totTax;
+
+    // Stage 3: Ohio branch also signs sales contracts (triggers 865(e)(2) + mismatch)
+    const s3_pre = basePreTax;
+    const s3_us = s3_pre * usRate; // 100% pulled into US ECI
+    const s3_cnRecFor = Math.round(s3_pre * cnBranchPct); // e.g. 600 out of 1800
+    const s3_lim = s3_cnRecFor * cnRate;
+    const s3_cred = Math.min(s3_us, s3_lim);
+    const s3_uncred = Math.max(0, s3_us - s3_cred);
+    const s3_cn = Math.max(0, s3_pre * cnRate - s3_cred);
+    const s3_totTax = s3_us + s3_cn;
+    const s3_net = s3_pre - s3_totTax;
+
+    // Stage 4: Independent US distributor buyout
+    const s4_marginGive = rev * distDisc;
+    const s4_kdGross = Math.max(0, gross - s4_marginGive);
+    const s4_kdOpex = opex * 0.25; // retains 25% channel liaison opex (50 out of 200)
+    const s4_pre = Math.max(0, s4_kdGross - s4_kdOpex);
+    const s4_us = 0;
+    const s4_lim = 0;
+    const s4_cn = s4_pre * cnRate;
+    const s4_totTax = s4_cn;
+    const s4_net = s4_pre - s4_totTax;
+
+    // Stage 5: Separate US sales subsidiary
+    const subOpProfit = rev * subOm; // e.g. 250
+    const subLocalOpex = opex * 0.75; // 150
+    const parentOpex = opex * 0.25; // 50
+    const subGrossMargin = subOpProfit + subLocalOpex; // 400
+    const transferPrice = rev - subGrossMargin; // 4600
+    const parentPreBeforeFric = Math.max(0, transferPrice - cogs - parentOpex); // 1550
+    // Friction split: assume sub bears half or deductible compliance fee (let's deduct 15 in US at 21% and 15 in CN at cnRate, or sub bears subFric at 21% tax shield)
+    const subNetPre = Math.max(0, subOpProfit - subFric);
+    const s5_pre = parentPreBeforeFric + subNetPre;
+    let s5_usCit = subNetPre * usRate;
+    let s5_usWht = 0;
+    let s5_cn = parentPreBeforeFric * cnRate;
+    let s5_lim = 0;
+    const subAfterCit = subNetPre - s5_usCit;
+    if (repat && subAfterCit > 0) {
+      s5_usWht = subAfterCit * 0.10; // 10% treaty dividend WHT
+      const grossUpDiv = subNetPre; // pre-tax profit underlying dividend
+      s5_lim = grossUpDiv * cnRate;
+      const totForTax = s5_usCit + s5_usWht;
+      const addCn = Math.max(0, s5_lim - totForTax);
+      s5_cn += addCn;
+    }
+    const s5_us = s5_usCit + s5_usWht;
+    const s5_totTax = s5_us + s5_cn;
+    const s5_net = s5_pre - s5_totTax;
+
+    const stages = [
+      {
+        name:'Stage 1: Pure Offshore Direct Export', pre:s1_pre, us:s1_us, lim:s1_lim, cn:s1_cn, tot:s1_totTax, net:s1_net, fric:0,
+        story:'<p><strong>Business Startup and Tax Implications</strong> Kangda completes all manufacturing processes in Hangzhou, with remote contracting, and delivery at Ningbo Port. In China, income is considered domestic if it occurs at the place of transaction. In the United States, 100% of income is considered foreign source if it is produced from self-produced inventory (tax rate in the US is 0). The group’s pre-tax profits ' + fmt(s1_pre) + ' × CNY 10,000, pay Chinese income tax ' + fmt(s1_cn) + ' × CNY 10,000, after-tax net cash flow ' + fmt(s1_net) + ' × CNY 10,000.</p><p><strong>Evolutionary impetus (Why move to stage two?)</strong> The entire process of transatlantic shipping takes up to 45 days. It is not possible to quickly complete the final assembly and debugging in Detroit, which limits the response time for deliveries. As a result, Kangda has to move the final assembly process to Ohio, USA.</p>'
+      },
+      {
+        name:'Phase Two: Ohio Pure Assembly Branch', pre:s2_pre, us:s2_us, lim:s2_lim, cn:s2_cn, tot:s2_totTax, net:s2_net, fric:0,
+        story:'<p><strong>Forwarding of production capacity and tax effects</strong> The Ohio branch is only responsible for final assembly testing (proportion of production assets) ' + fmt(usAssetPct*100) + '%), the quotation signing process is still carried out remotely by the Hangzhou headquarters. Only ' + fmt(s2_usNet) + ' The net income of units of CNY 10,000 belongs to the United States and is taxed in the US. ' + fmt(s2_us) + ' × CNY 10,000, foreign tax credit limit ' + fmt(s2_lim) + ' With a tax credit within units of CNY 10,000, the after-tax net cash flow of the group reaches ' + fmt(s2_net) + ' × CNY 10,000, the delivery period has been shortened to 10 days.</p><p><strong>Evolutionary impetus (Why face the temptation of stage three?)</strong> The procurement department of major North American customers requires on-site negotiations and immediate contract signing by the Ohio-based team. If the management decides to establish a sales signing team directly within the Ohio branch, it will trigger the next stage of source mismatch issues.</p>'
+      },
+      {
+        name:'Stage Three: Subsidiary Company Managing Local Contracts', pre:s3_pre, us:s3_us, lim:s3_lim, cn:s3_cn, tot:s3_totTax, net:s3_net, fric:0,
+        story:'<p><strong>The source mismatch trap in cross-border contracting</strong> Once the local team of the Ohio branch receives a contract, it immediately complies with IRC § 865(e)(2) regarding the jurisdiction of the American office. ' + fmt(s3_pre) + ' The full amount of units of CNY 10,000 net income is included in the 21% tax base in the United States, resulting in a sharp increase in taxes in the US. ' + fmt(s3_us) + ' × CNY 10,000. And the factory in Hangzhou is responsible for most of the core manufacturing processes. The Chinese tax authorities only recognize this. ' + fmt(s3_cnRecFor) + ' × CNY 10,000 refer to the income of overseas branches (foreign tax credit limit is only ' + fmt(s3_lim) + ' × CNY 10,000), resulting in a high amount in the current period <strong>' + fmt(s3_uncred) + ' × CNY 10,000</strong> in U.S. tax cannot be credited. Net after-tax cash flow falls to ' + fmt(s3_net) + ' × CNY 10,000.</p><p><strong>Evolutionary impetus (Why shift to stage four?)</strong> To cut off the connection between American offices and the profits generated in Hangzhou, Kangda first considered removing the right to sign contracts with branches, and instead allowing external independent American distributors to handle the distribution.</p>'
+      },
+      {
+        name:'Stage Four: Independent Distributors in the United States through purchase', pre:s4_pre, us:s4_us, lim:s4_lim, cn:s4_cn, tot:s4_totTax, net:s4_net, fric:Math.max(0, basePreTax - s4_pre),
+        story:'<p><strong>External Channel Isolation and Business Costs</strong> The products are resold by legally and economically independent American distributors at Ningbo Port. The distributors&#x27; offices do not belong to Kangda, and the American tax requirements are reset to zero. However, the distributors require the terminal sales figures to be cut off. ' + fmt(distDisc*100) + '% of the channel gross profit (' + fmt(s4_marginGive) + ' × CNY 10,000), even if some overseas marketing costs are omitted, Kangda\'s pre-tax profit will still be reduced to ' + fmt(s4_pre) + ' × CNY 10,000, after tax, the net cash flow remains only ' + fmt(s4_net) + ' × CNY 10,000.</p><p><strong>Evolutionary impetus (Why move to stage five?)</strong> External buyouts result in high channel premiums and the loss of control over end-vehicle manufacturers. This has prompted Kangda to switch to using independent legal subsidiaries within the group to achieve a win-win situation for tax isolation and channel control.</p>'
+      },
+      {
+        name:'Stage Five: Establish a separate sales subsidiary in the United States', pre:s5_pre, us:s5_us, lim:s5_lim, cn:s5_cn, tot:s5_totTax, net:s5_net, fric:subFric,
+        story:'<p><strong>Internal independent legal entity isolation scheme</strong> Register the independent legal entity &quot;Kangda American Sales Subsidiary&quot;, and the Hangzhou parent company will charge at the wholesale price that complies with the principle of independent transactions ' + fmt(transferPrice) + ' × CNY 10,000 are sold to the subsidiary offshore, and then the local team of the subsidiary handles the transaction. ' + fmt(rev) + ' × CNY 10,000. The offices of independent subsidiaries do not penetrate the parent company; the parent company ' + fmt(parentPreBeforeFric) + ' × CNY 10,000 manufacturing profits remain in China, exempt from US taxes. Subsidiaries only pay taxes on regular distribution profits (after deductions) ' + fmt(subFric) + ' After the friction between units of CNY 10,000 legal entities in maintenance and transfer pricing documentation, the after-tax net cash flow of the group reaches <strong>' + fmt(s5_net) + ' × CNY 10,000</strong>). </p><p><strong>Key areas for subsequent governance</strong> The source penetration risk is then translated into the compliance of transfer pricing for internal wholesale prices within the parent and subsidiary companies (see Chapters 19 to 21) and the allocation policy for the repatriation of subsidiary retained profits (see Chapter 22).</p>'
+      }
+    ];
+
+    const cur = stages[curStage];
+    $('stageStory').innerHTML = cur.story;
+    $('stageStepHint').textContent = `${cur.name} (stage ${(curStage+1)} of 5)`;
+    document.querySelectorAll('.stage-pill').forEach((b,idx)=>b.classList.toggle('active', idx===curStage));
+
+    $('o3_k_pre').textContent = `${fmt(cur.pre)} × 10,000`;
+    $('o3_k_us').textContent = `${fmt(cur.us)} × 10,000`;
+    $('o3_k_cn').textContent = `${fmt(cur.cn)} × 10,000`;
+    $('o3_k_net').textContent = `${fmt(cur.net)} × 10,000`;
+
+    const maxScale = Math.max(basePreTax, 1);
+    $('o3_bars').innerHTML = stages.map((st, idx)=>{
+      const wNet = Math.max(0, (st.net / maxScale) * 100);
+      const wCn = Math.max(0, (st.cn / maxScale) * 100);
+      const wUs = Math.max(0, (st.us / maxScale) * 100);
+      const wFric = Math.max(0, (st.fric / maxScale) * 100);
+      const bold = idx === curStage ? 'font-weight:700;color:var(--accent)' : '';
+      return '<div class="barrow">' +
+        '<span style="'+bold+'">' + st.name.replace(' ',' · ') + '</span>' +
+        '<div class="bartrack">' +
+          '<div style="background:var(--c-cash);width:'+wNet+' “%title=After-tax net cash flow” '+fmt(st.net)+'"></div>' +
+          '<div style="background:var(--c-cn);width:'+wCn+' “%title=“China Tax” '+fmt(st.cn)+'"></div>' +
+          '<div style="background:var(--c-us);width:'+wUs+' “%title=American Taxation” '+fmt(st.us)+'"></div>' +
+          '<div style="background:var(--c-fric);width:'+wFric+' “%title="Gross profit transfer or compliance friction” '+fmt(st.fric)+'"></div>' +
+        '</div>' +
+        '<span style="text-align:right;'+bold+'">' + fmt(st.net) + ' × 10,000</span>' +
+      '</div>';
+    }).join('');
+
+    $('o3_tbody').innerHTML = stages.map((st, idx)=>{
+      const cls = idx === curStage ? ' class="hl key"' : '';
+      return '<tr'+cls+'>' +
+        '<td>' + st.name + '</td>' +
+        '<td>' + fmt(st.pre) + '</td>' +
+        '<td>' + fmt(st.us) + '</td>' +
+        '<td>' + fmt(st.lim) + '</td>' +
+        '<td>' + fmt(st.cn) + '</td>' +
+        '<td>' + fmt(st.tot) + '</td>' +
+        '<td>' + fmt(st.net) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.querySelectorAll('.stage-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      curStage = Number(btn.dataset.st)||0;
+      calcT3();
+    });
+  });
+  $('prevStageBtn').addEventListener('click', ()=>{ curStage = (curStage + 4) % 5; calcT3(); });
+  $('nextStageBtn').addEventListener('click', ()=>{ curStage = (curStage + 1) % 5; calcT3(); });
+
+  ['s3_rev','s3_cogs','s3_opex','s3_cn_rate','s3_us_asset_pct','s3_cn_branch_pct','s3_dist_disc','s3_sub_om','s3_sub_fric','s3_repat'].forEach(id=>{
+    $(id).addEventListener('input', calcT3);
+    $(id).addEventListener('change', calcT3);
+  });
+
+  calcT1();
+  calcT2();
+  calcT3();
+})();
+</script>
+</body>
+</html>

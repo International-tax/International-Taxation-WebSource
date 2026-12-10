@@ -4,13 +4,13 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { runtime } from './runtime.mjs';
 
-const { mf, admin } = await runtime(8787);
-const server = spawn('python3', ['-u', '-m', 'http.server', '8000', '--bind', '127.0.0.1'], { cwd: '..', stdio: ['ignore', 'pipe', 'ignore'] });
+const { mf, admin } = await runtime(8787, ['http://127.0.0.1:8019']);
+const server = spawn('python3', ['-u', '-m', 'http.server', '8019', '--bind', '127.0.0.1'], { cwd: '..', stdio: ['ignore', 'pipe', 'ignore'] });
 const serverReady = once(server.stdout, 'data');
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors = [];
 const track = page => page.on('pageerror', error => errors.push(error.message));
-const url = 'http://127.0.0.1:8000';
+const url = 'http://127.0.0.1:8019';
 try {
   await serverReady;
   const author = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -18,9 +18,9 @@ try {
   track(page);
   await page.goto(url + '/cn/chapter-3.html');
   await page.locator('.review-launch').waitFor();
-  await page.locator('#homeRate').fill('30');
-  await page.locator('#homeRate').dispatchEvent('input');
-  await page.locator('#credit-formula').evaluate(node => {
+  await page.locator('#a_tcn').fill('30');
+  await page.locator('#a_tcn').dispatchEvent('input');
+  await page.locator('#a_tbl').evaluate(node => {
     const range = document.createRange();
     range.selectNodeContents(node);
     getSelection().removeAllRanges();
@@ -41,13 +41,13 @@ try {
   await page.locator('.review-launch').click();
   await page.getByRole('button', { name: '编辑', exact: true }).waitFor();
   await page.getByRole('button', { name: '关闭', exact: true }).click();
-  await page.locator('#homeRate').fill('25');
-  await page.locator('#homeRate').dispatchEvent('input');
+  await page.locator('#a_tcn').fill('25');
+  await page.locator('#a_tcn').dispatchEvent('input');
   await page.locator('.review-launch').click();
   await page.locator('.review-target-link').click();
   await page.getByRole('button', { name: '恢复评论时的参数' }).click();
-  assert.equal(await page.locator('#homeRate').inputValue(), '30');
-  assert.equal(await page.locator('#credit-formula.review-highlight').count(), 1);
+  assert.equal(await page.locator('#a_tcn').inputValue(), '30');
+  assert.equal(await page.locator('#a_tbl.review-highlight').count(), 1);
 
   const visitor = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const other = await visitor.newPage();
@@ -79,23 +79,23 @@ try {
   assert.equal(JSON.parse(Buffer.concat(buffers).toString()).comments.length, 2);
 
   await page.getByRole('button', { name: '选择组件' }).click();
-  await page.locator('#method-bars').click({ position: { x: 5, y: 5 } });
+  await page.locator('#a_tbl').click({ position: { x: 5, y: 5 } });
   await page.locator('#review-body').fill('验证组件选择与评论。');
   await page.locator('.review-composer button[type="submit"]').click();
   await page.getByText('评论已保存。', { exact: true }).waitFor();
   assert.equal(await page.locator('.review-thread').count(), 2);
   await page.getByRole('button', { name: '关闭', exact: true }).click();
-  await page.locator('#neutrality-tab').click();
+  await page.locator('nav [data-tab="t2"]').click();
   await page.locator('.review-launch').click();
   await page.getByRole('button', { name: '选择组件' }).click();
-  await page.locator('#neutrality-heading').click();
+  await page.locator('#b_tbl').click();
   await page.locator('#review-body').fill('验证标签页中的组件定位。');
   await page.locator('.review-composer button[type="submit"]').click();
   await page.getByText('评论已保存。', { exact: true }).waitFor();
   const tabId = await page.locator('.review-thread').first().getAttribute('data-comment-id');
   await page.goto(url + '/cn/chapter-3.html?comment=' + tabId);
-  await page.locator('#neutrality-heading.review-highlight').waitFor();
-  assert.equal(await page.locator('#neutrality-tab').getAttribute('aria-selected'), 'true');
+  await page.locator('#b_tbl.review-highlight').waitFor();
+  assert.equal(await page.locator('nav [data-tab="t2"]').evaluate(button => button.classList.contains('on')), true);
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const phone = await mobile.newPage();
@@ -115,14 +115,14 @@ try {
   await phone.locator('.review-empty').waitFor();
   await phone.close();
 
-  const filenames = ['index', 'chapter-1', 'chapter-1-cases', 'chapter-1-profit', 'chapter-2', 'chapter-3', 'chapter-4', 'chapter-5', 'chapter-5-source', 'chapter-6', 'chapter-7'];
+  const filenames = ['index', ...Array.from({ length: 12 }, (_, i) => `chapter-${i + 1}`)];
   for (const language of ['cn', 'en']) for (const filename of filenames) {
     await page.goto(`${url}/${language}/${filename}.html`, { waitUntil: 'domcontentloaded' });
     await page.locator('.review-launch').waitFor();
     assert.equal(await page.locator('.review-panel').count(), 1);
   }
   assert.deepEqual(errors, []);
-  console.log('通过：22 个页面入口、文字选区、组件选择、跨浏览器权限、编辑回复、管理员、状态、导出、参数恢复、标签页定位、手机提交删除及页面宽度。');
+  console.log('通过：26 个页面入口、文字选区、组件选择、跨浏览器权限、编辑回复、管理员、状态、导出、参数恢复、标签页定位、手机提交删除及页面宽度。');
 } finally {
   await browser.close();
   server.kill();

@@ -1,85 +1,530 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Allocate cross-border service compensation by workdays with a linked calendar and source bar." />
-    <title>Cross-border Service Compensation Allocation | International Taxation</title>
-    <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../assets/css/learning.css" />
-    <link rel="stylesheet" href="../assets/css/simulator.css" />
-    <link rel="stylesheet" href="../assets/css/chapter-6.css" />
-    <link rel="stylesheet" href="../assets/css/bilingual.css" />
-    <link rel="stylesheet" href="../assets/css/pixel.css" />
-    <link rel="stylesheet" href="../assets/css/pixel-transactions.css" />
-    <script defer src="../assets/js/pixel.js"></script>
-    <script defer src="../assets/js/pixel-transactions.js"></script>
-    <script defer src="../assets/js/catalog.js"></script>
-    <script defer src="../assets/js/catalog-view.js"></script>
-    <script defer src="chapter-6.js"></script>
-    <script defer src="../assets/js/learning.js"></script>
-    <link rel="icon" type="image/svg+xml" href="../assets/images/coin.svg" />
-  </head>
-  <body class="learning simulator-page chapter-6" data-tool-id="labor">
-    <header class="site-header">
-      <a class="brand" href="index.html">International Taxation <span>WebSource</span></a>
-      <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#chapters">Simulator catalog</a>
-        <a class="language-switch" href="../cn/chapter-6.html" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese">中文</a>
-      </nav>
-    </header>
-    <main class="page-wrap">
-      <section class="chapter-hero">
-        <div>
-          <p class="eyebrow">APPLIED CASES / TEXTBOOK CHAPTER 6</p>
-          <h1>Cross-border Service Compensation Allocation</h1>
-        </div>
-        <div class="pixel-scene" data-pixel-scene="labor" data-label-person="Cross-border worker" data-label-place-a="Home country" data-label-place-b="Abroad" data-label-amount="Service fees" role="img" aria-label="A cross-border worker performing services at home and abroad for pay"></div>
-      </section>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 · Corporate tax residence and inversions</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row:last-child{border-bottom:none}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+input[type=number],select{width:150px;max-width:48vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+input[type=range]{width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.skip{opacity:.55}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.meter{position:relative;height:30px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.meter .zone{position:absolute;top:0;bottom:0}
+.meter .mark{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.meter .lbl{position:absolute;top:5px;font-size:11px;color:var(--muted)}
+.bars .bar{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bars .track{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bars .fill{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.bars .fill.lo{background:var(--bad)}
+.bars .gate{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:25%}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-6.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 6 · Corporate tax residence and inversions</h1>
+  <p>Apply China’s Circular 82, test the U.S. ownership thresholds under IRC § 7874, and compare the costs of moving a headquarters.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll">Reset to textbook example</button>
+    <button class="btn" id="themeBtn">Toggle theme</button>
+  </div>
+</header>
 
-      <nav class="tool-context" data-tool-context aria-label="Related foundations"></nav>
-      <button class="parameter-toggle button" type="button" aria-expanded="false" aria-controls="scenario">Adjust inputs <span aria-hidden="true">＋</span></button>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">Chinese corporate residence and Circular 82</button>
+  <button role="tab" aria-selected="false" data-tab="t2">Section 7874 ownership thresholds</button>
+  <button role="tab" aria-selected="false" data-tab="t3">Acquisitions and headquarters location</button>
+</nav>
 
-      <div class="workspace">
-        <form class="panel parameter-panel" id="scenario" novalidate>
-          <section id="controlsWork" aria-labelledby="work-controls-title">
-            <p class="eyebrow">ANNUAL SERVICES</p>
-            <h2 id="work-controls-title">Pay and workdays</h2>
-            <div class="field"><label for="salary">Total compensation (CNY)</label><input id="salary" type="number" min="0" step="1000" value="480000" required /></div>
-            <div class="field"><label for="totalDays">Total service days <output id="totalDaysOut" for="totalDays">240 days</output></label><input id="totalDays" type="range" min="1" max="365" step="1" value="240" /></div>
-            <div class="field"><label for="domesticDays">Home-country service days <output id="domesticDaysOut" for="domesticDays">90 days</output></label><input id="domesticDays" type="range" min="0" max="240" step="1" value="90" /></div>
-            <p class="input-help">“Home” follows the sourcing rule being applied. All remaining service days are foreign.</p>
-          </section>
-          <p id="form-error" class="sim-error" role="alert" hidden></p>
-          <div class="reset-row"><button class="button" type="reset">Reset inputs ↺</button></div>
-        </form>
-
-        <div class="results-column">
-          <section class="panel result-panel" id="workPanel" aria-labelledby="work-title">
-            <div class="section-heading"><div><p class="eyebrow">WORKDAY ALLOCATION</p><h2 id="work-title">Pay follows where the service days occur</h2></div></div>
-            <div class="sim-metrics work-metrics">
-              <div class="sim-metric"><span>Home-source compensation</span><strong id="domesticIncome">—</strong></div>
-              <div class="sim-metric"><span>Foreign-source compensation</span><strong id="foreignIncome">—</strong></div>
-              <div class="sim-metric"><span>Foreign-source share</span><strong id="foreignPct">—</strong></div>
-            </div>
-            <section class="visual-section" aria-labelledby="calendar-title">
-              <div class="section-heading"><h3 id="calendar-title">Workday calendar band</h3><p id="calendar-summary">—</p></div>
-              <div id="calendar-band" class="calendar-band" role="img" aria-label="Home and foreign workday percentages"></div>
-              <div class="calendar-key"><span><i class="domestic-key"></i>Home services</span><span><i class="foreign-key"></i>Foreign services</span></div>
-            </section>
-            <section class="visual-section" aria-labelledby="work-source-title">
-              <div class="section-heading"><h3 id="work-source-title">Compensation source bar</h3><p>Total × local workdays ÷ all workdays</p></div>
-              <div id="work-source-bar" class="work-source-bar" role="img" aria-label="Home and foreign compensation source percentages"><span id="domesticBar" class="domestic-part"></span><span id="foreignBar" class="foreign-part"></span></div>
-              <div id="work-source-labels" class="work-source-labels"></div>
-              <p id="workFormula" class="sim-formula"></p>
-            </section>
-            <p class="sim-note">This step only allocates source. Final taxation also depends on residence, source-country law, treaty short-term employment rules and the residence country’s credit.</p>
-            <p class="chapter-next"><a href="chapter-1.html">Continue with the Jordan credit calculation →</a></p>
-          </section>
-        </div>
+<main>
+<!-- 工作台一 -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div class="card">
+      <h2>Corporate Facts</h2>
+      <div class="presets">
+        <button class="btn" data-p1="kangda">Kangda Asia-Pacific Holdings (default from the textbook)</button>
+        <button class="btn" data-p1="kangdaSub">Kangda Asia-Pacific Holdings (with local presence)</button>
+        <button class="btn" data-p1="xinghai">Xinghai Technology (founded in Delaware)</button>
+        <button class="btn" data-p1="xinghaiKY">Xinghai Technology (established in Cayman Islands)</button>
+        <button class="btn" data-p1="cmcc">Hong Kong-registered Chinese-controlled listed companies</button>
       </div>
-      <nav class="sequence-nav" data-sequence-nav aria-label="Learning sequence"></nav>
-    </main>
-  </body>
+      <label class="row"><span>Home country</span>
+        <select id="inc">
+          <option value="cn">Within China (Mainland)</option>
+          <option value="hk">Hong Kong Special Administrative Region of China</option>
+          <option value="sg">Singapore</option>
+          <option value="ky">Cayman Islands</option>
+          <option value="de">Delaware, United States</option>
+        </select></label>
+      <label class="row"><span>Main holding investors</span>
+        <select id="holder">
+          <option value="cnent">Enterprises or enterprise groups within China</option>
+          <option value="cnind">Chinese natural persons</option>
+          <option value="foreign">Foreign investors</option>
+        </select></label>
+      <h3>Four conditions for Circular 82 (must be met simultaneously)</h3>
+      <label class="check"><input type="checkbox" id="c1"><span>The main locations of the senior management and senior management departments are within China.<small>Senior executives&#x27; permanent offices, daily approval processes, and reporting chains</small></span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>Financial decisions and personnel decisions are made or approved by domestic institutions or individuals.<small>Loans, financing, risk management, appointments and salaries</small></span></label>
+      <label class="check"><input type="checkbox" id="c3"><span>The main assets, accounting books, company seal, and minutes of the board of directors and shareholders&#x27; meetings are located or stored within the territory of the country.<small>Accounting system, location of official seal storage, location of minutes archiving</small></span></label>
+      <label class="check"><input type="checkbox" id="c4"><span>Half or more of the directors or senior management personnel with voting rights reside within the country<small>Automatically determined based on the number of directors below; can also be selected manually.</small></span></label>
+      <label class="row"><span>Total number of directors or senior management members with the right to vote</span><input type="number" id="dirTotal" min="1" step="1"></label>
+      <label class="row"><span>The number of people who often reside within China</span><input type="number" id="dirCN" min="0" step="1"></label>
+      <h3>Case-by-case judgment when Circular 82 is not applicable</h3>
+      <label class="check"><input type="checkbox" id="overall"><span>Domestic institutions implement substantial and comprehensive management and control over production and operations, personnel, accounting, and assets.<small>Article 4 of the &quot;Implementation Regulations of the Enterprise Income Tax Law&quot;: When the main investors are not enterprises located within China</small></span></label>
+      <h3>Income this year (CNY 10,000)</h3>
+      <label class="row"><span>Dividends received from European subsidiaries</span><input type="number" id="euDiv" min="0" step="10"></label>
+      <label class="row"><span>The dividend tax already paid overseas</span><input type="number" id="euTax" min="0" step="1"></label>
+      <label class="row"><span>Dividends received from subsidiaries within China</span><input type="number" id="cnDiv" min="0" step="10"></label>
+      <label class="row"><span>Dividends distributed to non-resident shareholders abroad</span><input type="number" id="outDiv" min="0" step="10"></label>
+      <button class="btn" data-reset="t1" style="margin-top:10px">Reset this example</button>
+    </div>
+    <div class="card">
+      <h2>Decision Result</h2>
+      <div id="r1verdict"></div>
+      <ul class="steps" id="r1steps"></ul>
+      <h3>Units of CNY 10,000 in China this year</h3>
+      <table id="r1table"></table>
+      <div id="r1us"></div>
+      <p class="note">The tax rate is set according to the tax regulations. The general tax rate for resident enterprises is 25%, while the withholding tax on dividends for non-resident enterprises is 10%. Agreements or arrangements may reduce the actual tax rate. The tax credits from foreign countries are calculated in a simplified manner, with a limit of 25% of the foreign income. Whether a company is considered a resident enterprise is ultimately determined by the competent tax authorities based on all relevant facts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 工作台二 -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div class="card">
+      <h2>Transaction facts</h2>
+      <div class="presets">
+        <button class="btn" data-p2="t64">Table 6-4: 1,000 shares example</button>
+        <button class="btn" data-p2="sba25">Substantive operation 25% boundary</button>
+        <button class="btn" data-p2="ex1">Self-test Question 3: Scenario 1</button>
+        <button class="btn" data-p2="ex3">Self-test Question 3: Scenario 3</button>
+        <button class="btn" data-p2="bk">Hamburger King—Tim Hortons (2014)</button>
+        <button class="btn" data-p2="tyco">Tektron—ADT (1997)</button>
+      </div>
+      <label class="row"><span>Year of transaction completion</span><input type="number" id="year" min="1980" max="2030" step="1"></label>
+      <label class="check"><input type="checkbox" id="acq"><span>A foreign company acquires, directly or indirectly, substantially all of the assets of a U.S. company in accordance with the plan<small>Step 1: Acquisition conditions</small></span></label>
+      <label class="check"><input type="checkbox" id="taxres"><span>The new foreign parent company is a tax resident of the country where it is established.<small>Exception to the principle of substantial business activities</small></span></label>
+      <h3>Step 2: Expand the share of related parties in the new parent company&#x27;s home country (%)</h3>
+      <label class="row"><span>Number of employees</span><input type="number" id="s1" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>Total Employee Compensation</span><input type="number" id="s2" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>Value of tangible assets</span><input type="number" id="s3" min="0" max="100" step="0.1"></label>
+      <label class="row"><span>Operating Income</span><input type="number" id="s4" min="0" max="100" step="0.1"></label>
+      <h3>Step 3: Continuing the shareholding ratio</h3>
+      <label class="row"><span>Adjusted total share capital of the new parent company</span><input type="number" id="totSh" min="1" step="1"></label>
+      <label class="row"><span>The original American shareholder’s shares obtained from the original holding (based on voting rights)</span><input type="number" id="vSh" min="0" step="1"></label>
+      <label class="row"><span>The original American shareholder’s shares obtained from the original holding (by value)</span><input type="number" id="valSh" min="0" step="1"></label>
+      <input type="range" id="slider" min="0" max="100" step="0.1" aria-label="Quickly adjust the continued shareholding ratio">
+      <p class="note">Dragging the slider will set both voting rights and value at the same proportion.</p>
+      <button class="btn" data-reset="t2" style="margin-top:6px">Reset this example</button>
+    </div>
+    <div class="card">
+      <h2>Decision Result</h2>
+      <div id="r2verdict"></div>
+      <div class="meter" id="meter">
+        <div class="zone" style="left:0;width:60%;background:var(--ok-soft)"></div>
+        <div class="zone" style="left:60%;width:20%;background:var(--warn-soft)"></div>
+        <div class="zone" style="left:80%;width:20%;background:var(--bad-soft)"></div>
+        <span class="lbl" style="left:4px">Not triggered</span>
+        <span class="lbl" style="left:61%">Restricted inversion</span>
+        <span class="lbl" style="left:81%">Considered as a domestic company</span>
+        <div class="mark" id="mark"></div>
+      </div>
+      <p class="note" style="margin-top:0">The scale ranges from 0% to 100%, with the dividing points being 60% and 80%. The ranking is based on the higher of the two criteria: voting rights and value.</p>
+      <ul class="steps" id="r2steps"></ul>
+      <h3>Four items × 25% test</h3>
+      <div class="bars" id="bars"></div>
+      <div id="r2extra"></div>
+      <p class="note">This worksheet only demonstrates the judgment framework of Section 7874. Actual transactions must also comply with the regulations of the Ministry of Finance, including the exclusion of certain shares, the determination of the measurement period, and the review of rules such as Section 367, interest deduction restrictions, and transfer pricing. The ratios provided by Burger King are illustrative; public documents only confirm that the expected percentage should be less than 80%, and it must meet the four 25% tests. Approximately 64% of the figures in TEC&#x27;s projections come from the 2004 proxy statement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 工作台三 -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div class="card">
+      <h2>Scheme parameters</h2>
+      <div class="presets">
+        <button class="btn" data-p3="base">Default example in the textbook</button>
+        <button class="btn" data-p3="k3600">Non-tax costs have risen to units of CNY 10,000</button>
+        <button class="btn" data-p3="zero">relocate to a jurisdiction with zero tax rate</button>
+        <button class="btn" data-p3="old35">The Era of a 35% Tax Rate</button>
+      </div>
+      <h3>All tax burdens</h3>
+      <label class="row"><span>Group&#x27;s annual taxable profit (CNY 10,000)</span><input type="number" id="P" min="0" step="1000"></label>
+      <label class="row"><span>Tax rate in the home country (%)</span><input type="number" id="tHome" min="0" max="60" step="0.5"></label>
+      <label class="row"><span>Effective tax rate after migration (%)</span><input type="number" id="tNew" min="0" max="60" step="0.5"></label>
+      <label class="check"><input type="checkbox" id="floor"><span>Applicable 15% Global Minimum Tax<small>When the tax rate after the transfer is lower than 15%, it will be calculated at 15%. This information is covered in Chapter 21.</small></span></label>
+      <label class="row"><span>Tax-saving period (years)</span><input type="number" id="n" min="1" max="40" step="1"></label>
+      <label class="row"><span>Discount rate (%)</span><input type="number" id="r" min="0" max="30" step="0.5"></label>
+      <h3>All parties involved: one-time cost (CNY 10,000)</h3>
+      <label class="row"><span>Taxable shareholders&#x27; prepaid capital gains tax</span><input type="number" id="c1x" min="0" step="500"></label>
+      <label class="row"><span>Transaction premium, exit tax, and intermediary fees</span><input type="number" id="c2x" min="0" step="500"></label>
+      <h3>All costs, annual non-tax costs (CNY 10,000)</h3>
+      <label class="row"><span>Reputation and Political Risk</span><input type="number" id="k1" min="0" step="100"></label>
+      <label class="row"><span>Corporate Governance and Capital Market Costs</span><input type="number" id="k2" min="0" step="100"></label>
+      <label class="row"><span>Personnel and Management: Substantive Costs</span><input type="number" id="k3" min="0" step="100"></label>
+      <button class="btn" data-reset="t3" style="margin-top:10px">Reset this example</button>
+    </div>
+    <div class="card">
+      <h2>Net Present Value Comparison</h2>
+      <div id="r3verdict"></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Annual explicit tax savings S</div><div class="v" id="kS"></div></div>
+        <div class="kpi"><div class="k">Annuity present value factor</div><div class="v" id="kA"></div></div>
+        <div class="kpi"><div class="k">Net Present Value</div><div class="v" id="kN"></div></div>
+      </div>
+      <table id="r3table"></table>
+      <h3>Present value of net earnings when non-tax costs change annually</h3>
+      <svg id="chart" viewBox="0 0 520 220" width="100%" role="img" aria-label="The line graph showing the change in net present value with respect to annual non-tax costs"></svg>
+      <p class="note">The formula for Net Present Value is: Net Present Value = (S − K) × Present Value Factor of Annuity − C. S represents the annual tax savings, K represents the total non-tax costs for each year, and C represents the total one-time costs. When compared with the scenario remaining in the home country, the Net Present Value is zero.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Single-file offline execution, without relying on any external resources. The numbers are for educational purposes only and do not constitute tax advice for any enterprise.</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(x, d){ d = (d === undefined) ? 1 : d; if(!isFinite(x)) return '—'; return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+  var num = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+
+  /* 主题与标签页 */
+  $('themeBtn').addEventListener('click', function(){
+    var root = document.documentElement;
+    var dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+  var tabs = document.querySelectorAll('nav.tabs button');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('active', s.id === b.dataset.tab); });
+    try{ localStorage.setItem('ch6opus_tab', b.dataset.tab); }catch(e){}
+  }); });
+  try{ var saved = localStorage.getItem('ch6opus_tab'); if(saved){ var tb = document.querySelector('nav.tabs button[data-tab="'+saved+'"]'); if(tb) tb.click(); } }catch(e){}
+
+  function apply(obj){
+    Object.keys(obj).forEach(function(k){ var el = $(k); if(!el) return; if(el.type === 'checkbox') el.checked = !!obj[k]; else el.value = obj[k]; });
+  }
+
+  /* ---------- 工作台一 ---------- */
+  var P1 = {
+    kangda:    {inc:'hk', holder:'cnent', c1:1,c2:1,c3:1,c4:1, dirTotal:3, dirCN:3, overall:1, euDiv:1000, euTax:50, cnDiv:0, outDiv:0},
+    kangdaSub: {inc:'hk', holder:'cnent', c1:0,c2:0,c3:0,c4:0, dirTotal:5, dirCN:2, overall:0, euDiv:1000, euTax:50, cnDiv:0, outDiv:0},
+    xinghai:   {inc:'de', holder:'cnind', c1:1,c2:1,c3:1,c4:1, dirTotal:5, dirCN:4, overall:1, euDiv:0, euTax:0, cnDiv:500, outDiv:300},
+    xinghaiKY: {inc:'ky', holder:'cnind', c1:1,c2:1,c3:1,c4:1, dirTotal:5, dirCN:4, overall:1, euDiv:0, euTax:0, cnDiv:500, outDiv:300},
+    cmcc:      {inc:'hk', holder:'cnent', c1:1,c2:1,c3:1,c4:1, dirTotal:9, dirCN:6, overall:1, euDiv:0, euTax:0, cnDiv:10000, outDiv:4000}
+  };
+  var incName = {cn:'Within China (Mainland)', hk:'Hong Kong Special Administrative Region of China', sg:'Singapore', ky:'Cayman Islands', de:'Delaware, United States'};
+
+  function syncC4(){
+    var t = num('dirTotal'), c = num('dirCN');
+    if(t > 0) $('c4').checked = (c * 2 >= t);
+  }
+  ['dirTotal','dirCN'].forEach(function(id){ $(id).addEventListener('input', function(){ syncC4(); calc1(); }); });
+
+  function calc1(){
+    var inc = $('inc').value, holder = $('holder').value;
+    var cs = [$('c1').checked,$('c2').checked,$('c3').checked,$('c4').checked];
+    var all4 = cs.every(Boolean), met = cs.filter(Boolean).length;
+    var steps = [], resident = false, basis = '';
+    if(inc === 'cn'){
+      resident = true; basis = 'Established in accordance with the law within the territory of China';
+      steps.push(['pass','First path: Establishment of the location','Established in China in accordance with the law, directly recognized as a resident enterprise, no need to consider the place of management.']);
+    } else {
+      steps.push(['fail','First path: Establishment of the location',`Incorporated under the laws of ${incName[inc]}. The domestic incorporation test fails. Assess the place of effective management.`]);
+      if(holder === 'cnent'){
+        steps.push(['pass','Target Audience','The main controlling investors are domestic enterprises or enterprise groups in China. These companies are Chinese-funded controlled enterprises with overseas registrations. They meet the four conditions stipulated in Circular 82.']);
+        if(all4){ resident = true; basis = 'Four conditions in the document No. 82 must be met simultaneously';
+          steps.push(['pass','Four conditions for Circular 82','If all four conditions are met, it is determined that the place of effective management is within China.']);
+        } else {
+          steps.push(['fail','Four conditions for Circular 82',`${met} of the four conditions are met. Circular 82 requires all four for a residence finding under this test.`]);
+          if($('overall').checked){
+            steps.push(['pass','Supplementary judgment','Although the four conditions are not met simultaneously, if substantial and comprehensive management within the territory has been selected, the tax authorities may still determine the case based on Article 4 of the implementing regulations. It is necessary to retain the evidence.']);
+          }
+        }
+      } else {
+        steps.push(['skip','Target Audience','The main controlling investors are not domestic Chinese enterprises. Circular 82 does not apply directly; it is determined on a case-by-case basis in accordance with Article 4 of the implementing regulations.']);
+        if($('overall').checked){ resident = true; basis = 'Article 4 of the Implementation Regulations: Substantive comprehensive management within the territory';
+          steps.push(['pass','Case-by-case judgment','The place of effective management is recognized as the actual management entity within China.']);
+        } else {
+          steps.push(['fail','Case-by-case judgment','No substantial comprehensive management within the territory is demonstrated, and thus it is not considered a Chinese resident enterprise.']);
+        }
+      }
+    }
+    var risk = (!resident && inc !== 'cn' && holder === 'cnent' && $('overall').checked);
+    var v = $('r1verdict');
+    if(resident){ v.className = 'verdict v-bad'; v.innerHTML = 'Determined as a Chinese resident enterprise<small>Based on '+basis+'. All income, both within and outside China, is subject to taxation in China.</small>'; }
+    else if(risk){ v.className = 'verdict v-warn'; v.innerHTML = 'Not recognized in accordance with Circular 82, but there is a risk of individual case recognition.<small>Even if the four conditions are not met simultaneously, the fact of substantial management within the territory may still attract the attention of tax authorities.</small>'; }
+    else { v.className = 'verdict v-ok'; v.innerHTML = 'Not constituting a Chinese resident enterprise<small>For non-resident enterprises, taxation is only applicable to income originating in China.</small>'; }
+    $('r1steps').innerHTML = steps.map(function(s){ return '<li class="'+s[0]+'"><b>'+s[1]+'</b><br>'+s[2]+'</li>'; }).join('');
+
+    var eu = num('euDiv'), euT = num('euTax'), cn = num('cnDiv'), out = num('outDiv');
+    var rows = [];
+    if(resident){
+      var lim = eu*0.25, credit = Math.min(euT, lim), euCN = Math.max(0, lim - credit);
+      rows.push([`The European subsidiary’s dividend enters China’s tax base. Tax before credits = 25% × ${fmt(eu,0)}`, fmt(lim)]);
+      rows.push(['Less tax credits already paid overseas (with a limit as the upper bound)', '−'+fmt(credit)]);
+      rows.push(['European dividends to be paid in China this year', fmt(euCN)]);
+      rows.push(['Dividends from domestic subsidiaries are exempt from taxation between resident enterprises.', fmt(0)]);
+      rows.push(['Distribution of dividends to non-resident shareholders abroad. Source: China. 10% is subject to withholding.', fmt(out*0.10)]);
+      rows.push(['<b>Total taxes in China for this year</b>', '<b>'+fmt(euCN + out*0.10)+'</b>']);
+    } else {
+      rows.push(['European subsidiary dividends, income from foreign companies, not included in the Chinese tax base for the current year', fmt(0)]);
+      rows.push(['Domestic subsidiary distributes dividends to it. Non-resident enterprise: 10% withholding income tax', fmt(cn*0.10)]);
+      rows.push(['Distributing dividends to overseas shareholders does not constitute income of Chinese origin', fmt(0)]);
+      rows.push(['<b>Total taxes in China for this year</b>', '<b>'+fmt(cn*0.10)+'</b>']);
+    }
+    $('r1table').innerHTML = '<tr><th>Project</th><th style="text-align:right">Amount</th></tr>' + rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>'; }).join('');
+
+    var us = $('r1us'), html = '';
+    if(inc === 'de'){
+      html = resident
+        ? '<div class="verdict v-warn" style="margin-top:12px">Dual-resident company between China and the US<small>In the United States, companies are recognized as domestic corporations based on their location, while in China, they are recognized as resident enterprises. The application of the Sino-US Tax Agreement requires consultation between the competent authorities of both countries, according to Article 4, Paragraph 3. If no agreement is reached, the parties do not enjoy the benefits provided by the Agreement.</small></div>'
+        : '<div class="verdict v-info" style="margin-top:12px">U.S. domestic companies<small>In the United States, a company is considered domestic based on its location of establishment, regardless of the place of management.</small></div>';
+    } else if(inc === 'hk' || inc === 'sg'){
+      html = '<div class="verdict v-info" style="margin-top:12px">'+(resident?`Potential dual residence involving ${incName[inc]}`:'The status of local residents will be determined separately.')+'<small>The United States considers them as foreign companies. '+(inc==='sg'?'In Singapore, it is important to check whether the control and management mechanisms are implemented locally.':'When applying for a Hong Kong resident identity card, it is necessary to prove that the overseas company is usually managed or controlled in Hong Kong. The establishment of a company in Hong Kong may also be affected by the tie-breaker rules stipulated in the agreements.')+'</small></div>';
+    } else if(inc === 'ky'){
+      html = '<div class="verdict v-info" style="margin-top:12px">The United States considers it a foreign company.<small>After changing the establishment location to Cayman, the determination in the United States will change accordingly, while the determination in China remains unaffected.</small></div>';
+    }
+    us.innerHTML = html;
+  }
+
+  /* ---------- 工作台二 ---------- */
+  var P2 = {
+    t64:  {year:2026, acq:1, taxres:1, s1:10, s2:10, s3:10, s4:10, totSh:1000, vSh:799, valSh:799},
+    sba25:{year:2026, acq:1, taxres:1, s1:28, s2:26, s3:27, s4:24.9, totSh:1000, vSh:800, valSh:800},
+    ex1:  {year:2026, acq:1, taxres:1, s1:30, s2:28, s3:26, s4:24, totSh:20000000, vSh:16200000, valSh:16200000},
+    ex3:  {year:2026, acq:1, taxres:1, s1:30, s2:28, s3:26, s4:24, totSh:20000000, vSh:13000000, valSh:13000000},
+    bk:   {year:2014, acq:1, taxres:1, s1:30, s2:30, s3:30, s4:30, totSh:1000, vSh:700, valSh:700},
+    tyco: {year:1997, acq:1, taxres:0, s1:5, s2:5, s3:5, s4:5, totSh:1000, vSh:640, valSh:640}
+  };
+  $('slider').addEventListener('input', function(){
+    var t = num('totSh'); var s = Math.round(t * parseFloat(this.value) / 100);
+    $('vSh').value = s; $('valSh').value = s; calc2();
+  });
+
+  function calc2(){
+    var yr = num('year'), acq = $('acq').checked, res = $('taxres').checked;
+    var s = [num('s1'),num('s2'),num('s3'),num('s4')];
+    var names = ['Number of employees','Employee Compensation','Tangible assets','Operating Income'];
+    var tot = num('totSh');
+    var fv = tot > 0 ? num('vSh')/tot*100 : 0, fval = tot > 0 ? num('valSh')/tot*100 : 0;
+    var f = Math.max(fv, fval);
+    var fr = Math.round(f*1e6)/1e6;
+    var sbaAll = s.every(function(x){ return x >= 25; });
+    var sba = res && sbaAll;
+    var pre = yr < 2003;
+    var steps = [], cls, title, sub;
+
+    steps.push([acq?'pass':'fail','Step 1: Acquisition conditions', acq ? 'A foreign company acquired substantially all of the assets of a U.S. company, proceed to step two.' : 'Not meeting the acquisition conditions; Section 7874 does not apply.']);
+    if(!acq){
+      cls='v-ok'; title='Section 7874 does not apply'; sub='The foreign acquirer did not acquire substantially all of the U.S. company’s assets.';
+      steps.push(['skip','Exception for substantive business activities','No need for judgment.']);
+      steps.push(['skip','Step 3: Continuing the shareholding ratio','No need for judgment.']);
+    } else {
+      var miss = s.map(function(x,i){ return x < 25 ? names[i]+' '+fmt(x)+'%' : null; }).filter(Boolean);
+      var msg = sba ? 'The new parent company is a tax resident of the country, and all four indicators have reached 25%, with the exception of the establishment date.'
+                    : (!res ? 'The new parent company is not a resident of the country where the tax is levied; this exception does not apply.' : `The following indicators fall below 25%: ${miss.join(', ')}. The exception does not apply.`);
+      steps.push([sba?'pass':'fail','Exception for substantive business activities', msg]);
+      if(sba){
+        cls='v-ok'; title='The exception for substantial business activities is established, and Section 7874 does not apply.'; sub='The new parent company remains a foreign company, regardless of the level of shareholding it holds.';
+        steps.push(['skip','Step 3: Continuing the shareholding ratio',`The exception applies. No ownership test is required. Continuing ownership is ${fmt(fr,2)}% for reference.`]);
+      } else {
+        var txt = `Ownership is ${fmt(fv,2)}% by vote and ${fmt(fval,2)}% by value. The higher share, ${fmt(fr,2)}%, applies.`;
+        if(fr >= 80){ cls='v-bad'; title='The shareholding continues to reach 80%, and the new parent company is considered a domestic company in the United States.'; sub='Changing the shell loses its tax significance, and the top level of the group continues to be taxed as a US domestic company on global income.'; steps.push(['fail','Step 3: Continuing the shareholding ratio', `${txt} meets the 80% threshold.`]); }
+        else if(fr >= 60){ cls='v-warn'; title='The shareholding ratio remains between 60% and 80%, with the restriction inverted'; sub='The new parent company retains its foreign company status, while the original American company becomes an inverted entity. During the 10-year application period, the inverted income cannot be offset by net operating losses or foreign tax credits.'; steps.push(['fail','Step 3: Continuing the shareholding ratio', `${txt} is at least 60% but below 80%.`]); }
+        else { cls='v-ok'; title='When the shareholding continues to be less than 60%, Section 7874 is not triggered.'; sub='The new parent company must continue to maintain its status as a foreign company, and other rules such as Section 367 must also be complied with.'; steps.push(['pass','Step 3: Continuing the shareholding ratio', `${txt} is below 60%.`]); }
+      }
+    }
+    if(pre && acq){
+      cls='v-info';
+      sub = `Section 7874 applies to acquisitions completed after March 4, 2003. It did not govern this transaction. Applying the current test retrospectively gives this result: ${title}.`;
+      title='Historical Transactions, Item No. 7874: Not yet recorded';
+    }
+    $('r2verdict').className = 'verdict '+cls;
+    $('r2verdict').innerHTML = title+'<small>'+sub+'</small>';
+    $('r2steps').innerHTML = steps.map(function(x){ return '<li class="'+x[0]+'"><b>'+x[1]+'</b><br>'+x[2]+'</li>'; }).join('');
+    $('mark').style.left = 'calc('+Math.min(100,Math.max(0,fr))+'% - 1px)';
+    $('slider').value = Math.min(100, Math.max(0, fr));
+    $('bars').innerHTML = s.map(function(x,i){
+      var w = Math.min(100, Math.max(0, x));
+      return '<div class="bar"><span>'+names[i]+'</span><div class="track"><div class="fill'+(x<25?' lo':'')+'" style="width:'+w+'%"></div><div class="gate"></div></div><span class="num" style="text-align:right">'+fmt(x)+'%</span></div>';
+    }).join('');
+    var extra = '';
+    if(acq && !sba && fr >= 60 && fr < 80 && yr >= 2018){
+      extra = '<div class="verdict v-warn" style="margin-top:12px">The additional costs after the tax reform in 2017<small>For the first time becoming the new parent company of a foreign company after December 22, 2017, the dividends received do not qualify as eligible dividends. If the original U.S. company becomes a reverse entity within 10 years after the enactment of the law, it will be subject to an additional tax of 35% of the tax credit, and this amount cannot be used to offset the tax credit.</small></div>';
+    }
+    $('r2extra').innerHTML = extra;
+  }
+
+  /* ---------- 工作台三 ---------- */
+  var P3 = {
+    base:  {P:80000, tHome:25, tNew:15, floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000},
+    k3600: {P:80000, tHome:25, tNew:15, floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1500, k2:1000, k3:1100},
+    zero:  {P:80000, tHome:25, tNew:0,  floor:1, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000},
+    old35: {P:80000, tHome:35, tNew:15, floor:0, n:10, r:8, c1x:20000, c2x:10000, k1:1200, k2:800, k3:1000}
+  };
+  function annuity(r, n){ return r === 0 ? n : (1 - Math.pow(1 + r, -n)) / r; }
+
+  function calc3(){
+    var P = num('P'), th = num('tHome')/100, tn = num('tNew')/100, floorOn = $('floor').checked;
+    var tEff = floorOn ? Math.max(tn, 0.15) : tn;
+    var S = P * (th - tEff);
+    var n = Math.max(1, Math.round(num('n'))), r = num('r')/100;
+    var A = annuity(r, n);
+    var C = num('c1x') + num('c2x');
+    var K = num('k1') + num('k2') + num('k3');
+    var NPV = (S - K) * A - C;
+    var Sstar = K + C / A;
+    var Kstar = S - C / A;
+    $('kS').textContent = `${fmt(S)} × CNY 10,000`;
+    $('kA').textContent = fmt(A, 4);
+    $('kN').textContent = `${fmt(NPV)} × CNY 10,000`;
+    var v = $('r3verdict');
+    if(S <= 0){ v.className='verdict v-bad'; v.innerHTML='Transferring does not result in explicit tax savings<small>The effective tax rate after migration should not be lower than that of the home country; staying in the home country is more advantageous.</small>'; }
+    else if(NPV > 0){ v.className='verdict v-ok'; v.innerHTML='The present value of the net income is positive, which further supports the financial feasibility of the plan.<small>It is also necessary to verify whether tax law restrictions such as Section 7874, Circular 82, and the rules regarding controlled foreign enterprises will change S.</small>'; }
+    else { v.className='verdict v-bad'; v.innerHTML='The present value of net earnings is not positive; it is better to remain in the home country.<small>Non-tax costs or one-time costs have already eaten into the tax-saving benefits.</small>'; }
+    var rows = [
+      [`Post-relocation rate: ${(floorOn && tn < 0.15 ? 'Subject to a 15% global minimum tax' : '')}`, fmt(tEff*100)+'%'],
+      ['Annual explicit tax savings = Profit × Tax rate difference', `${fmt(S)} × CNY 10,000`],
+      ['Total annual non-tax costs: K', `${fmt(K)} × CNY 10,000`],
+      ['Total one-time costs: C', `${fmt(C)} × CNY 10,000`],
+      ['(S − K) × Present Value Factor of Annuity', `${fmt((S-K)*A)} × CNY 10,000`],
+      ['<b>Net Present Value</b>', '<b>'+fmt(NPV)+' × CNY 10,000</b>'],
+      ['Break-even annual tax savings: S* = K + C ÷ Coefficient', `${fmt(Sstar)} × CNY 10,000`],
+      ['Maximum acceptable annual non-tax cost K* = S − C ÷ coefficient', `${fmt(Kstar)} × CNY 10,000`]
+    ];
+    $('r3table').innerHTML = rows.map(function(x){ return '<tr><td>'+x[0]+'</td><td class="num">'+x[1]+'</td></tr>'; }).join('');
+    drawChart(S, A, C, K, Kstar);
+  }
+
+  function drawChart(S, A, C, K, Kstar){
+    var svg = $('chart'), W=520, H=220, L=60, R=12, T=12, B=34;
+    var kMax = Math.max(1000, Math.ceil(Math.max(S, K*1.5, Kstar>0?Kstar*1.3:0)/1000)*1000);
+    var f = function(k){ return (S - k) * A - C; };
+    var y0 = f(0), y1 = f(kMax);
+    var yMax = Math.max(y0, y1, 0), yMin = Math.min(y0, y1, 0);
+    if(yMax === yMin){ yMax += 1; yMin -= 1; }
+    var px = function(k){ return L + (k/kMax)*(W-L-R); };
+    var py = function(y){ return T + (yMax - y)/(yMax - yMin)*(H-T-B); };
+    var g = '';
+    g += '<line x1="'+L+'" y1="'+py(0)+'" x2="'+(W-R)+'" y2="'+py(0)+'" stroke="currentColor" stroke-opacity=".35"/>';
+    g += '<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="currentColor" stroke-opacity=".35"/>';
+    for(var i=0;i<=4;i++){ var kk = kMax*i/4; g += '<text x="'+px(kk)+'" y="'+(H-B+16)+'" text-anchor="'+(i===4?'end':'middle')+'">'+fmt(kk,0)+'</text>'; }
+    [yMax, 0, yMin].forEach(function(y){ g += '<text x="'+(L-6)+'" y="'+(py(y)+4)+'" text-anchor="end">'+fmt(y,0)+'</text>'; });
+    g += '<text x="'+((L+W-R)/2)+'" y="'+(H-4)+'" text-anchor="middle">Annual non-tax costs: K (CNY 10,000)</text>';
+    g += '<line x1="'+px(0)+'" y1="'+py(y0)+'" x2="'+px(kMax)+'" y2="'+py(y1)+'" style="stroke:var(--accent);stroke-width:2.5"/>';
+    if(Kstar > 0 && Kstar < kMax){ g += '<line x1="'+px(Kstar)+'" y1="'+T+'" x2="'+px(Kstar)+'" y2="'+(H-B)+'" style="stroke:var(--warn)" stroke-dasharray="4 3"/>';
+      g += '<text x="'+(px(Kstar)+4)+'" y="'+(T+10)+'">K* '+fmt(Kstar,0)+'</text>'; }
+    if(K <= kMax){ g += '<circle cx="'+px(K)+'" cy="'+py(f(K))+'" r="5" style="fill:'+(f(K)>0?'var(--ok)':'var(--bad)')+'"/>'; }
+    svg.style.color = 'var(--ink)';
+    svg.innerHTML = g;
+  }
+
+  /* ---------- 绑定与复位 ---------- */
+  var groups = {
+    t1:{presets:P1, def:'kangda', calc:calc1, attr:'data-p1'},
+    t2:{presets:P2, def:'t64', calc:calc2, attr:'data-p2'},
+    t3:{presets:P3, def:'base', calc:calc3, attr:'data-p3'}
+  };
+  Object.keys(groups).forEach(function(key){
+    var g = groups[key];
+    document.querySelectorAll('['+g.attr+']').forEach(function(b){
+      b.addEventListener('click', function(){ apply(g.presets[b.getAttribute(g.attr)]); g.calc(); });
+    });
+    document.querySelectorAll('#'+key+' input, #'+key+' select').forEach(function(el){
+      if(el.id === 'slider' || el.id === 'dirTotal' || el.id === 'dirCN') return;
+      el.addEventListener('input', g.calc); el.addEventListener('change', g.calc);
+    });
+  });
+  document.querySelectorAll('[data-reset]').forEach(function(b){
+    b.addEventListener('click', function(){ var g = groups[b.dataset.reset]; apply(g.presets[g.def]); g.calc(); });
+  });
+  function resetAll(){ Object.keys(groups).forEach(function(k){ var g = groups[k]; apply(g.presets[g.def]); g.calc(); }); }
+  $('resetAll').addEventListener('click', resetAll);
+  resetAll();
+})();
+</script>
+</body>
 </html>

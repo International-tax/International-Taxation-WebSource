@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11 · Character and source of income from intangibles</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#5d6470; --line:#d9d6cc;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --ok:#1d7a46; --ok-soft:#e2f3e8;
+  --warn:#a35b00; --warn-soft:#fbefdc; --bad:#a8322d; --bad-soft:#f8e3e1;
+  --chip:#efece4; --shadow:0 1px 2px rgba(0,0,0,.06);
+  --c-host:#c0612b; --c-cn:#1f5f8b; --c-cash:#1d7a46;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+    --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+    --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+    --chip:#2a2e35; --shadow:none;
+    --c-host:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1f2227; --ink:#e7e9ec; --muted:#a3a9b3; --line:#343840;
+  --accent:#7db6de; --accent-soft:#1d3242; --ok:#6fcf97; --ok-soft:#173326;
+  --warn:#f0b35a; --warn-soft:#3a2c15; --bad:#f08a84; --bad-soft:#3d1f1d;
+  --chip:#2a2e35; --shadow:none;
+  --c-host:#e8935e; --c-cn:#7db6de; --c-cash:#6fcf97;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.6;font-size:15px}
+header{padding:20px 16px 8px;max-width:1120px;margin:0 auto}
+header h1{font-size:20px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:8px auto 0;padding:0 16px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 40px}
+section.tab{display:none}
+section.tab.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+label.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+label.row span{flex:1}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+label.check input{margin-top:4px;width:18px;height:18px;flex:none}
+label.check small{display:block;color:var(--muted)}
+select{width:250px}
+input[type=number]{width:170px}
+input[type=number],select{max-width:52vw;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.verdict small{display:block;font-weight:400;margin-top:4px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}
+.v-warn{background:var(--warn-soft);color:var(--warn)}
+.v-bad{background:var(--bad-soft);color:var(--bad)}
+.v-info{background:var(--accent-soft);color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.duo{grid-template-columns:minmax(0,1fr)}}
+.juris{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.juris .t{font-size:12px;color:var(--muted)}
+.juris .r{font-size:17px;font-weight:700;margin:2px 0}
+.juris .b{font-size:12px;color:var(--muted)}
+.juris.dom .r{color:var(--bad)}
+.juris.for .r{color:var(--ok)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--accent-soft)}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
+.steps li.pass{border-left-color:var(--ok)}
+.steps li.fail{border-left-color:var(--bad)}
+.steps li.info{border-left-color:var(--accent)}
+.steps li.warn{border-left-color:var(--warn)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.kpi .t{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.err{color:var(--bad);font-size:13px}
+.hidden{display:none !important}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+</style>
+<link rel="icon" href="../assets/images/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/chapter-links.css">
+<script defer src="../assets/js/chapter-links.js"></script>
+<script defer src="../assets/js/site-comments.js"></script>
+</head>
+<body>
+<div class="chapter-links" role="navigation" aria-label="Course navigation">
+  <a class="home-link" href="index.html">Chapters</a>
+  <a class="language-switch" href="../cn/chapter-11.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</div>
+<header>
+  <h1>Chapter 11 · Character and source of income from intangibles</h1>
+  <p>Kangda has a CNY 2 million contract with a customer in Munich. Classify the equipment, software rights and services, then compare withholding, credits and the price needed to preserve after-tax cash flow.</p>
+  <div class="topbar">
+    <button class="btn primary" id="resetAll" type="button">Reset to textbook example</button>
+    <button class="btn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1" type="button">Classifying intangibles, software and cloud transactions</button>
+  <button role="tab" aria-selected="false" data-tab="t2" type="button">Kangda’s German contract and after-tax cash flow</button>
+  <button role="tab" aria-selected="false" data-tab="t3" type="button">Rents, royalties and sublicensing</button>
+</nav>
+
+<main>
+<!-- ============ 标签页一 ============ -->
+<section class="tab active" id="t1">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Transaction facts</h2>
+        <div class="presets" id="p1"></div>
+        <label class="row"><span>Transaction Subject</span>
+          <select id="subj">
+            <option value="report">Customized report</option>
+            <option value="knowhow">Proprietary technology</option>
+            <option value="download">Software Download</option>
+            <option value="saas">SaaS cloud subscription</option>
+            <option value="lease">Equipment leasing</option>
+          </select></label>
+        <label class="row"><span>Whether all substantial rights are transferred</span>
+          <select id="own">
+            <option value="no">No, the provider reserves the right or property.</option>
+            <option value="yes">Yes, all substantial rights are transferred together.</option>
+          </select></label>
+        <label class="row"><span>Whether to grant rights for commercial reproduction and adaptation</span>
+          <select id="copy">
+            <option value="no">No, for exclusive use by the client.</option>
+            <option value="yes">Yes, it can be reproduced and distributed to the public, or adapted for distribution.</option>
+          </select></label>
+        <label class="row"><span>Main characteristics of performance of services</span>
+          <select id="feat">
+            <option value="selfuse">The results or information delivered for the client&#x27;s own use</option>
+            <option value="staff">The provider shall continue to invest and be responsible for the results.</option>
+            <option value="online">Resources controlled by the client access provider</option>
+            <option value="possess">Customers possess and control tangible assets</option>
+          </select></label>
+        <div id="dlExtra">
+          <label class="check"><input type="checkbox" id="emb"><span>The software is delivered with the device and can only be used to drive that device.<small>Embedded control software, see section 11.3.2 in the main text.</small></span></label>
+        </div>
+        <div id="khExtra">
+          <label class="check"><input type="checkbox" id="guide"><span>The licensor sends personnel to guide the implementation of the licensed technology<small>State Tax Bulletin No. 507 [2009], Article 5</small></span></label>
+          <label class="check"><input type="checkbox" id="guidePE"><span>The activities of the dispatched personnel have constituted a permanent establishment.</span></label>
+        </div>
+        <p class="note">The judgment is a preliminary assessment for teaching purposes. The actual transactions require verification against the specific tax agreement provisions (such as Article 12 of the China-Germany agreement) and the domestic laws of the host country.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Qualitative Conclusions and Tax Consequences</h2>
+        <div id="v1"></div>
+        <div class="duo" id="duo1"></div>
+        <h3>Reasoning Steps and Verification Points</h3>
+        <ul class="steps" id="steps1"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页二 ============ -->
+<section class="tab" id="t2">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Kangda&#x27;s mixed contract with Germany and tax rate parameters</h2>
+        <div class="presets" id="p2"></div>
+        <label class="row"><span>Total contract price (CNY 10,000)</span><input type="number" id="P" step="1" min="0"></label>
+        <label class="row"><span>Proportion of Equipment and Embedded Software (%)</span><input type="number" id="shE" step="1" min="0" max="100"></label>
+        <label class="row"><span>Proportion of license fees in process parameter library (%)</span><input type="number" id="shL" step="1" min="0" max="100"></label>
+        <label class="row"><span>Technical service proportion (%) (automated)</span><input type="number" id="shS" disabled></label>
+        <label class="row"><span>Cost of equipment and embedded software (CNY 10,000)</span><input type="number" id="cE" step="0.5" min="0"></label>
+        <label class="row"><span>Licensing-related allocation costs (CNY 10,000)</span><input type="number" id="cL" step="0.5" min="0"></label>
+        <label class="row"><span>Total technical service costs (CNY 10,000)</span><input type="number" id="cS" step="0.5" min="0"></label>
+        <label class="row"><span>Performance of services in German technical services (%)</span><input type="number" id="on" step="5" min="0" max="100"></label>
+        <h3>German withholding rates (China–Germany tax treaty)</h3>
+        <label class="row"><span>Royalties limit rate (%, equipment rental can be filled in as 6)</span><input type="number" id="r" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>Service fee withholding rate (%, set to 0 for permanent establishments)</span><input type="number" id="s" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>Undivided overall withholding rate in Germany (%)</span><input type="number" id="u" step="0.5" min="0" max="50"></label>
+        <label class="row"><span>Undivided withholding base</span>
+          <select id="ubase"><option value="all">full amount of the contract</option><option value="noE">The amount after deducting equipment</option></select></label>
+        <h3>Kangda Hangzhou Parent Company</h3>
+        <label class="row"><span>Corporate income tax rate (%)</span><input type="number" id="t" step="1" min="0" max="50"></label>
+        <label class="check"><input type="checkbox" id="cloudRoy"><span>Germany withholds on remote cloud services as royalties even after the contract is unbundled.<small>Table 11-2 Scheme C, the withholding rate is set at the royalty limit tax rate</small></span></label>
+        <label class="check"><input type="checkbox" id="strict"><span>Statutory Criteria (Caishui [2009] No. 125, Article 4)<small>Tax credits for overseas taxes that should not be levied according to tax treaties (such as taxes deducted for on-site services that do not constitute PE) are not eligible for credit.</small></span></label>
+        <p class="err" id="err2"></p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Comparison between undivided (Option A) and divided schemes (Option B/C)</h2>
+        <div class="kpis" id="kpi2"></div>
+        <div id="chart2"></div>
+        <div class="legend"><span><i style="background:var(--c-host)"></i>German withholding</span><span><i style="background:var(--c-cn)"></i>China&#x27;s actual payments</span><span><i style="background:var(--c-cash)"></i>After-tax cash flow</span></div>
+        <div class="tablewrap" style="margin-top:12px"><table id="tbl2"></table></div>
+        <h3>Calculation steps and critical values for grossed-up price</h3>
+        <ul class="steps" id="steps2"></ul>
+        <p class="note">Assuming the same conditions as section 11.4.2 of the main text: The equipment is delivered in Hangzhou, and thus the sales proceeds from the sale of goods are considered to be within China; the remote cloud operations are carried out by the Hangzhou team, and thus the proceeds from services within China are also considered to be within China. The foreign tax credit limit is calculated separately for each income category per-country limitation across income categories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 标签页三 ============ -->
+<section class="tab" id="t3">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Payment and Usage Facts</h2>
+        <div class="presets" id="p3"></div>
+        <label class="row"><span>Taxes applicable in China</span>
+          <select id="tax3"><option value="eit">Corporate income tax (receipts are for the enterprise)</option><option value="iit">Personal income tax (payer is an individual)</option></select></label>
+        <label class="row"><span>Types of Income</span>
+          <select id="type3"><option value="roy">royalties</option><option value="rent">Tangible property rent</option></select></label>
+        <label class="row"><span>burden, location of the payer</span>
+          <select id="payer3"><option value="CN">China (such as Kangda Hangzhou parent company)</option><option value="US">United States (such as Kangda&#x27;s US subsidiary)</option><option value="X">Third countries (such as Germany, the Netherlands, Japan)</option></select></label>
+        <label class="row"><span>Actual use location of assets or rights</span>
+          <select id="use3"><option value="CN">China (Hangzhou factory)</option><option value="US">United States (Ohio Factory)</option><option value="X">Third countries (such as German bases/Tokyo data centers)</option></select></label>
+        <label class="check"><input type="checkbox" id="casc"><span>The payer is the foreign intermediate licensee in the transfer license chain.<small>For example, in the SDI Netherlands case: Bermuda → Netherlands → United States</small></span></label>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Determination of sources between China and the US, and conflict/vacuum diagnosis</h2>
+        <div id="v3"></div>
+        <div class="duo" id="duo3"></div>
+        <h3>Rule-based reasoning and Kangda compliance insights</h3>
+        <ul class="steps" id="steps3"></ul>
+      </div>
+      <div class="card">
+        <h2>A panoramic comparison of nine regional combinations</h2>
+        <div class="tablewrap"><table id="grid3"></table></div>
+        <p class="note">The table is updated in real time according to the tax category and source of income. The highlighted items represent the currently selected combination (note the comparison between “dual claims of China-US” and “source vacuum where neither party claims”).</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Fundamentals of International Taxation, chapter 11. Authorities include articles 7, 19, 20, 90 and 91 of China’s Enterprise Income Tax Implementation Regulations, article 3 of the Individual Income Tax Implementation Regulations, Guo Shui Han [2009] No. 507, Cai Shui [2009] No. 125, and articles 7 and 12 of the China–Germany tax treaty. U.S. authorities include IRC §§ 861, 862 and 7701(l) and Treasury Regulations §§ 1.861-18, 1.861-19 and 1.881-3.</footer>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(x){ if(!isFinite(x)) return "—"; var v=Math.round(x*100)/100; return (Math.abs(v)<0.005?0:v).toLocaleString("en-US",{maximumFractionDigits:2}); }
+function pct(x){ return isFinite(x)? (Math.round(x*10000)/100).toFixed(2)+"%" : "—"; }
+
+$("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  var dark = cur ? cur==="dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme", dark?"light":"dark");
+});
+var tabs=document.querySelectorAll("nav.tabs button");
+Array.prototype.forEach.call(tabs,function(b){
+  b.addEventListener("click",function(){
+    Array.prototype.forEach.call(tabs,function(x){x.setAttribute("aria-selected","false");});
+    b.setAttribute("aria-selected","true");
+    Array.prototype.forEach.call(document.querySelectorAll("section.tab"),function(s){s.classList.remove("active");});
+    $(b.getAttribute("data-tab")).classList.add("active");
+  });
+});
+function presetBar(boxId, list, apply){
+  var box=$(boxId); box.innerHTML="";
+  list.forEach(function(p){
+    var b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=p.name;
+    b.addEventListener("click",function(){apply(p.v);}); box.appendChild(b);
+  });
+}
+function setVals(v){ Object.keys(v).forEach(function(k){ var el=$(k); if(!el) return; if(el.type==="checkbox") el.checked=!!v[k]; else el.value=v[k]; }); }
+
+/* ================= 标签页一 定性判定 ================= */
+var CAT={
+  roy:{n:"royalties",cls:"v-warn"},
+  svc:{n:"Operating Profit (Services)",cls:"v-ok"},
+  art:{n:"Copyright reproduction sales",cls:"v-info"},
+  rent:{n:"Tangible property rent",cls:"v-info"},
+  xfer:{n:"Transfer of Property Ownership (Chapter 12)",cls:"v-info"},
+  goods:{n:"Goods Sales (Chapter 12)",cls:"v-info"}
+};
+function classify(f){
+  var st=[], warn=[], cn, us;
+  var own=f.own==="yes", copy=f.copy==="yes";
+  if(f.subj==="lease"){
+    st.push({k:"info",t:"The items are tangible assets. First, classify leases, services, and sales based on the control rights and risk attribution of the operation results."});
+    if(own){ cn={c:"goods",b:"Transfer of ownership, applicable to the sale of goods (withholding tax not applicable for permanent establishments)"}; us={c:"goods",b:"§ 861(a)(6), § 865 Rules for the sale of inventory or movable property"}; }
+    else if(f.feat==="staff"){ st.push({k:"pass",t:"The provider is responsible for the equipment used and the results of the work. The customer obtains the results of the testing or engineering services."});
+      cn={c:"svc",b:"Article 7 of the Implementation Regulations of the Enterprise Income Tax Law: Services are located where the services are provided; permanent establishments are exempt from taxation under agreements."}; us={c:"svc",b:"§ 861(a)(3) Rules for the Place of Performance of Services"}; }
+    else { st.push({k:"pass",t:"A customer occupies and controls the equipment within a certain period of time, and operates it on their own. This falls under the category of tangible property leasing."});
+      cn={c:"rent",b:"Article 19 of the Implementation Regulations: For rental income, the paying party shall withhold 10% (in the case of equipment rental, according to the German-German agreement, 60% × 10% = 6%) from the total amount."}; us={c:"rent",b:"§ 861(a)(4), § 862(a)(4) The place of property ownership and the place of use (for non-ECI movable property, 30% withholding or treaty rates apply)"};
+      warn.push("Article 12 of the China-Germany tax agreement retains the exemption of rent on industrial, commercial, and scientific equipment, with a 10% tax rate applicable to 60% of the total amount (resulting in an actual tax burden of 6%). In contrast, the OECD model has since 1992 transferred the exemption on equipment rent to Article 7, which relates to operating profits."); }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="report"){
+    st.push({k:"info",t:"For custom reports, first verify the ownership of the results and whether the existing unpublicated technologies have been transferred."});
+    if(!own && f.feat==="selfuse"){
+      st.push({k:"warn",t:"The provider retains the ownership of the results, while the customer only has the right to use them."});
+      cn={c:"roy",b:"Document No. 507 [2009], Article 4: Royalties shall be withheld when the provider retains the ownership of the results."};
+      us={c:"svc",b:"§ 1.861-18(b)(1)(iii). Services developed for customers require additional checks to determine whether the use of proprietary models is permitted."};
+      warn.push("There is a risk of disagreement between the Chinese and American definitions. The contract should clearly stipulate the ownership and copyright of custom reports.");
+    } else {
+      st.push({k:"pass",t:"The provider uses specialized knowledge to complete the work, and the results belong to the client. There is no existing proprietary technology."});
+      cn={c:"svc",b:"State Tax Bureau Document No. [2009] 507, Articles 4 and 6: Services income is not subject to withholding in the case of permanent establishments."};
+      us={c:"svc",b:"§ 861(a)(3) Rules for the Place of Performance of Services"};
+    }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="knowhow"){
+    st.push({k:"info",t:"Proprietary technology refers to technical information or materials that are necessary for the production of goods or the replication of processes, and have not been made public."});
+    if(own){ st.push({k:"pass",t:"The full substantive rights are sold permanently, which constitutes the transfer of intangible asset ownership (not a Wodehouse-style division of rights)."});
+      cn={c:"xfer",b:"Article 16 covers income from transfers of property. A qualifying transfer may be exempt up to CNY 5 million, with a 50% reduction on the excess."}; us={c:"xfer",b:"§ 865(d) Rules for the Transfer of Intangible Assets (Orphanage Royalties are still considered as royalties)"}; }
+    else if(f.feat==="staff"){ st.push({k:"pass",t:"The provider only uses technology to deliver services, and does not provide secret parameters or technical materials for the client to use on their own."});
+      cn={c:"svc",b:"Ministry of National Tax Regulations No. 507 [2009], Article 4, OECD Model, Note to Article 12, Paragraph 11.3"}; us={c:"svc",b:"§ 861(a)(3) Rules for the Place of Performance of Services"}; }
+    else { st.push({k:"pass",t:"The licensor provides a set of existing proprietary parameters for the client to implement on their own, while retaining the right to use those parameters. This constitutes a form of royalties."});
+      cn={c:"roy",b:"Article 20 of the Implementing Regulations, Articles 2 to 3 of Document No. 507, withholding 10% (10% as per the German-Czech agreement) from the paying party based on the burden of payment."}; us={c:"roy",b:"§ 1.861-18(b)(1)(iv) Provision of know-how, § 861(a)(4) Withholding based on the place of use"}; }
+    if(!own && f.guide){
+      if(f.guidePE){ st.push({k:"warn",t:"The dispatch of personnel to provide guidance constitutes a permanent establishment. According to Article 5 of the Service Section of Document No. 507, the taxation should be based on the terms of operating profit, rather than the net profit."}); }
+      else { st.push({k:"warn",t:"For the support and guidance provided to license the use of technology, and if no permanent establishment is established, it shall be included in the royalties in accordance with Article 5 of Document No. 507."}); }
+    }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  if(f.subj==="download"){
+    st.push({k:"info",t:"The core of software downloads lies in whether the rights to reproduce, distribute, or adapt the software are granted to the public."});
+    if(f.feat==="staff"){ st.push({k:"pass",t:"The provider is entrusted to develop or modify software programs for the client."});
+      cn={c:"svc",b:"State Tax Bureau Document No. [2009] 507, Article 4: It is necessary to verify the ownership of copyrights."}; us={c:"svc",b:"§ 1.861-18(b)(1)(iii) Program Development and Modification Services"}; }
+    else if(copy){ st.push({k:"pass",t:"The customer obtains the copyright rights to reproduce, distribute, or compile derivative programs."});
+      if(own){ cn={c:"xfer",b:"The entire substantial rights of software copyright can be purchased and transferred."}; us={c:"xfer",b:"§ 1.861-18(f)(1) Copyright Rights Sale"}; }
+      else { cn={c:"roy",b:"Article 20 of the Implementation Regulations: Copyright licensing shall be withheld at source at a rate of 10% or the limit tax rate specified in the agreement."}; us={c:"roy",b:"§ 1.861-18(c)(2) Copyright rights licensing, determined by the place of use"}; } }
+    else if(f.emb){ st.push({k:"pass",t:"The embedded control software is delivered together with the welding inspection equipment. It is only used to drive the local system and is included in the sales of the goods."});
+      cn={c:"goods",b:"The sale of goods included in a complete set of equipment is exempt from withholding tax on the permanent establishment."}; us={c:"goods",b:"§ 1.861-18 Copyrighted reproductions sold together with the hardware are treated as goods."};
+      warn.push("Commentary on Article 12 of the OECD Model also includes embedded control software sold with hardware as part of operating profit."); }
+    else { st.push({k:"pass",t:"The customer only obtains copies of the software for personal use (regardless of whether there is 1 or 1000 end-users, the nature of the copyrighted copies remains unchanged)."});
+      cn={c:"roy",b:"Domestic laws include the right to use copyrights as part of royalties. In practice, it is necessary to refer to the notes in the agreements to distinguish between self-used copies and licensed use of copyrights."};
+      if(own){ us={c:"art",b:"§ 1.861-18(f)(2) Sale of copyright reproductions (2025 T.D. 10022: Source determined based on the buyer's billing address)"}; }
+      else { us={c:"rent",b:"§ 1.861-18(f)(2) Licensed copies for personal use are treated as leases"}; }
+      warn.push("Paragraph 14 of OECD Comment No. 12 categorizes the copying of proprietary software as business profits. The United Nations Model, updated in 2025, includes software payments under the royalties section of Article 12."); }
+    return {cn:cn,us:us,steps:st,warn:warn};
+  }
+  st.push({k:"info",t:"Customers on cloud subscription do not download the underlying code, nor do they occupy server hardware."});
+  if(own) st.push({k:"warn",t:"Cloud subscription does not involve an ownership buyout; this option has been ignored."});
+  if(copy){ st.push({k:"warn",t:"In addition to online access, commercial reproduction and distribution rights are granted. Royalties are determined in accordance with the main rules in the United States or the OECD split rules."});
+    cn={c:"roy",b:"Article 20 of the Implementing Regulations: Right to use copyright"}; us={c:"roy",b:"§ 1.861-18 / § 1.861-19 Main Property Rules Judgment"}; }
+  else if(f.feat==="possess"){ st.push({k:"warn",t:"Customers have exclusive control over physical rack-mounted servers, which is more akin to tangible equipment leasing rather than on-demand cloud access."});
+    cn={c:"rent",b:"Article 19 of the Implementing Regulations: Rental Income"}; us={c:"rent",b:"When not falling under § 1.861-19, it shall be treated as rent in accordance with § 861(a)(4)."}; }
+  else { st.push({k:"pass",t:"The predictive maintenance platform, which is controlled by the client's on-demand network access provider, belongs to cloud transaction services."});
+    cn={c:"svc",b:"China classifies services based on the nature of the transaction. Since the service is provided in Hangzhou, which is the location of the team, there is no PE tax exemption under the Sino-German agreement."};
+    us={c:"svc",b:"§ 1.861-19 (January 2025, T.D. 10022 Final Regulations) shall be classified as service provision"};
+    warn.push("If the German customer withholds 10% on cloud operations as royalties for know-how or software rights (Plan C in the second module), China treats the payment as domestic service income. The CNY 35,000 withheld cannot be credited in China."); }
+  return {cn:cn,us:us,steps:st,warn:warn};
+}
+function render1(){
+  var f={subj:$("subj").value,own:$("own").value,copy:$("copy").value,feat:$("feat").value,guide:$("guide").checked,guidePE:$("guidePE").checked,emb:$("emb").checked};
+  $("khExtra").classList.toggle("hidden", f.subj!=="knowhow");
+  $("dlExtra").classList.toggle("hidden", f.subj!=="download");
+  var r=classify(f);
+  var same=r.cn.c===r.us.c;
+  var head = same ? (`Both countries initially classify the payment as ${CAT[r.cn.c].n}.`) : (`Initial classification differs: China treats the payment as ${CAT[r.cn.c].n}; the United States treats it as ${CAT[r.us.c].n}.`);
+  if(f.subj==="knowhow" && f.guide && f.own==="no" && r.cn.c==="roy") head += (f.guidePE?"(The composition of the personnel is considered a permanent establishment, and the service part is calculated based on business profits.)":"(Technical guidance provided by agents and included in royalties)");
+  $("v1").innerHTML='<div class="verdict '+(same?CAT[r.cn.c].cls:"v-bad")+'">'+esc(head)+'<small>'+(same?"Consistency in nature does not equal consistency in the source of origin. Please switch tabs and verify the factors related to the source of origin in both China and the US.":"The qualitative mismatch between countries can directly lead to duplicate tax credits and interference with the tax credit in the country of residence.")+'</small></div>';
+  $("duo1").innerHTML=
+    '<div class="juris"><div class="t">Chinese domestic laws and agreements</div><div class="r">'+esc(CAT[r.cn.c].n)+'</div><div class="b">'+esc(r.cn.b)+'</div></div>'+
+    '<div class="juris"><div class="t">American Federal Tax Law Framework</div><div class="r">'+esc(CAT[r.us.c].n)+'</div><div class="b">'+esc(r.us.b)+'</div></div>';
+  var html=r.steps.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("");
+  html+=r.warn.map(function(w){return '<li class="warn">'+esc(w)+'</li>';}).join("");
+  $("steps1").innerHTML=html;
+}
+var P1=[
+  {name:"Kangda Welding Parameter Library License",v:{subj:"knowhow",own:"no",copy:"no",feat:"selfuse",guide:true,guidePE:false,emb:false}},
+  {name:"Kangda Cloud-based Predictive Maintenance",v:{subj:"saas",own:"no",copy:"no",feat:"online",guide:false,guidePE:false,emb:false}},
+  {name:"Kangda equipment embedded software",v:{subj:"download",own:"yes",copy:"no",feat:"selfuse",guide:false,guidePE:false,emb:true}},
+  {name:"One-time customized consulting report",v:{subj:"report",own:"yes",copy:"no",feat:"staff",guide:false,guidePE:false,emb:false}},
+  {name:"100 internal software licenses for the enterprise",v:{subj:"download",own:"yes",copy:"no",feat:"selfuse",guide:false,guidePE:false,emb:false}},
+  {name:"Rental of testing equipment (6% shared between China and Germany)",v:{subj:"lease",own:"no",copy:"no",feat:"possess",guide:false,guidePE:false,emb:false}}
+];
+var D1=P1[0].v;
+presetBar("p1",P1,function(v){setVals(v);render1();});
+["subj","own","copy","feat","guide","guidePE","emb"].forEach(function(id){$(id).addEventListener("change",render1);});
+
+/* ================= 标签页二 混合合同测算 ================= */
+var D2={P:200,shE:45,shL:30,cE:63,cL:12,cS:30,on:30,r:10,s:0,u:10,ubase:"all",t:25,cloudRoy:false,strict:true};
+function num(id){ var v=parseFloat($(id).value); return isFinite(v)?v:0; }
+function compute2(p){
+  var P=p.P, E=P*p.shE/100, L=P*p.shL/100, S=P-E-L;
+  var on=S*p.on/100, rem=S-on, cOn=p.cS*p.on/100, cRem=p.cS-cOn;
+  var r=p.r/100, s=p.s/100, u=p.u/100, t=p.t/100;
+  var profit=P-p.cE-p.cL-p.cS;
+  var fInc=(L-p.cL)+(on-cOn);
+  var limit=Math.max(0,fInc)*t;
+  var cnPre=Math.max(0,profit)*t;
+  var baseA = p.ubase==="all" ? P : (P-E);
+  var whtA=u*baseA;
+  var credA = p.strict ? (Math.min(u,r)*L + Math.min(u,s)*on) : (u*(L+on));
+  var crA=Math.min(credA,limit), cnA=Math.max(0,cnPre-crA), totA=whtA+cnA;
+  var whtB=r*L + s*on + (p.cloudRoy? r*rem : s*rem);
+  var credB=r*L + s*on;
+  var crB=Math.min(credB,limit), cnB=Math.max(0,cnPre-crB), totB=whtB+cnB;
+  // 云运维含税报价临界值 P*（守住方案B云运维税后现金流）
+  var targetRemCash = (rem - cRem)*(1 - t);
+  var denom = 1 - r - t;
+  var grossUpP = (denom > 0.01 && rem > 0) ? ((targetRemCash + cRem*(1 - t)) / denom) : NaN;
+  return {E:E,L:L,S:S,on:on,rem:rem,cOn:cOn,cRem:cRem,profit:profit,fInc:fInc,limit:limit,cnPre:cnPre,grossUpP:grossUpP,
+    A:{base:baseA,wht:whtA,cred:credA,cr:crA,cn:cnA,tot:totA,cash:profit-totA,rate:profit>0?totA/profit:NaN,lost:whtA-crA},
+    B:{wht:whtB,cred:credB,cr:crB,cn:cnB,tot:totB,cash:profit-totB,rate:profit>0?totB/profit:NaN,lost:whtB-crB}};
+}
+function chart2(R, bShort){
+  var W=520,H=170,padL=86,padR=12,barH=34,gap=26;
+  var max=Math.max(R.A.wht+R.A.cn+Math.max(0,R.A.cash), R.B.wht+R.B.cn+Math.max(0,R.B.cash), 1);
+  var sc=(W-padL-padR)/max;
+  var rows=[["Option A: Undivided",R.A],[bShort,R.B]];
+  var g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="The tax burden and after-tax cash flow of the two scenarios">';
+  rows.forEach(function(row,i){
+    var y=20+i*(barH+gap), x=padL, d=row[1];
+    g+='<text x="0" y="'+(y+barH/2+4)+'">'+row[0]+'</text>';
+    [["--c-host",d.wht],["--c-cn",d.cn],["--c-cash",Math.max(0,d.cash)]].forEach(function(seg){
+      var w=Math.max(0,seg[1]*sc);
+      g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+barH+'" style="fill:var('+seg[0]+')" rx="2"></rect>';
+      if(w>30) g+='<text x="'+(x+w/2)+'" y="'+(y+barH/2+4)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+fmt(seg[1])+'</text>';
+      x+=w;
+    });
+  });
+  g+='<text x="'+padL+'" y="'+(H-6)+'">The total length of the bar represents the pre-tax profit. '+fmt(R.profit)+' × CNY 10,000</text></svg>';
+  $("chart2").innerHTML=g;
+}
+function render2(){
+  var p={P:num("P"),shE:num("shE"),shL:num("shL"),cE:num("cE"),cL:num("cL"),cS:num("cS"),on:num("on"),r:num("r"),s:num("s"),u:num("u"),ubase:$("ubase").value,t:num("t"),cloudRoy:$("cloudRoy").checked,strict:$("strict").checked};
+  var e="";
+  if(p.shE<0||p.shL<0||p.shE+p.shL>100) e="The sum of the proportion of equipment and licensing fees should not exceed 100%.";
+  if(p.on<0||p.on>100) e="The performance of services should be between 0 and 100.";
+  $("err2").textContent=e;
+  $("shS").value = Math.max(0,100-p.shE-p.shL);
+  if(e) return;
+  var R=compute2(p);
+  var diff=R.B.cash-R.A.cash;
+  var bShort = p.cloudRoy ? "Option C: Cloud-based tax deduction" : "Option B: Rational division";
+  $("kpi2").innerHTML=
+    kpi("German foreign tax credit limit",fmt(R.limit))+kpi("Option A: Total tax burden for two countries",fmt(R.A.tot))+kpi(`${bShort}: total tax`,fmt(R.B.tot))+kpi("Net increase in cash flow compared to Option A",fmt(diff));
+  chart2(R, bShort);
+  var rows=[
+    ["Total contract price",p.P,p.P],["Total costs",p.cE+p.cL+p.cS,p.cE+p.cL+p.cS],["Pre-tax profit",R.profit,R.profit],
+    ["German withholding tax",R.A.wht,R.B.wht],["The taxable income source in Germany as determined by China",R.fInc,R.fInc],["China's foreign tax credit limit",R.limit,R.limit],
+    ["German taxes that are eligible for tax credit according to agreements",R.A.cred,R.B.cred],["actual tax credit amount",R.A.cr,R.B.cr],["Non-taxable permanent tax losses",R.A.lost,R.B.lost],
+    ["Chinese Corporate Income Tax Payable",R.A.cn,R.B.cn],["The combined tax burden of China and Germany",R.A.tot,R.B.tot],["Kangda’s final after-tax net cash flow",R.A.cash,R.B.cash]
+  ];
+  var bLabel = p.cloudRoy ? "Option C: Split, but cloud operations are subject to taxation." : "Option B: Rational division";
+  var h='<tr><th>Item (CNY 10,000)</th><th class="num">Option A: Undivided</th><th class="num">'+bLabel+'</th></tr>';
+  rows.forEach(function(r,i){ h+='<tr'+(i>=10?' class="hl"':'')+'><td>'+r[0]+'</td><td class="num">'+fmt(r[1])+'</td><td class="num">'+fmt(r[2])+'</td></tr>'; });
+  h+='<tr class="hl"><td>Comprehensive Effective Tax Burden Ratio</td><td class="num">'+pct(R.A.rate)+'</td><td class="num">'+pct(R.B.rate)+'</td></tr>';
+  $("tbl2").innerHTML=h;
+  var st=[];
+  st.push({k:"info",t:`Contract components, in CNY 10,000: equipment and embedded software ${fmt(R.E)}, parameter-library licence ${fmt(R.L)}, technical services ${fmt(R.S)} (Munich on-site work ${fmt(R.on)} and Hangzhou cloud operations ${fmt(R.rem)}).`});
+  st.push({k:"info",t:`German-source taxable income = (${fmt(R.L)} − ${fmt(p.cL)}) + (${fmt(R.on)} − ${fmt(R.cOn)}) = ${fmt(R.fInc)}. Credit limit = ${fmt(R.fInc)} × ${fmt(p.t)}% = ${fmt(R.limit)}. Amounts in CNY 10,000.`});
+  st.push({k:R.A.lost>0.004?"fail":"pass",t:`Plan A: Germany withholds ${fmt(R.A.wht)}. Article 4 of Cai Shui [2009] No. 125 permits a credit of only ${fmt(R.A.cr)}. Uncreditable tax is ${fmt(R.A.lost)} and after-tax cash flow is ${fmt(R.A.cash)} (CNY 10,000).`});
+  st.push({k:R.B.lost>0.004?"warn":"pass",t:`${bLabel}: Germany withholds ${fmt(R.B.wht)}; the allowable credit is ${fmt(R.B.cr)}. After-tax cash flow is ${fmt(R.B.cash)}, up ${fmt(diff)} from Plan A (CNY 10,000).`});
+  if(p.cloudRoy && isFinite(R.grossUpP)){
+    st.push({k:"warn",t:`If Germany withholds ${fmt(p.r)}% on cloud operations priced at ${fmt(R.rem)} and China grants no credit, Kangda must raise that price to P* = ${fmt(R.grossUpP)} to preserve the original after-tax cash flow. This is a ${fmt((R.grossUpP/R.rem-1)*100)}% increase. Amounts in CNY 10,000.`});
+  }
+  $("steps2").innerHTML=st.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("");
+}
+function kpi(t,v){return '<div class="kpi"><div class="t">'+t+'</div><div class="v">'+v+'</div></div>';}
+var P2=[
+  {name:"Table 11-2: Option A vs. Option B (legal criteria)",v:D2},
+  {name:"Table 11-2 Option C (Cloud Ops deduction: 10%)",v:Object.assign({},D2,{cloudRoy:true})},
+  {name:"German-Czech Agreement: Equipment rent at 6%",v:Object.assign({},D2,{r:6})},
+  {name:"Self-test 2: Reallocate 200,000 to permissions",v:Object.assign({},D2,{shE:35,shL:40})}
+];
+presetBar("p2",P2,function(v){setVals(v);render2();});
+["P","shE","shL","cE","cL","cS","on","r","s","u","ubase","t","cloudRoy","strict"].forEach(function(id){$(id).addEventListener("input",render2);$(id).addEventListener("change",render2);});
+
+/* ================= 标签页三 来源冲突 ================= */
+var PL={CN:"China",US:"United States",X:"Third countries (such as Germany/Japan)"};
+function source3(f){
+  var cnDom = f.tax==="eit" ? (f.payer==="CN") : (f.use==="CN");
+  var usDom = (f.use==="US");
+  var cnB = f.tax==="eit" ? `Article 7(5) of China’s Enterprise Income Tax Implementation Regulations looks to the location of the party bearing or paying the cost (${PL[f.payer]}).` : `Article 3(${(f.type==="rent"?"2":"3")}) of China’s Individual Income Tax Implementation Regulations asks whether the ${(f.type==="rent"?"property":"licensed right")} is used in China (${PL[f.use]}).`;
+  var usB = `IRC §§ 861(a)(4) and 862(a)(4) look to ${(f.type==="rent"?"Location of Property and Place of Use":"Actual place of use of rights")} (${PL[f.use]}).`;
+  var verdict, cls, notes=[];
+  if(cnDom && usDom){ verdict="Dual source claims between China and the US (potentially subject to double withholding at source)"; cls="v-bad"; }
+  else if(cnDom && f.use==="X"){ verdict="China advocates the principle of territorial origin. For countries in the third country of use, such as Germany/Japan, the principle of territorial origin may also apply."; cls="v-warn"; }
+  else if(usDom && f.payer==="X" && f.tax==="eit"){ verdict="The United States advocates the principle of taxing at the source in the country. In cases where the payment is made in a third country, withholding may also be applied according to the payer’s criteria."; cls="v-warn"; }
+  else if(!cnDom && !usDom){
+    if(f.payer==="US" && f.use==="CN" && f.tax==="eit"){
+      verdict="China-US source vacuum (China's tax authorities consider payments made in the US as foreign sources, while the US considers payments used in China as foreign sources)"; cls="v-ok";
+    } else {
+      verdict="Both China and the US do not advocate claiming sources within their own countries (rules regarding sources in third countries need to be verified)."; cls="v-ok";
+    }
+  }
+  else { verdict = cnDom ? "Single direction: Source within China (no conflict with China-US regulations)" : "Single direction: US origin (no conflict with China)"; cls="v-info"; }
+  if(f.tax==="eit" && f.payer!==f.use) notes.push({k:"warn",t:"Kangda’s contract should identify who uses the rights, signs the agreement and bears the cost. If the Hangzhou parent pays for rights used by the Ohio factory, the two jurisdictions may both impose withholding or disagree on the source."});
+  if(f.tax==="iit") notes.push({k:"info",t:"Identity reversal effect: In China, personal income tax is calculated based on the actual use within the country. If the payer becomes a foreign company, the tax burden will be calculated under the provisions of corporate income tax, and the location of the payer will determine the tax rate."});
+  if(f.cascade){
+    if(f.type==="roy" && f.use==="US" && f.payer!=="US"){
+      notes.push({k:"fail",t:"Sublicensing and SDI Netherlands. In Rev. Rul. 80-362, the IRS treated an intermediary’s royalty payments as U.S.-source income. In SDI Netherlands B.V. v. Commissioner, 107 T.C. 161 (1996), the Tax Court rejected repeated withholding at each licensing tier. Treaty limitation-on-benefits provisions and the anti-conduit rules under IRC § 7701(l) and Treasury Regulation § 1.881-3 can affect arrangements involving a shell intermediary."});
+      verdict += "(Includes multi-layer permission transfer review for pipelines)"; if(cls!=="v-bad") cls="v-warn";
+    } else notes.push({k:"info",t:"Typical disputes over cascading royalties occur in scenarios where an intangible asset is used in the United States, and the license is transferred through an intermediate company overseas, followed by the payment of royalties."});
+    if(f.payer!=="CN" && f.tax==="eit") notes.push({k:"info",t:"Comparison of Chinese practices: Transfers from intermediate layers abroad to top-level recipients are not considered as originating from China. China relies on the \"Beneficial Owner\" rule stated in Announcement No. 9 of 2018 issued by the State Taxation Administration to directly identify the transfer channels at the first level within the territory."});
+  }
+  if(f.type==="rent" && f.tax==="eit") notes.push({k:"info",t:"Agreement note: Article 12 of the Sino-German agreement retains the tax exemption on equipment rentals, with a tax rate of 60% of the total amount × 10% (i.e., 6% in practice)."});
+  return {cnDom:cnDom,usDom:usDom,cnB:cnB,usB:usB,verdict:verdict,cls:cls,notes:notes};
+}
+function render3(){
+  var f={tax:$("tax3").value,type:$("type3").value,payer:$("payer3").value,use:$("use3").value,cascade:$("casc").checked};
+  var r=source3(f);
+  $("v3").innerHTML='<div class="verdict '+r.cls+'">'+esc(r.verdict)+'</div>';
+  $("duo3").innerHTML=
+    '<div class="juris '+(r.cnDom?"dom":"for")+'"><div class="t">China '+(f.tax==="eit"?"Corporate Income Tax":"Individual Income Tax")+'</div><div class="r">'+(r.cnDom?"Source within China":"Sources outside of China")+'</div><div class="b">'+esc(r.cnB)+'</div></div>'+
+    '<div class="juris '+(r.usDom?"dom":"for")+'"><div class="t">Federal Income Tax in the United States</div><div class="r">'+(r.usDom?"United States of America":"Foreign Sources")+'</div><div class="b">'+esc(r.usB)+'</div></div>';
+  $("steps3").innerHTML=r.notes.map(function(s){return '<li class="'+s.k+'">'+esc(s.t)+'</li>';}).join("") || '<li class="pass">The place of payment is consistent with the place of use, and the origin and ownership are clear.</li>';
+  var h='<tr><th>payee</th><th>actual use location</th><th>China&#x27;s determination</th><th>United States Judgment</th><th>Diagnosis results</th></tr>';
+  ["CN","US","X"].forEach(function(pa){ ["CN","US","X"].forEach(function(us){
+    var g=source3({tax:f.tax,type:f.type,payer:pa,use:us,cascade:false});
+    h+='<tr'+(pa===f.payer&&us===f.use?' class="hl"':'')+'><td>'+PL[pa]+'</td><td>'+PL[us]+'</td><td>'+(g.cnDom?"Domestic Source":"Foreign Sources")+'</td><td>'+(g.usDom?"United States of America":"Foreign Sources")+'</td><td>'+esc(g.verdict)+'</td></tr>';
+  });});
+  $("grid3").innerHTML=h;
+}
+var P3=[
+  {name:"Kangda rents a server in Tokyo",v:{tax3:"eit",type3:"rent",payer3:"CN",use3:"X",casc:false}},
+  {name:"German designer individual (German-based)",v:{tax3:"iit",type3:"roy",payer3:"CN",use3:"X",casc:false}},
+  {name:"German design company (for German-based companies)",v:{tax3:"eit",type3:"roy",payer3:"CN",use3:"X",casc:false}},
+  {name:"Hangzhou: paid; Ohio: source (dual sources)",v:{tax3:"eit",type3:"roy",payer3:"CN",use3:"US",casc:false}},
+  {name:"Misako paid + Hangzhou usage (Source: Vacuum)",v:{tax3:"eit",type3:"roy",payer3:"US",use3:"CN",casc:false}},
+  {name:"SDI Netherlands Layered Licensing",v:{tax3:"eit",type3:"roy",payer3:"X",use3:"US",casc:true}}
+];
+var D3=P3[3].v;
+presetBar("p3",P3,function(v){setVals(v);render3();});
+["tax3","type3","payer3","use3","casc"].forEach(function(id){$(id).addEventListener("change",render3);});
+
+function resetAll(){ setVals(D1); setVals(D2); setVals(D3); render1(); render2(); render3(); }
+$("resetAll").addEventListener("click",resetAll);
+resetAll();
+
+window.__ch11 = {classify:classify, compute2:compute2, source3:source3, D2:D2};
+})();
+</script>
+</body>
+</html>
